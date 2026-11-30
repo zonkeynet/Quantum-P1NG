@@ -36,12 +36,16 @@
     background: var(--primary);
 }
 
+html {
+    overflow-x: clip;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-image: 
         radial-gradient(circle at 50% 50%, rgba(0, 255, 162, 0.03) 0%, transparent 50%),
         linear-gradient(rgba(0, 255, 162, 0.02) 1px, transparent 1px),

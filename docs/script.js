@@ -91,9 +91,11 @@ function T(text, values) {
     
     if (shouldOpen) {
       mobileMenu.classList.add("is-open");
+      document.documentElement.classList.add("menu-open");
       document.body.style.overflow = "hidden"; 
     } else {
       mobileMenu.classList.remove("is-open");
+      document.documentElement.classList.remove("menu-open");
       document.body.style.overflow = ""; 
     }
   };
@@ -2208,6 +2210,7 @@ if (terminal && gamesGrid) {
 
   function beginDrag(e){
     if (!bar) return;
+    if (e.pointerType === 'touch' && window.innerWidth <= 800) return;
     if (e.target && e.target.closest('button')) return;
     e.preventDefault();
 
@@ -2222,6 +2225,7 @@ if (terminal && gamesGrid) {
   }
 
   function beginResize(e){
+    if (e.pointerType === 'touch' && window.innerWidth <= 800) return;
     e.preventDefault();
 
     mode = 'resize';

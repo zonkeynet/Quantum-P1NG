@@ -110,11 +110,26 @@
 
 * { box-sizing: border-box; }
 /* AGGIORNAMENTO GLOBALE */
-html, body {
+html {
   width: 100%;
-  overflow-x: hidden; /* Blocca rigorosamente lo scroll orizzontale */
+  overflow-x: hidden;
+  overflow-x: clip; /* Blocca lo scroll orizzontale senza creare scroll container annidati */
   margin: 0;
   padding: 0;
+}
+
+body {
+  width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+html.intro-active,
+html.menu-open,
+html.qdream-modal-open,
+html:has(body.qmap-modal-open, body.btc-modal-open, body.qgeo-modal-open) {
+  overflow: hidden !important;
 }
 
 html { scroll-behavior: smooth; }
@@ -1016,7 +1031,8 @@ a:hover { color: var(--acc); }
 @media (max-width: 800px) {
 
   /* 1. LAYOUT & SPAZIATURA */
-  .wrap { padding: 0 20px; overflow-x: hidden; }
+  .wrap { padding: 0 20px; overflow-x: clip; }
+  .terminal__body { overflow-y: hidden; touch-action: pan-y; }
   .section { padding: 50px 0; }
 
   /* 2. HERO SECTION & LOGO ON TOP (IDENTICAL TO QP1NG.COM) */
@@ -4010,6 +4026,7 @@ esp-web-install-button {
   height: 100%;
   display: block;
   cursor: crosshair;
+  touch-action: pan-y;
   filter: drop-shadow(0 0 12px rgba(0,243,255,0.06));
 }
 
@@ -6510,6 +6527,8 @@ body.qmap-modal-open {
   .sdr-preset-row {
     flex-wrap: nowrap;
     overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
     width: 100%;          /* CRITICO: vincola il flex container per l'overflow scroll */
     padding-bottom: 6px;
     gap: 6px;
@@ -14250,7 +14269,7 @@ body.qmap-modal-open {
     max-width: none;
     padding-left: 20px;
     padding-right: 20px;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -14976,7 +14995,7 @@ body.qmap-modal-open {
     max-width: none;
     padding-left: 20px;
     padding-right: 20px;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .mission-copy {
@@ -15650,7 +15669,7 @@ body.qmap-modal-open {
     max-width: none;
     padding-left: 20px;
     padding-right: 20px;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .stack-title {
@@ -15755,22 +15774,24 @@ body.qmap-modal-open {
    PAGE PERFORMANCE PASS
    ============================================ */
 @supports (content-visibility: auto) {
-  main > section:not(.hero) {
-    content-visibility: auto;
-    contain-intrinsic-size: 980px;
-  }
+  @media (min-width: 901px) {
+    main > section:not(.hero) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 1200px;
+    }
 
-  #q-sdr,
-  #radio-bridge,
-  #q-ai,
-  #security,
-  #stt {
-    contain-intrinsic-size: 1160px;
-  }
+    #q-sdr,
+    #radio-bridge,
+    #q-ai,
+    #security,
+    #stt {
+      contain-intrinsic-size: auto 1500px;
+    }
 
-  #stack,
-  #mission {
-    contain-intrinsic-size: 1060px;
+    #stack,
+    #mission {
+      contain-intrinsic-size: auto 1300px;
+    }
   }
 }
 
@@ -16903,6 +16924,15 @@ html.perf-lite .stack-scan-band {
     width: min(360px, calc(100% - 20px));
     max-width: min(380px, calc(100% - 20px));
     min-width: 280px;
+  }
+
+  .qmap-pro-section .qmap-replay__bar {
+    touch-action: pan-y;
+    cursor: default;
+  }
+
+  .qmap-pro-section .qmap-replay__resize {
+    display: none;
   }
 }
 
@@ -21290,6 +21320,8 @@ main section *,
     display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     width: 100%;
@@ -21745,7 +21777,11 @@ main section *,
   .q-sigint-tabs {
     grid-template-columns: 1fr;
   }
-  .q-sigint-table-wrap,
+  .q-sigint-table-wrap {
+    max-height: none;
+    overflow-y: visible;
+    touch-action: pan-x pan-y;
+  }
   .q-sigint-raw-stream {
     max-height: 280px;
   }
@@ -23359,7 +23395,7 @@ main section *,
 @media (max-width: 768px) {
   .anti-forensic-section {
     padding: 60px 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .anti-forensic-section .af-head {
     margin-bottom: 30px;
@@ -27598,7 +27634,7 @@ body.qgeo-modal-open {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .qgeo-hazards-catalog,
   .qgeo-generator-frame,
@@ -27611,7 +27647,7 @@ body.qgeo-modal-open {
     max-width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
   .qgeo-info-col .qgeo-pane-title {
     font-size: clamp(1.2rem, 5.2vw, 1.55rem) !important;
@@ -27634,7 +27670,7 @@ body.qgeo-modal-open {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
   .dissector-row {
     display: grid !important;
@@ -28627,7 +28663,7 @@ button.cyber-button-sm.txt-red:disabled,
 @media (max-width: 768px) {
   .q-feed-section {
     padding: 60px 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .q-feed-section .wrap {
     width: 100%;
@@ -29541,7 +29577,7 @@ button.cyber-button-sm.txt-red:disabled,
 @media (max-width: 768px) {
   .action-forge-section {
     padding: 60px 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .action-forge-section .af-workspace {
     padding: 16px 12px;
@@ -29606,6 +29642,8 @@ button.cyber-button-sm.txt-red:disabled,
   }
   .action-forge-section .af-node-stage {
     overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
     height: 300px;
     padding: 10px;
@@ -32618,7 +32656,8 @@ html:lang(ar) pre, html:lang(fa) pre, html:lang(my) pre { font-family: "JetBrain
 }
 .topbar.topbar--compact .mobilemenu {
   display: flex !important; flex-direction: column; justify-content: center; align-items: center; gap: 18px;
-  position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 2000;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; min-height: 100vh; z-index: 2000;
+  overflow-y: auto; overscroll-behavior: contain;
   background: rgba(5, 7, 10, 0.98); backdrop-filter: blur(20px);
   transform: translateX(100%); visibility: hidden;
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s step-end 0.4s;

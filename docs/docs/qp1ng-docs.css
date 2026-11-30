@@ -28,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -36,7 +37,7 @@ body {
   color: var(--text);
   font-family: var(--font);
   line-height: 1.58;
-  overflow-x: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(circle at 15% 5%, rgba(67, 246, 255, 0.18), transparent 31rem),
     radial-gradient(circle at 85% 10%, rgba(255, 79, 216, 0.15), transparent 30rem),
