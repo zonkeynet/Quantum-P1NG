@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+/* Self-hosted fallback stack (no external Google Fonts requests) */
 
 :root {
     --bg-color: #030708;

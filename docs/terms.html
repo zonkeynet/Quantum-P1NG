@@ -170,6 +170,17 @@
     .footer-legal a:hover {
         text-decoration: underline;
     }
+
+    @media (max-width: 940px) {
+        body { margin: 16px 12px; padding: 24px 18px; }
+    }
+
+    @media (max-width: 640px) {
+        .nav-bar { flex-wrap: wrap; gap: 10px; }
+        .nav-link { min-height: 36px; display: inline-flex; align-items: center; }
+        h1 { font-size: 1.4rem; }
+        .footer-legal { flex-direction: column; align-items: flex-start; }
+    }
 </style>
 </head>
 <body>
@@ -243,6 +254,6 @@
             <a href="index.html">Home</a>
         </div>
     </footer>
-    <script src="/email-contact.js?v=20261024" defer></script>
+    <script src="email-contact.js?v=20261024" defer></script>
 </body>
 </html>

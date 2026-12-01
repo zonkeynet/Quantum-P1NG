@@ -1,265 +1,468 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QUANTUM P1NG | ULTIMATE TACTICAL GUIDE</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070f">
+  <title>Protocols &amp; Runtime Architecture — Quantum P1NG (Q-P1NG®)</title>
+  <meta name="description" content="Technical architecture and operational protocol reference for Quantum P1NG: local Android Keystore custody, Tor onion transports, hybrid post-quantum calls, off-grid radio/mesh links, on-device AI and anti-forensic defense.">
+  <link rel="canonical" href="https://www.qp1ng.com/docs/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/bitcount_square_qp1ng.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="qp1ng-docs.css?v=2">
 </head>
-<body>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to protocol reference</a>
 
-<a href="#top" class="float-top"><i class="fas fa-chevron-up"></i></a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Quantum P1NG Home">
+        <img src="../assets/img/qp1ng_icon.webp" alt="" width="40" height="40" style="border-radius: 12px; flex: none;">
+        <span class="brand-title">
+          <strong style="font-family: var(--font-brand); font-size: 1.15rem; letter-spacing: 0.06em;">QUANTUM P1NG</strong>
+          <span>Protocols &amp; Runtime Mirror</span>
+        </span>
+      </a>
 
-<div class="container" id="top">
-    <aside class="sidebar">
-        <div class="sidebar-logo">
-            <i class="fas fa-microchip"></i> Q-P1NG CORE
+      <button type="button" class="mobile-nav-toggle" id="docsNavToggle" aria-expanded="false" aria-controls="docsNav">
+        MENU
+      </button>
+
+      <nav class="nav" id="docsNav" aria-label="Documentation sections">
+        <a href="#mission">Architecture</a>
+        <a href="#onboarding">Vault</a>
+        <a href="#opsec">Transports</a>
+        <a href="#tachyon">Q-CALL</a>
+        <a href="#interface">Tools</a>
+        <a href="#qbrain">Local AI</a>
+        <a href="#emergency">Anti-Forensic</a>
+        <a href="../pro/" class="header-action">Q-P1NG Pro</a>
+        <a href="../index.html" class="header-action">&larr; Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <div class="eyebrow">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>ZERO-TELEMETRY ARCHITECTURE // ANDROID 8.0+</span>
+      </div>
+      <h1 id="hero-title" style="font-family: var(--font-brand); letter-spacing: 0.02em; max-width: 14ch; font-size: clamp(2.2rem, 6vw, 4.4rem);">
+        Protocols &amp; <span>Runtime</span>
+      </h1>
+      <p class="hero-copy">
+        In-app cryptographic boundaries, transport routing, on-device neural engines and emergency workflows in
+        <strong>Quantum P1NG (Q-P1NG&reg;)</strong>. No phone number, no central user directory, no analytics SDKs.
+      </p>
+      <div class="hero-actions">
+        <a href="../pro/#download" class="button primary">Download APK &amp; Verify SHA-256</a>
+        <a href="#opsec" class="button">Transport Matrix</a>
+        <a href="../firmware/guide.html" class="button">T-Deck 433 MHz Guide</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="Cryptographic invariants summary">
+      <div class="device">
+        <div class="device-screen">
+          <div class="screen-top">
+            <span>KERNEL // VERIFIED</span>
+            <span>TELEMETRY: 0</span>
+          </div>
+          <div class="secure-card">
+            <strong>Identity &amp; Message Sealing</strong>
+            <span>RSA-2048 hardware-backed Android Keystore identity; per-message ephemeral AES-256-GCM keys with fixed-size padding.</span>
+          </div>
+          <div class="secure-card">
+            <strong>Post-Quantum Call Handshake</strong>
+            <span>Q-CALL negotiates hybrid X25519MLKEM768 key exchange over P2P or Tor onion relays.</span>
+          </div>
+          <div class="status-grid">
+            <div class="status-tile">STORAGE<br><strong style="color:#fff;font-size:0.86rem;">SQLCipher DB</strong></div>
+            <div class="status-tile">ROUTING<br><strong style="color:#fff;font-size:0.86rem;">Tor .onion / Mesh</strong></div>
+            <div class="status-tile">SIGNATURES<br><strong style="color:#fff;font-size:0.86rem;">Ed25519 / X25519</strong></div>
+            <div class="status-tile">AI RUNTIME<br><strong style="color:#fff;font-size:0.86rem;">100% On-Device</strong></div>
+          </div>
         </div>
-        <ul class="sidebar-nav">
-            <li><a href="#mission"><i class="fas fa-crosshairs"></i> Mission Profile</a></li>
-            <li><a href="#onboarding"><i class="fas fa-id-card"></i> First Setup</a></li>
-            <li><a href="#interface"><i class="fas fa-mobile-alt"></i> Interface Guide</a></li>
-            <li><a href="#opsec"><i class="fas fa-shield-alt"></i> OPSEC Levels</a></li>
-            <li><a href="#tachyon"><i class="fas fa-bolt"></i> Tachyon Calls</a></li>
-            <li><a href="../#security"><i class="fas fa-envelope-open-text"></i> Messaging Ops</a></li>
-            <li><a href="../#q-torrent"><i class="fas fa-cloud-download-alt"></i> Onion Drops (P2P)</a></li>
-            <li><a href="#secure-paste"><i class="fas fa-paste"></i> Secure Paste</a></li>
-            <li><a href="#temp-mail"><i class="fas fa-user-secret"></i> Temporary Email</a></li>
-            <li><a href="#mindmap"><i class="fas fa-project-diagram"></i> Tactical Mind Map</a></li>
-            <li><a href="#qbrain"><i class="fas fa-brain"></i> Q-Brain AI</a></li>
-            <li><a href="#emergency"><i class="fas fa-radiation"></i> Emergency Protocol</a></li>
-            <li><a href="../privacy.html"><i class="fas fa-fingerprint"></i> Privacy Policy</a></li>
-        </ul>
-        <div style="margin-top: 3rem; font-size: 0.7rem; color: var(--text-dim); font-family: monospace;">
-            <p>OPERATIONAL STATUS: <span style="color: var(--primary)">READY</span></p>
-            <p>ENCRYPTION: <span style="color: var(--primary)">AES-GCM-256</span></p>
-            <p>NETWORK: <span style="color: var(--secondary)">GRID ENCRYPTED</span></p>
-        </div>
+      </div>
     </aside>
+  </section>
 
-    <main class="content">
-        <div class="hero-box">
-            <h1>QUANTUM P1NG</h1>
-            <span class="subtitle">Complete Operational Manual & Feature Deep-Dive</span>
-            <div>
-                <span class="badge">SECURE v9.6</span>
-                <span class="badge onion">ONION READY</span>
-                <span class="badge">E2EE VOIP</span>
-                <span class="badge danger">PQC READY</span>
-            </div>
+  <main class="main" id="main-content">
+    <!-- 1. ARCHITECTURE & CRYPTOGRAPHY -->
+    <section class="section" id="mission" aria-labelledby="sec-mission">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 // CRYPTOGRAPHIC CORE</div>
+          <h2 id="sec-mission">Identity, Keys &amp; Zero-Knowledge Storage</h2>
+          <p class="section-description">
+            Every cryptographic primitive runs on your phone. Q-P1NG operates no account server, stores no contact graph,
+            and holds no custodial keys.
+          </p>
         </div>
+      </div>
 
-        <!-- 1. MISSION PROFILE -->
-        <section id="mission">
-            <h2>Mission Profile</h2>
-            <p><strong>Quantum P1NG</strong> is an elite tactical communication suite. It is designed to replace traditional insecure apps with a hardened environment that leaves zero metadata traces. No phone numbers, no emails, no logs.</p>
-            
-            <div class="video-container">
-                <div class="video-overlay">MODULE_01: OVERVIEW</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">SYSTEM OVERVIEW & SECURITY CONCEPTS</span>
-            </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </div>
+          <h3>Hardware-Backed Identity</h3>
+          <p>Your long-term <code>RSA-2048</code> identity key is generated inside the Android Keystore and never leaves the device. Contacts know you by public key fingerprint, never by phone number or email.</p>
+          <div class="tag-list">
+            <span class="tag">Android Keystore</span>
+            <span class="tag">RSA-2048</span>
+            <span class="tag">No Account</span>
+          </div>
+        </article>
 
-            <div class="card-grid">
-                <div class="card">
-                    <h4>Absolute Stealth</h4>
-                    <p>Your identity is a 64-char hash derived from local RSA-4096 keys. The server never sees your name.</p>
-                </div>
-                <div class="card">
-                    <h4>Zero Trust</h4>
-                    <p>All decryption happens locally. Our relay nodes are "blind" and only move encrypted packets.</p>
-                </div>
-            </div>
-        </section>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Sealed &amp; Padded Envelopes</h3>
+          <p>Each message uses a fresh random <code>AES-256-GCM</code> key sealed to the recipient&rsquo;s public key and padded to fixed size blocks to resist payload-size traffic analysis across Tor and offline relays.</p>
+          <div class="tag-list">
+            <span class="tag">AES-256-GCM</span>
+            <span class="tag">Fixed Padding</span>
+            <span class="tag">Ed25519 / X25519</span>
+          </div>
+        </article>
 
-        <!-- 2. FIRST SETUP (ONBOARDING) -->
-        <section id="onboarding">
-            <h2>First Setup (The Vault)</h2>
-            <p>The first time you open the app, you will initialize your <strong>Cryptographic Vault</strong>.</p>
-            <div class="card">
-                <h4>1. Key Generation</h4>
-                <p>Wait for the RSA key generation to finish. This process creates your unique identity on the Grid.</p>
-                <h4 style="margin-top: 15px;">2. Calculator Facade</h4>
-                <p>By default, the app appears as a functional calculator. Enter your <strong>Master PIN</strong> followed by the action key to unlock the tactical suite.</p>
-            </div>
-            
-            <div class="video-container">
-                <div class="video-overlay">MODULE_02: FIRST_SETUP</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">INITIALIZING KEYS & CALCULATOR FACADE</span>
-            </div>
-        </section>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          </div>
+          <h3>SQLCipher Encrypted Vaults</h3>
+          <p>Messages, contacts, Q-Pass credentials, Q-Notes, Q-Agenda entries and Q-SWEEP sightings sit inside <code>SQLCipher</code> databases and encrypted file containers unlocked only during an active session.</p>
+          <div class="tag-list">
+            <span class="tag">SQLCipher</span>
+            <span class="tag">QuantumVault</span>
+            <span class="tag">Zero Cloud Sync</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <!-- 3. INTERFACE GUIDE -->
-        <section id="interface">
-            <h2>Tactical Interface Guide</h2>
-            <p>Every element in the UI is designed for operational security. Here is what the core buttons do:</p>
-            
-            <div class="icon-guide">
-                <div class="icon-box"><i class="fas fa-phone"></i></div>
-                <div>
-                    <h4>Encrypted Voice</h4>
-                    <p>Starts a <strong>Tachyon VOIP Call</strong>. Audio is forced through a secure relay to prevent IP leaking. <em>Best in ONION Mode.</em></p>
-                </div>
-            </div>
+    <!-- 2. VAULT INITIALIZATION -->
+    <section class="section" id="onboarding" aria-labelledby="sec-onboarding">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 // FIRST BOOT &amp; CUSTODY</div>
+          <h2 id="sec-onboarding">Vault Initialization Lifecycle</h2>
+          <p class="section-description">
+            Six guided welcome screens explain permissions, transports and threat boundaries before the local vault is created.
+          </p>
+        </div>
+      </div>
 
-            <div class="icon-guide">
-                <div class="icon-box"><i class="fas fa-video"></i></div>
-                <div>
-                    <h4>Secure Video</h4>
-                    <p>Initiates a live video stream. Optimized for <strong>FAST Mode</strong> to maintain frame rates.</p>
-                </div>
-            </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Local Key Generation</h3>
+            <p class="muted">The phone generates your Android Keystore identity pair, Nostr/mesh signing keys and encrypted SQLCipher master key locally offline.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Master Password, PIN &amp; Biometric Gate</h3>
+            <p class="muted">Configure your unlock secret, auto-lock timeout and optional biometric unlock. Because Q-P1NG holds zero servers or escrow keys, lost master passwords cannot be reset remotely.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Optional Coercion Defenses</h3>
+            <p class="muted">Set a separate <strong>Decoy PIN</strong> (opens a harmless secondary vault) and a <strong>Duress PIN</strong> (triggers immediate cryptographic key destruction), plus face-down lock and shake-to-decoy gestures.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Verified Updates &amp; Offline Licence Check</h3>
+            <p class="muted">Website APKs verify SHA-256, byte size and signing certificate before installing updates. Pro licences are Ed25519-signed tokens verified offline against the public key built into the app.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="icon-guide">
-                <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
-                <div>
-                    <h4>Nuclear Scrubbing</h4>
-                    <p><strong>Status Bar Icon:</strong> When Green, every photo you send is cleaned of metadata (GPS, EXIF, Device ID).</p>
-                </div>
-            </div>
+    <!-- 3. TRANSPORT & ROUTING MATRIX -->
+    <section class="section" id="opsec" aria-labelledby="sec-opsec">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 // NETWORK &amp; OFF-GRID TRANSPORTS</div>
+          <h2 id="sec-opsec">Dynamic Routing &amp; Blackout Links</h2>
+          <p class="section-description">
+            Switch between onion-routed internet invisibility, low-latency P2P links and zero-internet physical transports depending on field conditions.
+          </p>
+        </div>
+      </div>
 
-            <div class="icon-guide">
-                <div class="icon-box"><i class="fas fa-skull"></i></div>
-                <div>
-                    <h4>Burn Chat (Targeted)</h4>
-                    <p>Instantly wipes the selected conversation on your device and sends an "Evaporate" signal to the network node.</p>
-                </div>
-            </div>
+      <div class="table-wrap" role="region" aria-label="Transport security comparison" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Transport</th>
+              <th>Medium</th>
+              <th>Cryptography</th>
+              <th>IP / Metadata Exposure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#fff;">Tor Onion Direct</strong></td>
+              <td>Embedded Tor daemon (<code>.onion</code> peer-to-peer)</td>
+              <td>Tor v3 onion circuit + E2EE <code>AES-256-GCM</code></td>
+              <td>Zero IP exposure between peers; no central message server.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Offline Mailbox</strong></td>
+              <td>Q-P1NG onion Nostr relay (fallback: public relays via Tor)</td>
+              <td>Sealed &amp; padded ciphertext envelope</td>
+              <td>Relay sees public keys, timestamp &amp; padded size; auto-expires after 7 days on Q-P1NG relay.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Fast Direct P2P</strong></td>
+              <td>Direct IP / WebRTC with zero-log STUN discovery</td>
+              <td>E2EE payload + hybrid PQ call session</td>
+              <td>Lowest latency for voice/video; peer and STUN see transient network address.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Local Mesh</strong></td>
+              <td>Bluetooth LE multi-hop &amp; local Wi-Fi LAN</td>
+              <td><code>X25519</code> key agreement + <code>Ed25519</code> signatures</td>
+              <td>Works through cellular &amp; internet shutdowns; short physical range.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">Optical &amp; Acoustic Air-Gap</strong></td>
+              <td>Animated Fountain-Code QR (Luby Transform) &amp; GhostWave audio</td>
+              <td>Authenticated E2EE frames over camera or speaker/mic</td>
+              <td>Zero RF emissions on optical QR; no SIM, Wi-Fi or Bluetooth required.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#fff;">LoRa 433 MHz &amp; VHF Bridge (Pro)</strong></td>
+              <td>LilyGO T-Deck (USB/BLE) &amp; VHF/UHF handheld via AIOC / CM108</td>
+              <td><code>AES-256-GCM</code> chat / <code>Ed25519</code> signed Q-Geo packets</td>
+              <td>Kilometre-class off-grid links; TX always requires explicit operator confirmation and legal radio compliance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-            <div class="video-container">
-                <div class="video-overlay">MODULE_03: UI_NAVIGATION</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">NAVIGATING THE CHAT & TOOLS MENU</span>
-            </div>
-        </section>
+    <!-- 4. Q-CALL POST-QUANTUM VOICE & VIDEO -->
+    <section class="section" id="tachyon" aria-labelledby="sec-qcall">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 // REAL-TIME VOICE &amp; VIDEO</div>
+          <h2 id="sec-qcall">Q-CALL &amp; Secure Voice Pipeline</h2>
+          <p class="section-description">
+            Peer-to-peer encrypted voice, video and Secure Live streams engineered against harvest-now, decrypt-later interception.
+          </p>
+        </div>
+      </div>
 
-        <!-- 4. OPSEC LEVELS -->
-        <section id="opsec">
-            <h2>OPSEC Levels (Dynamic Routing)</h2>
-            <p>Quantum P1NG allows you to change your network routing in real-time using the <strong>Top Selector</strong>:</p>
-            <div class="card-grid">
-                <div class="card" style="border-color: var(--primary)">
-                    <h4 style="color: var(--primary)">FAST MODE</h4>
-                    <p>Uses direct network paths. Extremely fast delivery.</p>
-                    <ul>
-                        <li><i class="fas fa-wifi"></i> Standard Networking</li>
-                        <li><i class="fas fa-bolt"></i> Minimal Latency</li>
-                        <li><i class="fas fa-eye"></i> IP visibile to Node only</li>
-                    </ul>
-                </div>
-                <div class="card" style="border-color: #9c27b0">
-                    <h4 style="color: #9c27b0">ONION MODE</h4>
-                    <p>Wraps all traffic in multiple layers of Tor encryption.</p>
-                    <ul>
-                        <li><i class="fas fa-ghost"></i> Total Anonymity</li>
-                        <li><i class="fas fa-shield-virus"></i> Bypasses Firewalls</li>
-                        <li><i class="fas fa-lock"></i> Masked IP & Location</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="video-container">
-                <div class="video-overlay">MODULE_04: NETWORK_ROUTING</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">SWITCHING BETWEEN FAST & ONION MODE</span>
-            </div>
-        </section>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Hybrid Post-Quantum Key Exchange</h3>
+          <p>Calls negotiate a hybrid <code>X25519MLKEM768</code> session combining classical elliptic-curve Diffie-Hellman with NIST-standardized ML-KEM-768 lattice cryptography, with SAS verification codes on screen.</p>
+          <div class="tag-list">
+            <span class="tag">X25519MLKEM768</span>
+            <span class="tag">P2P WebRTC</span>
+            <span class="tag">Tor Relay Mode</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Voice Changer, Codec 2 &amp; Whisper STT</h3>
+          <p>Apply real-time pitch/formant voice shielding during calls or voice notes, ultra-low-bitrate <code>Codec 2</code> framing for narrowband links, and offline <code>whisper.cpp</code> speech-to-text dictation (Pro).</p>
+          <div class="tag-list">
+            <span class="tag">Real-Time DSP</span>
+            <span class="tag">whisper.cpp</span>
+            <span class="tag">Zero Cloud Audio</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <!-- 5. TACHYON CALLS -->
-        <section id="tachyon">
-            <h2>Tachyon Calls: Zero-IP Discovery</h2>
-            <p>Review the call route available in your installed version. Direct and relay paths have different privacy properties. Verify your contact and the selected route before discussing sensitive material.</p>
-            
-            <div class="video-container">
-                <div class="video-overlay">MODULE_05: VOICE_COMM</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">SECURE VOIP & NO-LEAK CALLS</span>
-            </div>
-        </section>
+    <!-- 5. TACTICAL FIELD MODULES -->
+    <section class="section" id="interface" aria-labelledby="sec-tools">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">05 // INTEGRATED MODULES</div>
+          <h2 id="sec-tools">Field Operations, Maps &amp; Sovereign Tools</h2>
+          <p class="section-description">
+            Self-contained utilities built into the app so sensitive workflows never spill into third-party web services or system clipboards.
+          </p>
+        </div>
+      </div>
 
-        <!-- 6. SECURE PASTE (NEW) -->
-        <section id="secure-paste">
-            <h2>Secure Paste Tool</h2>
-            <p>Need to share credentials or text blobs securely? <strong>Secure Paste</strong> allows you to create encrypted snippets that expire automatically.</p>
-            <ul>
-                <li><strong>Onion Hosting:</strong> Your snippets are served directly from your phone.</li>
-                <li><strong>Self-Destruct:</strong> Set a timer or a "Burn on Read" policy.</li>
-            </ul>
-            <div class="video-container">
-                <div class="video-overlay">MODULE_06: SECURE_PASTE</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">HOW TO USE THE SECURE PASTE TOOL</span>
-            </div>
-        </section>
+      <div class="grid cols-3">
+        <article class="card" id="secure-paste">
+          <h3>Secure Paste &amp; Q-Torrent</h3>
+          <p>Host self-destructing encrypted snippets directly from your phone&rsquo;s <code>.onion</code> service (timer or burn-on-read), or share large files privately across trusted contacts with <a href="../index.html#q-torrent" style="color:var(--cyan);">Q-Torrent</a>.</p>
+          <div class="tag-list">
+            <span class="tag">.onion Paste</span>
+            <span class="tag">Burn on Read</span>
+            <span class="tag">P2P File Swarm</span>
+          </div>
+        </article>
 
-        <!-- 7. TEMP MAIL (NEW) -->
-        <section id="temp-mail">
-            <h2>Temporary Tactical Email</h2>
-            <p>Protect your identity on the web. Generate <strong>Disposable Email Addresses</strong> directly inside Quantum P1NG.</p>
-            <div class="card">
-                <p><i class="fas fa-random"></i> <strong>Random Generation:</strong> Get a new address with one tap.</p>
-                <p><i class="fas fa-inbox"></i> <strong>Live Inbox:</strong> Receive confirmation codes or links anonymously.</p>
-                <p><i class="fas fa-trash-alt"></i> <strong>Instant Cleanup:</strong> All mail data is wiped when you close the tool.</p>
-            </div>
-            <div class="video-container">
-                <div class="video-overlay">MODULE_07: TEMP_MAIL</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">PROTECTING YOUR IDENTITY WITH TEMP EMAILS</span>
-            </div>
-        </section>
+        <article class="card" id="temp-mail">
+          <h3>Tor-First Temporary Mail</h3>
+          <p>Create disposable inboxes registered via on-device proof-of-work with no account or device ID. Reached over Tor by default, up to 3 addresses per 24h, automatically purged upon expiry.</p>
+          <div class="tag-list">
+            <span class="tag">PoW Token</span>
+            <span class="tag">Tor Default</span>
+            <span class="tag">Auto-Purge</span>
+          </div>
+        </article>
 
-        <!-- 8. TACTICAL MIND MAP (NEW) -->
-        <section id="mindmap">
-            <h2>Tactical Mind Map</h2>
-            <p>Visualize your intelligence and plan operations. The <strong>Mind Map Screen</strong> allows you to link contacts, files, and notes in a private graph.</p>
-            <ul>
-                <li><strong>Z-Index Navigation:</strong> Zoom in/out of complex mission data.</li>
-                <li><strong>Contact Linking:</strong> Drag and drop your encrypted contacts onto the map to build organizational trees.</li>
-            </ul>
-            <div class="video-container">
-                <div class="video-overlay">MODULE_08: MIND_MAP</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">USING THE TACTICAL MIND MAP</span>
-            </div>
-        </section>
+        <article class="card" id="mindmap">
+          <h3>Q-Map &amp; Q-Geo Offline GIS</h3>
+          <p>Collaborate on signed mind maps (<a href="../index.html#q-map-engine" style="color:var(--cyan);">Q-Map</a>) and navigate offline <code>.pmtiles</code> vector maps (<a href="../pmtiles.html" style="color:var(--cyan);">Q-Geo Studio</a>) with 27-byte signed hazard reports and ~111 m rounded location privacy by default.</p>
+          <div class="tag-list">
+            <span class="tag">PMTiles Offline</span>
+            <span class="tag">26 Hazard Codes</span>
+            <span class="tag">MindMap Sync</span>
+          </div>
+        </article>
 
-        <!-- 9. Q-BRAIN AI -->
-        <section id="qbrain">
-            <h2>Q-Brain: Local Intelligence Core</h2>
-            <p>Analyze data using <strong>local LLaMA AI</strong>. No cloud servers are involved. Your queries stay on your phone.</p>
-            <div class="card">
-                <h4><i class="fas fa-file-pdf"></i> Document Intel</h4>
-                <p>Send a PDF or a Document to the chat. Activate Q-Brain and ask questions about the file content. <strong>100% Offline.</strong></p>
-            </div>
-            <div class="video-container">
-                <div class="video-overlay">MODULE_09: QBRAIN_AI</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">LOCAL AI DOCUMENT ANALYSIS</span>
-            </div>
-        </section>
+        <article class="card">
+          <h3>Metadata Scrub &amp; Q-CAM</h3>
+          <p>Automatically strip EXIF, GPS, camera serials and ancillary chunks before media leaves your device, with on-device face/plate blurring in <a href="../index.html#q-cam" style="color:var(--cyan);">Q-CAM</a>.</p>
+          <div class="tag-list">
+            <span class="tag">EXIF / GPS Strip</span>
+            <span class="tag">Face Blur</span>
+          </div>
+        </article>
 
-        <!-- 10. EMERGENCY PROTOCOL -->
-        <section id="emergency">
-            <h2>Emergency Protocol (Rad-Wipe)</h2>
-            <p>If physical security is compromised, execute the <strong>RAD-WIPE SEQUENCE</strong>.</p>
-            <div class="card" style="border-color: var(--danger); background: rgba(255, 53, 94, 0.05);">
-                <p>Emergency wipe may destroy local keys and remove selected app data. It can be irreversible and does not guarantee physical erasure of flash storage or removal of copies held elsewhere.</p>
-            </div>
-            <div class="video-container">
-                <div class="video-overlay">MODULE_10: EMERGENCY</div>
-                <i class="fas fa-play-circle"></i>
-                <span class="meta">HOW TO EXECUTE A COMPLETE SYSTEM WIPE</span>
-            </div>
-        </section>
+        <article class="card">
+          <h3>Q-SWEEP Counter-Surveillance</h3>
+          <p>Pro: Bluetooth LE tracker guard (keyed-hash MACs, encrypted local store, 24h position expiry), Wi-Fi/BLE inspection and magnetic sensor probe.</p>
+          <div class="tag-list">
+            <span class="tag">Tracker Guard</span>
+            <span class="tag">BLE / Wi-Fi Scan</span>
+          </div>
+        </article>
 
-        <footer style="margin-top: 6rem; padding: 3rem 0; border-top: 1px solid var(--surface-light); text-align: center;">
-            <p style="color: var(--primary); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">&copy; 2026 ZONKEYNET / Q-P1NG OPERATIONAL TEAM</p>
-            <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 10px;">Tactical Communication Security Architecture</p>
-            <p style="font-size: 0.8rem; margin-top: 10px;"><a href="../index.html" style="color: var(--primary);">Quantum P1NG</a> &middot; <a href="https://globe.qp1ng.com/" target="_blank" rel="noopener" style="color: var(--primary);">Q-P1NG Globe &#8599;</a></p>
-        </footer>
-    </main>
-</div>
+        <article class="card">
+          <h3>Bitcoin Self-Custody Vault</h3>
+          <p>Pro: non-custodial <code>BIP84</code> native SegWit wallet built on BDK, watch-only descriptors, in-chat QR payment requests and Electrum routing over Tor when active.</p>
+          <div class="tag-list">
+            <span class="tag">BDK BIP84</span>
+            <span class="tag">Electrum via Tor</span>
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <!-- 6. ON-DEVICE AI -->
+    <section class="section" id="qbrain" aria-labelledby="sec-qbrain">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">06 // LOCAL NEURAL ENGINES (PRO)</div>
+          <h2 id="sec-qbrain">Q-Brain, Q-Dream &amp; ActionForge Governance</h2>
+          <p class="section-description">
+            Quantized language, vision, speech and diffusion models execute locally on Android hardware. Prompts and documents stay on your phone unless you explicitly configure your own external API key.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>llama.cpp Chat, Vision &amp; Document Intel</h3>
+          <p>Run GGUF text and multimodal vision models offline. Tool calls pass through deterministic governance gates: risky actions (network, radio TX, vault access) require explicit operator approval unless permitted by a local <a href="../index.html#action-forge" style="color:var(--cyan);">Q-Scenario</a> rule.</p>
+          <div class="tag-list">
+            <span class="tag">llama.cpp</span>
+            <span class="tag">SmolVLM2 / Gemma / Qwen</span>
+            <span class="tag">Tool Governance</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Q-Dream Image Engine &amp; Linux Sandbox</h3>
+          <p>Generate images offline on-device with Q-Dream packs, and run command-line workflows inside an isolated PRoot Alpine Linux sandbox (available in the self-updating website APK edition).</p>
+          <div class="tag-list">
+            <span class="tag">On-Device Diffusion</span>
+            <span class="tag">Alpine PRoot Shell</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. ANTI-FORENSIC & EMERGENCY PROTOCOL -->
+    <section class="section" id="emergency" aria-labelledby="sec-emergency">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">07 // COERCION &amp; EMERGENCY DEFENSE</div>
+          <h2 id="sec-emergency">Anti-Forensic Keyboard, Decoy &amp; Panic Wipe</h2>
+          <p class="section-description">
+            Layered defenses designed for checkpoints, device inspection and physical seizure scenarios.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-bottom: 1rem;">
+        <article class="card">
+          <h3>In-App Secure Keyboard &amp; Calculator Disguise</h3>
+          <p>Type sensitive messages without exposing keystrokes or clipboard history to third-party Android IMEs, with one-tap clipboard flush and an instant calculator screen cover.</p>
+        </article>
+        <article class="card">
+          <h3>Decoy Vault, Duress PIN &amp; Key Destruction</h3>
+          <p>A Decoy PIN opens a separate benign vault; shaking switches to decoy and placing the phone face down locks the session. Entering the Duress PIN or triggering Panic Wipe destroys the Android Keystore keys first, then deletes SQLCipher databases, vaults, AI models and caches.</p>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>Forensic &amp; Hardware Note:</strong> Destroying the Android Keystore keys renders encrypted application databases unreadable at the cryptographic layer. Because modern mobile flash storage uses wear-levelling controllers, no user-space app can guarantee physical erasure of raw NAND blocks or revoke copies already delivered to remote recipients.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Quantum P1NG (Q-P1NG&reg;)</strong> &bull; &copy; 2026 ZonkeyNet. All Rights Reserved.<br>
+        <span>Support: <a href="#email-support" data-email="support" style="color:var(--cyan);">Show support email</a><noscript> (support [at] qp1ng [dot] com)</noscript></span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap: 0.5rem 1.1rem;">
+        <a href="../index.html" style="color:var(--cyan);">Home</a>
+        <a href="../pro/" style="color:var(--green);">Q-P1NG Pro</a>
+        <a href="../pmtiles.html">Q-Geo Map Studio</a>
+        <a href="../firmware/guide.html">T-Deck Firmware</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../license.html">EULA</a>
+        <a href="../refund.html">Refunds</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("docsNavToggle");
+      var nav = document.getElementById("docsNav");
+      if (!btn || !nav) return;
+      function closeNav() {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target.closest("a")) closeNav();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeNav();
+      });
+      document.addEventListener("click", function (e) {
+        if (!nav.contains(e.target) && !btn.contains(e.target)) closeNav();
+      });
+    })();
+  </script>
+  <script src="../email-contact.js?v=20261024" defer></script>
 </body>
 </html>

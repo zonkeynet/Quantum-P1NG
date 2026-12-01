@@ -132,7 +132,17 @@ html:has(body.qmap-modal-open, body.btc-modal-open, body.qgeo-modal-open) {
   overflow: hidden !important;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 body {
   font-family: var(--font-sans);
@@ -15835,7 +15845,54 @@ html.perf-lite .stack-scan-band {
   animation: none !important;
 }
 
+/* Mobile & perf-lite GPU optimization: replace multi-megapixel Gaussian blur passes with pure radial gradients
+   and keep backdrop-filter strictly for sticky navigation/modals so scrolling stays locked at 60/120 Hz. */
+html.perf-lite .qai-halo,
+html.perf-lite .air-gap-glow,
+html.perf-lite .af-glow,
+html.perf-lite .qsat-glow,
+html.perf-lite .qgeo-glow,
+html.perf-lite .qgeo-banner-glow,
+html.perf-lite .qfeed-glow {
+  filter: none !important;
+}
+
+html.perf-lite .sdr-hw-glow--cyan {
+  filter: none !important;
+  background: radial-gradient(circle, rgba(0, 242, 255, 0.42) 0%, transparent 72%) !important;
+}
+
+html.perf-lite .sdr-hw-glow--teal {
+  filter: none !important;
+  background: radial-gradient(circle, rgba(0, 229, 200, 0.42) 0%, transparent 72%) !important;
+}
+
 @media (max-width: 760px) {
+  .qai-halo,
+  .air-gap-glow,
+  .af-glow,
+  .qsat-glow,
+  .qgeo-glow,
+  .qgeo-banner-glow,
+  .qfeed-glow {
+    filter: none !important;
+  }
+
+  .sdr-hw-glow--cyan {
+    filter: none !important;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.42) 0%, transparent 72%) !important;
+  }
+
+  .sdr-hw-glow--teal {
+    filter: none !important;
+    background: radial-gradient(circle, rgba(0, 229, 200, 0.42) 0%, transparent 72%) !important;
+  }
+
+  main > section * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
   .hero--definitive #heroSignalCanvas,
   .mission-pro-section .mission-field-canvas,
   .security-protocol-section .sp-protocol-canvas {
@@ -32778,4 +32835,42 @@ html:lang(ar) pre, html:lang(fa) pre, html:lang(my) pre { font-family: "JetBrain
 @media (prefers-reduced-motion: reduce) {
   .topbar .nav-dropdown, .topbar .nav-drop-item { transition: none !important; filter: none; }
   .topbar .nav-dropdown::before { display: none; }
+}
+
+/* Mobile ergonomics: prevent iOS Safari forced viewport auto-zoom on form fields (< 16px)
+   and ensure secondary interactive controls meet comfortable touch target heights. */
+@media (max-width: 768px) {
+  main input[type="text"],
+  main input[type="search"],
+  main input[type="email"],
+  main input[type="url"],
+  main input:not([type]),
+  main select,
+  main textarea,
+  #lora-input,
+  .af-select,
+  .action-forge-section .af-select,
+  .qgeo-select,
+  .qgeo-input {
+    font-size: 16px !important;
+  }
+
+  #dlHubClose,
+  .dl-board-close,
+  .af-mode-toggle,
+  #af-clip-flush-btn {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .anti-forensic-section .af-kb-tool {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }

@@ -2553,7 +2553,7 @@
   "Phantom Snake",
   "Collect glowing nodes, dodge your own tail; crossing an edge wraps you around.",
   "Q-Blocks quantum block engine with QP1NG mascot",
-  "SHADOW TETRIS",
+  "Q-BLOCKS",
   "Q-Blocks",
   "Clear rows, hold one piece a turn; a shadow shows exactly where it lands.",
   "Bit Eater buffer cleaning maze with QP1NG mascot",
@@ -2675,7 +2675,6 @@
  ],
  "messages": [
   "COPIED",
-  "[ ACCESS GRANTED ]",
   "REPLAY_BUFFER",
   "REPLAY_FAIL",
   "MIN",
