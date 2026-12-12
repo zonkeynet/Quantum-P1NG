@@ -1,38 +1,39 @@
 {
-  "version": 55,
-  "updatedAt": "2026-11-17",
+  "version": 56,
+  "updatedAt": "2026-12-12",
   "format": "qp1ng-ai-catalog-index-v1",
-  "totalPacks": 91,
+  "totalPacks": 94,
   "totalFeaturePacks": 6,
   "totalVisionCandidates": 8,
   "fullCatalog": {
     "manifest": "../manifest.json",
-    "sha256": "ed2115868f77ef28be4edb32b6b7f50425fc454fe0de5107a93e9d0970d7c5f0",
-    "sizeBytes": 194502
+    "sha256": "a4bf3ec4ea3bd22317e42368abcb1b20166117a89eb49d34c2b14f7696207358",
+    "sizeBytes": 197536
   },
   "compactCatalog": {
     "manifest": "../manifest.min.json",
-    "sha256": "ed2115868f77ef28be4edb32b6b7f50425fc454fe0de5107a93e9d0970d7c5f0",
-    "sizeBytes": 194502
+    "sha256": "a4bf3ec4ea3bd22317e42368abcb1b20166117a89eb49d34c2b14f7696207358",
+    "sizeBytes": 197536
   },
   "sections": {
     "text": {
       "title": "Text & Reasoning",
       "manifest": "manifest_text.json",
-      "sha256": "006f264f556caa72faeb4fa990805de90dda5720f6b5fc51d71118dc19411d27",
-      "sizeBytes": 93443,
-      "packsCount": 47,
+      "sha256": "c2aac2c990a2493b5721b0aee54438826996a56d9f837a84b7ea4b801bd2b27b",
+      "sizeBytes": 97047,
+      "packsCount": 50,
       "categories": [
         "llm",
         "vision",
         "embedding",
-        "translation"
+        "translation",
+        "knowledge"
       ]
     },
     "voice": {
       "title": "Speech & Voice",
       "manifest": "manifest_voice.json",
-      "sha256": "fc1e777e5c16a7c7471a75f927abca3305f279755bce7a5eeda17e6a651673ee",
+      "sha256": "54e39dc102450f11c1fca1efc0e30e8316ef796343bcbef5f389d7cff96fb961",
       "sizeBytes": 23877,
       "packsCount": 21,
       "categories": [
@@ -42,7 +43,7 @@
     "image": {
       "title": "Image Generation",
       "manifest": "manifest_image.json",
-      "sha256": "f6597ded3b06e43b993e81ef80a62b72dde12fc303a1fdd524f84c5138bdd8b7",
+      "sha256": "adb21fa3b27f4ed2f3a57931f4aedc3d6af2de03fda8f26b23980f6192d375bf",
       "sizeBytes": 107417,
       "packsCount": 15,
       "categories": [
@@ -52,7 +53,7 @@
     "image_tools": {
       "title": "Image Tools",
       "manifest": "manifest_image.json",
-      "sha256": "f6597ded3b06e43b993e81ef80a62b72dde12fc303a1fdd524f84c5138bdd8b7",
+      "sha256": "adb21fa3b27f4ed2f3a57931f4aedc3d6af2de03fda8f26b23980f6192d375bf",
       "sizeBytes": 107417,
       "packsCount": 8,
       "categories": [
@@ -68,84 +69,91 @@
     "llm": {
       "title": "Language Models",
       "manifest": "llm.json",
-      "sha256": "2669303b17479542e217b2581213d28f8cba81c8f45e9f69f4b397335902ef4b",
+      "sha256": "29eb40824564d90a31445d7efb001fb4c77be83d0090ba68a6ea01b72a6bdb54",
       "sizeBytes": 42137,
       "packsCount": 28
     },
     "vision": {
       "title": "Vision & Multimodal",
       "manifest": "vision.json",
-      "sha256": "7eac13ff2ff036e6c6117dd047d8a739655851c7d5a0a842893ad8be5e4ca6ba",
+      "sha256": "b3e6942ad373fb746d0ebaff55105ce559f3e1825f8b01e11e24cdbd991de38e",
       "sizeBytes": 36655,
       "packsCount": 11
     },
     "embedding": {
       "title": "Embeddings & Retrieval",
       "manifest": "embedding.json",
-      "sha256": "866b1d443d2fa1338c4e9592f1e613f61323e2f1e1144a930232ff6cec9c1288",
+      "sha256": "c405f52e9bdbdc86927fa03cfa348a43d0d32e68050eec34303acde106013a9a",
       "sizeBytes": 8664,
       "packsCount": 5
     },
     "translation": {
       "title": "Translation",
       "manifest": "translation.json",
-      "sha256": "2d59fa6fc794bf6192ee3f27e8efae3e4621763a4bc3ed006129572f334d0d1a",
+      "sha256": "cedf010eb25a389d6a97760c80ec687e3cce1dfd6a75d3f007dbe887e3f0fb3d",
       "sizeBytes": 4880,
+      "packsCount": 3
+    },
+    "knowledge": {
+      "title": "Encyclopedias",
+      "manifest": "knowledge.json",
+      "sha256": "4c2710eb93d9fd0b0d85259751b6817a3b40e20689ebb0f764e6d4bacfbbfd96",
+      "sizeBytes": 3774,
       "packsCount": 3
     },
     "speech": {
       "title": "Speech & Voice",
       "manifest": "speech.json",
-      "sha256": "edc8ada08ae3473d3343fefe473c6a3edc6734064c86845d6ba209089140e1c9",
+      "sha256": "e12dbeaabd77f1a130db57893dabc088bf6d5c96654d08c1b74a3b10921b2b35",
       "sizeBytes": 23554,
       "packsCount": 21
     },
     "image_gen": {
       "title": "Image Generation",
       "manifest": "image_gen.json",
-      "sha256": "258a0d5cbb19d091dbc31647239b615bff79ee904978a39ff98d2cb9c16d9b4b",
+      "sha256": "85c0d5588894eeab1c17cd733f6cbe2e2f6d4fb72a0c3da54fb88e4536fb9244",
       "sizeBytes": 83003,
       "packsCount": 15
     },
     "ocr": {
       "title": "Text Reading (OCR)",
       "manifest": "ocr.json",
-      "sha256": "13a2c4c59bf02161ab67bc13504ec8f85effe12828378823adde79045f2e2088",
+      "sha256": "056e951da90efd6efc3574e3eb893e4da5e51160bb8d4ed3f32e94ca8de58f5a",
       "sizeBytes": 5768,
       "packsCount": 2
     },
     "segmentation": {
       "title": "Cut-outs",
       "manifest": "segmentation.json",
-      "sha256": "17cb57140d0a682345ab8aef1a9ea9597cd253dc8532de11b15e6ecbbc9087ef",
+      "sha256": "c16924bb467a6d0f9c605ed14c2db24267515f92fac1c05b4c7d160c4414f230",
       "sizeBytes": 6476,
       "packsCount": 2
     },
     "erase": {
       "title": "Object removal",
       "manifest": "erase.json",
-      "sha256": "deb1fa38f596f324fbb5d8870647f46a9afaa777a5f6d23585c0dd3c0e23bfc3",
+      "sha256": "0b1a4a46edee101842b1b0bbb28e396538fbba6561d0e561941aa9628f733b7f",
       "sizeBytes": 2272,
       "packsCount": 1
     },
     "upscale": {
       "title": "Upscaling",
       "manifest": "upscale.json",
-      "sha256": "0a9e82d5a1d182bb39c2b6b7d25ecf30e2ba5216672a70b7a09e397e3319bd34",
+      "sha256": "24e1da22b6e159299959437b994f49210b1cf2e23c80459988dc22136df53841",
       "sizeBytes": 2652,
       "packsCount": 1
     },
     "guide": {
       "title": "Drawing guides",
       "manifest": "guide.json",
-      "sha256": "d1e64ff087dce247ddf1f4813cea8516546f4b812043e7de7152d58c02fb2292",
+      "sha256": "68eb679f788729bab37713cbd6b551d2ae9d86bd53da7443a54f1b58ee36b5d4",
       "sizeBytes": 7073,
       "packsCount": 2
     }
   },
   "features": {
     "manifest": "manifest_features.json",
-    "sha256": "be4d198647d6a0eff87831cbad15a9726b87a0a0a6f5df84ef77787492639ca2",
+    "sha256": "71ab107e2853d63f523a83ad47944fd919c9ddc2b455d591688fcc66840296ab",
     "sizeBytes": 18492,
     "featurePacksCount": 6,
     "hasSandbox": true
