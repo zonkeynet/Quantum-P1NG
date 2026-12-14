@@ -5,3 +5,6 @@ docs/manifest.min.json -text
 docs/categories/*.json -text
 # Map files are installed only if their SHA-256 matches the app: never convert them.
 docs/maps/** binary
+# The skill catalog: the app checks each file against its signed SHA-256. Never convert line endings.
+docs/skills/** -text
+docs/.well-known/** -text
