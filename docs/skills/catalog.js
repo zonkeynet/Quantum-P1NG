@@ -28,8 +28,8 @@ function shown(item) {
   const it=item.locales && item.locales.it;
   return it ? {title:it.title, line:it.short_desc, lang:"it"} : {title:item.name || item.title, line:item.short_desc, lang:"en"};
 }
-/** The name to write in the chat: the Italian alias when there is one («/q-sintesi»). */
-function call(s) { return (s.aliases && s.aliases[0]) || s.id; }
+/** The name to write in the chat: its English name, the skills' language («/q-summarize»); an alias calls it too. */
+function call(s) { return s.id; }
 async function bytes(url, max, hash) {
   const result=await fetch(url,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
   check(result.ok && Number(result.headers.get("content-length"))<=max);
@@ -189,6 +189,7 @@ async function details(s) {
       const refs=Object.keys(meta.refs||{}).length;
       audit([
         ["Versione",meta.version],
+        ...(meta.aliases.length?[["Anche",meta.aliases.map(a=>"/"+a).join(", ")]]:[]),
         ["Si attiva",meta.activation==="auto"?"Da sola, quando chiedi "+meta.triggers.slice(0,6).map(t=>"«"+t+"»").join(", ")
           :"Solo quando la chiami: /"+call(s)],
         ["Cosa usa",meta.kind==="tool"?"Uno strumento di Q-P1NG, sul telefono":"Il modello di testo del telefono"],
