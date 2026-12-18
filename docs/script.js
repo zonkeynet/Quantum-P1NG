@@ -4041,8 +4041,8 @@ function T(text, values) {
         status: 'POLICY READY',
         badge: 'LAYER 01 // LOCAL CORE',
         brief: 'Private assistant runtime',
-        text: 'Generation, memory, vision and guarded tool calls run on the phone, one model job at a time.',
-        pills: ['Local GGUF', 'AiPack LLM', 'Vision Intake', 'Zero Telemetry'],
+        text: 'Generation, memory, vision, document archives, offline Wikipedia and guarded tool calls run on the phone, or pair with Q-P1NG Node on PC.',
+        pills: ['Local GGUF', 'Offline Wiki ZIM', 'Document RAG', 'Q-P1NG Node'],
         meter: '94%',
         chip: 'LOCAL_RUNTIME',
         cmd: 'qbrain.start --runtime local --tools governed',
@@ -4059,8 +4059,8 @@ function T(text, values) {
         status: 'COMPUTATION READY',
         badge: 'LAYER 02 // MULTIMODAL',
         brief: 'AiPack runtime catalog',
-        text: 'Image generation, LLM, embedding, Whisper STT, translation and TTS packs, accelerated on the phone and SHA-256 checked.',
-        pills: ['Image Gen', 'Whisper STT', 'TTS Voice', 'Diffusion', 'Multimodal'],
+        text: '97 signed packs across 11 categories: LLM, vision, Q-Dream Studio, reranked RAG, offline Wikipedia, OCR, Whisper STT, translation and TTS.',
+        pills: ['Q-Dream Studio', 'Offline Wiki', 'Whisper & RNNoise', 'PaddleOCR', '97 Packs'],
         meter: '91%',
         chip: 'MULTIMODAL_VPU',
         cmd: 'aipacks.scan --types image,vision,llm,stt,tts,embedding',
@@ -5629,7 +5629,7 @@ function T(text, values) {
   let fps = 24;
 
   const payloads = [
-    { label: 'ENCRYPTED_VAULT_BACKUP (0.9 MB)', size: 943718, parts: 96, classStr: 'OpticalFountain.kt / OpticalQrStream.kt' },
+    { label: 'ENCRYPTED_VAULT_BACKUP (12.4 MB)', size: 13002342, parts: 96, classStr: 'QPhotonStream.kt / OpticalErasureCode.kt' },
     { label: 'IDENTITY_KEYRING (4.8 KB)', size: 4915, parts: 12, classStr: 'NfcIdentityManager.kt / OpticalPrivateFiles.kt' },
     { label: 'OFFLINE_MAP_EXTRACT (0.8 MB)', size: 838861, parts: 260, classStr: 'QGeoOfflineMapPack.kt / LocalLinkTransport.kt' },
     { label: 'EMERGENCY_FIELD_REPORT (18.5 KB)', size: 18944, parts: 32, classStr: 'QGeoReportWizard.kt / OfflineAcousticHandshakeManager.kt' },
@@ -5640,23 +5640,23 @@ function T(text, values) {
   // Preset Mode Data
   const modeConfigs = {
     optical: {
-      modeName: 'OPTICAL_FOUNTAIN_STREAM',
-      telemetry: 'FPS: 4-12 | LOSS_REPAIR: ACTIVE',
+      modeName: 'QPHOTON_REED_SOLOMON_QR',
+      telemetry: 'UP TO 30/S | REED-SOLOMON: ACTIVE',
       rfStat: 'NO RF LINK REQUIRED',
       rfColor: 'var(--neon-green)',
-      rateStat: '4-12 FRAMES/SEC',
+      rateStat: 'UP TO 30 FRAMES/SEC',
       hashStat: 'SHA256::VERIFIED',
       intelTag: 'OPTICAL LINK · CAMERA TO SCREEN',
-      title: 'Animated Fountain Codes (Luby Transform)',
-      desc: 'Screen to camera, one way, up to 1 MiB. Fountain codes (Hummingbird, 32 KiB pages) rebuild the encrypted file through lost or blocked frames.',
+      title: 'Q-Photon & Reed-Solomon QR (QOF2)',
+      desc: 'Screen to camera, one way, up to 16 MiB, phone-to-phone or with Q-P1NG Node on PC. Cauchy Reed-Solomon blocks rebuild encrypted or direct offline files despite lost frames.',
       medium: 'Display Photons → Camera Sensor',
       detect: 'Line of sight required',
       detectColor: 'var(--neon-green)',
       attack: 'Camera and display processing',
-      sourceClass: 'OpticalFountain.kt / OpticalQrStream.kt',
+      sourceClass: 'QPhotonStream.kt / OpticalErasureCode.kt',
       log: [
-        '> FOUNTAIN_PAGE_0: 32768 BYTES [SYSTEMATIC SWEEP: COMPLETE]',
-        '> RATELESS_REPAIR_PART: BURST #12 TRANSMITTED (CRC32: 0x514F4631)',
+        '> QPHOTON_BLOCK_0: 376 BYTES [REED-SOLOMON QOF2: COMPLETE]',
+        '> PARITY_REPAIR_SLICE: BURST #12 TRANSMITTED (CRC32: 0x514F4632)',
         '> PERSPECTIVE_TRACKING: 4 CORNERS LOCKED // JITTER: 0.04ms'
       ]
     },
@@ -6166,7 +6166,7 @@ function T(text, values) {
 
     ctx.font = '10px monospace';
     ctx.fillStyle = '#00f2ff';
-    ctx.fillText('OPTICAL_FOUNTAIN_STREAM // TX_LOCK', ox + 10, 30);
+    ctx.fillText('QPHOTON_REED_SOLOMON_QR // TX_LOCK', ox + 10, 30);
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
     ctx.font = '9px monospace';
@@ -7439,7 +7439,7 @@ function T(text, values) {
     'jq': [
       '{',
       '  "node_id": "qp1ng-alpha-99",',
-      '  "transport": "OPTICAL_FOUNTAIN_QR",',
+      '  "transport": "QPHOTON_OPTICAL_QOF2",',
       '  "mtu_bytes": 1024,',
       '  "fec_redundancy": "40%",',
       '  "status": "AIRGAP_OPERATIONAL"',

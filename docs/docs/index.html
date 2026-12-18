@@ -138,7 +138,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
           </div>
           <h3>SQLCipher Encrypted Vaults</h3>
-          <p>Messages, contacts, Q-Pass credentials, Q-Notes, Q-Agenda entries and Q-SWEEP sightings sit inside <code>SQLCipher</code> databases and encrypted file containers unlocked only during an active session.</p>
+          <p>Messages, contacts, Q-Pass credentials, Q-Notes dossiers, Q-Agenda entries and Q-SWEEP sightings sit inside <code>SQLCipher</code> databases and encrypted file containers, with optional Master Password or biometric lock across 9 sensitive sections.</p>
           <div class="tag-list">
             <span class="tag">SQLCipher</span>
             <span class="tag">QuantumVault</span>
@@ -237,14 +237,14 @@
             </tr>
             <tr>
               <td><strong style="color:#fff;">Optical &amp; Acoustic Air-Gap</strong></td>
-              <td>Animated Fountain-Code QR (Luby Transform) &amp; GhostWave audio</td>
-              <td>Authenticated E2EE frames over camera or speaker/mic</td>
-              <td>Zero RF emissions on optical QR; no SIM, Wi-Fi or Bluetooth required.</td>
+              <td>Q-Photon / Cauchy Reed-Solomon QR (<code>QOF2</code>, up to 16 MiB) &amp; acoustic handshake</td>
+              <td>Authenticated E2EE, one-time invite key or direct offline frames over camera or speaker/mic</td>
+              <td>Zero RF emissions on optical QR (phone-to-phone or with Q-P1NG Node on PC); no SIM, Wi-Fi or Bluetooth required.</td>
             </tr>
             <tr>
               <td><strong style="color:#fff;">LoRa 433 MHz &amp; VHF Bridge (Pro)</strong></td>
-              <td>LilyGO T-Deck (USB/BLE) &amp; VHF/UHF handheld via AIOC / CM108</td>
-              <td><code>AES-256-GCM</code> chat / <code>Ed25519</code> signed Q-Geo packets</td>
+              <td>LilyGO T-Deck (USB/BLE) &amp; VHF/UHF handheld via AIOC / CM108 (Codec 2, COFDM, Q-AirChat)</td>
+              <td><code>AES-256-GCM</code> chat, compressed photo &amp; 8 kHz voice bursts / <code>Ed25519</code> signed Q-Geo packets</td>
               <td>Kilometre-class off-grid links; TX always requires explicit operator confirmation and legal radio compliance.</td>
             </tr>
           </tbody>
@@ -275,11 +275,11 @@
           </div>
         </article>
         <article class="card">
-          <h3>Voice Changer, Codec 2 &amp; Whisper STT</h3>
-          <p>Apply real-time pitch/formant voice shielding during calls or voice notes, ultra-low-bitrate <code>Codec 2</code> framing for narrowband links, and offline <code>whisper.cpp</code> speech-to-text dictation (Pro).</p>
+          <h3>RNNoise Clean Voice, Disguise, TTS &amp; Whisper</h3>
+          <p>Clean background noise with Xiph <code>RNNoise</code>, apply pitch/formant shielding (<code>Ghost</code>, <code>Robot</code>, <code>Shadow</code>, <code>Studio</code>) or local voice clone, frame ultra-low-bitrate <code>Codec 2</code>, read aloud with <code>Kokoro 82M</code>, and dictate offline with <code>whisper.cpp</code> (Pro).</p>
           <div class="tag-list">
-            <span class="tag">Real-Time DSP</span>
-            <span class="tag">whisper.cpp</span>
+            <span class="tag">RNNoise &amp; DSP</span>
+            <span class="tag">whisper.cpp &amp; Kokoro</span>
             <span class="tag">Zero Cloud Audio</span>
           </div>
         </article>
@@ -321,20 +321,20 @@
 
         <article class="card" id="mindmap">
           <h3>Q-Map &amp; Q-Geo Offline GIS</h3>
-          <p>Collaborate on signed mind maps (<a href="../index.html#q-map-engine" style="color:var(--cyan);">Q-Map</a>) and navigate offline <code>.pmtiles</code> vector maps (<a href="../pmtiles.html" style="color:var(--cyan);">Q-Geo Studio</a>) with 27-byte signed hazard reports and ~111 m rounded location privacy by default.</p>
+          <p>Build private local or shared signed-delta mind maps and dossiers (<a href="../index.html#q-map-engine" style="color:var(--cyan);">Q-Map</a>), and navigate offline <code>.pmtiles</code> vector maps (<a href="../pmtiles.html" style="color:var(--cyan);">Q-Geo Studio</a>) with 8 themes, offline city and street search, 27-byte signed hazard reports and ~111 m rounded location privacy.</p>
           <div class="tag-list">
-            <span class="tag">PMTiles Offline</span>
-            <span class="tag">26 Hazard Codes</span>
-            <span class="tag">MindMap Sync</span>
+            <span class="tag">PMTiles &amp; Offline Search</span>
+            <span class="tag">8 Map Themes</span>
+            <span class="tag">MindMap &amp; Dossiers</span>
           </div>
         </article>
 
         <article class="card">
           <h3>Metadata Scrub &amp; Q-CAM</h3>
-          <p>Automatically strip EXIF, GPS, camera serials and ancillary chunks before media leaves your device, with on-device face/plate blurring in <a href="../index.html#q-cam" style="color:var(--cyan);">Q-CAM</a>.</p>
+          <p>Automatically strip EXIF, GPS, camera serials and ancillary chunks before media leaves your device, with on-device face masking or optional local face swap in <a href="../index.html#q-cam" style="color:var(--cyan);">Q-CAM</a>.</p>
           <div class="tag-list">
             <span class="tag">EXIF / GPS Strip</span>
-            <span class="tag">Face Blur</span>
+            <span class="tag">Face Masks &amp; Swap</span>
           </div>
         </article>
 
@@ -372,20 +372,39 @@
 
       <div class="grid cols-2">
         <article class="card">
-          <h3>llama.cpp Chat, Vision &amp; Document Intel</h3>
-          <p>Run GGUF text and multimodal vision models offline. Tool calls pass through deterministic governance gates: risky actions (network, radio TX, vault access) require explicit operator approval unless permitted by a local <a href="../index.html#action-forge" style="color:var(--cyan);">Q-Scenario</a> rule.</p>
+          <h3>llama.cpp v0.9, Document RAG &amp; Offline Wikipedia</h3>
+          <p>Run 97 signed AI packs across 11 categories: GGUF text/vision (<code>Qwen 3.5</code>, <code>Gemma 4</code>, <code>SmolVLM2</code>, <code>LFM2.5</code>/<code>LFM3</code>), page-cited archives with <code>Granite</code> embeddings + cross-encoder reranker, <code>PP-OCRv6</code> scan reading, offline Wikipedia <code>ZIM</code> encyclopedias, personal <code>SKILL.md</code> skills and a strict <strong>Phone-Only</strong> switch.</p>
           <div class="tag-list">
-            <span class="tag">llama.cpp</span>
-            <span class="tag">SmolVLM2 / Gemma / Qwen</span>
-            <span class="tag">Tool Governance</span>
+            <span class="tag">llama.cpp v0.9</span>
+            <span class="tag">Reranked RAG &amp; ZIM</span>
+            <span class="tag">Phone-Only Mode</span>
           </div>
         </article>
         <article class="card">
-          <h3>Q-Dream Image Engine &amp; Linux Sandbox</h3>
-          <p>Generate images offline on-device with Q-Dream packs, and run command-line workflows inside an isolated PRoot Alpine Linux sandbox (available in the self-updating website APK edition).</p>
+          <h3>Q-Dream Studio &amp; Signed Automation</h3>
+          <p>Generate images offline with 3 LCM models and edit in <strong>Q-Dream Studio</strong> (<code>Real-ESRGAN</code> 4&times;, <code>Big-LaMa</code> erase, <code>BiRefNet</code>/<code>EdgeTAM</code> cut-outs, inpaint/outpaint, sketch guides). Run publisher-signed <a href="../index.html#action-forge" style="color:var(--cyan);">ActionForge</a> tools, <code>Simulate</code> dry-runs and a kernel-isolated PRoot Alpine Linux sandbox (website Pro).</p>
           <div class="tag-list">
-            <span class="tag">On-Device Diffusion</span>
+            <span class="tag">Q-Dream Studio</span>
+            <span class="tag">Signed Field Kit</span>
             <span class="tag">Alpine PRoot Shell</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Q-P1NG Node Desktop Companion</h3>
+          <p>Pair your own Windows PC by QR over LAN (mutual TLS 1.3 with certificate pinning) or Tor v3 (<code>X25519</code> client auth) via <a href="https://github.com/zonkeynet/Q-P1NG-Node" target="_blank" rel="noopener" style="color:var(--cyan);">Q-P1NG Node</a> (<code>qp1ng.node.v1</code>) to offload larger GGUF models, contracts and shared archive searches with automatic phone fallback.</p>
+          <div class="tag-list">
+            <span class="tag">qp1ng.node.v1</span>
+            <span class="tag">mTLS 1.3 &amp; Tor v3</span>
+            <span class="tag">CUDA / Vulkan / CPU</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>No-Root Q-SDR &amp; Q-SAT Assist</h3>
+          <p>Drive HackRF One and RTL-SDR V3/V4 directly over Android USB Host without root or <code>libusb</code>. Decode ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY and FM/RDS on the phone, and plan passes with 5-step TLE/J2 Doppler tracking and <code>145.825 MHz</code> ISS APRS presets.</p>
+          <div class="tag-list">
+            <span class="tag">Android USB Host</span>
+            <span class="tag">8+ RF Decoders</span>
+            <span class="tag">TLE / J2 Doppler</span>
           </div>
         </article>
       </div>

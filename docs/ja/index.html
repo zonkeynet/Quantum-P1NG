@@ -178,9 +178,10 @@
           "Local Whisper STT speech-to-text dictation and private voice notes without cloud APIs",
           "AES-256-GCM encrypted local vault with Android Keystore keys and biometric unlock",
           "Tor onion-service messaging and sealed offline envelopes on Nostr relays",
-          "Tactical SIGINT radar tracking (ADS-B, AIS, ACARS, APRS)",
+          "Tactical SIGINT radar & RF decoders (ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY)",
           "LoRa Nexus encrypted text and telemetry mesh on a 433 MHz LilyGO T-Deck",
-          "Q-Geo offline vector maps, map packs and location reports",
+          "Q-Geo offline vector maps, 8 themes, offline city/street search and location reports",
+          "Q-Brain local AI, reranked document archives, offline Wikipedia ZIM, Q-Dream Studio and Q-P1NG Node PC pairing",
           "Anti-forensic panic wipe, duress PIN, decoy PIN and shake-to-decoy screen",
           "GhostWave RadioBridge transceiver control via USB-C AIOC interface",
           "Q-Cast personal radio studio: microphone, music, jingles and Tor broadcasting",
@@ -258,7 +259,7 @@
             "name": "What offline transports are supported when cellular networks fail or are shut down?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Animated QR streams with fountain codes (Luby Transform), contact exchange by sound, local Wi-Fi links between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
+              "text": "Q-Photon and Cauchy Reed-Solomon animated QR streams (QOF2, up to 16 MiB), contact exchange by sound, Bluetooth LE multi-hop mesh, local Wi-Fi links up to 1 GiB between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
             }
           },
           {
@@ -2465,14 +2466,14 @@ _
         <span>近距離の物理リンク</span>
       </div>
       <h2 class="ag-title">エアギャップとオフグリッド通信</h2>
-      <p class="ag-subtitle">見えるものは、送れる。インターネットなしで、<strong>アニメーション QR</strong> や<strong>ローカル Wi-Fi</strong> で暗号化ファイルを移し、<strong>音</strong>で連絡先を交換し、<strong>Bluetooth メッシュ</strong>でチャットできます。</p>
+      <p class="ag-subtitle">見えるなら送れる。ネットなしで <strong>アニメーション QR</strong> により最大 16 MiB、<strong>ローカル Wi-Fi</strong> で 1 GiB のファイルを転送し、<strong>音</strong> で連絡先を交換、<strong>Bluetooth メッシュ</strong> で会話。</p>
     </div>
 
     <!-- Mode Selector Tabs -->
     <div class="ag-tabs mono" role="tablist" aria-label="エアギャップ転送のモード">
       <button class="ag-tab is-active" role="tab" aria-selected="true" data-ag-tab="optical">
         <span class="ag-tab-num">01</span>
-        <span class="ag-tab-label">光学ファウンテン QR</span>
+        <span class="ag-tab-label">Q-PHOTON &amp; 光学 QR</span>
         <span class="ag-tab-badge">RF リンク不要</span>
       </button>
       <button class="ag-tab" role="tab" aria-selected="false" data-ag-tab="wifi">
@@ -2498,8 +2499,8 @@ _
       <!-- Left: Interactive Visualizer -->
       <div class="ag-visualizer-deck">
         <div class="ag-deck-header mono">
-          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> デモリンク // <span id="ag-deck-mode-name">OPTICAL_FOUNTAIN_STREAM</span></span>
-          <span class="ag-deck-telemetry" id="ag-deck-telemetry">FPS: 4-12 | LOSS_REPAIR: ACTIVE</span>
+          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> デモリンク // <span id="ag-deck-mode-name">QPHOTON_REED_SOLOMON_QR</span></span>
+          <span class="ag-deck-telemetry" id="ag-deck-telemetry">最大 30/秒 | リード・ソロモン: 有効</span>
         </div>
 
         <div class="ag-canvas-box" id="agCanvasBox">
@@ -2558,7 +2559,7 @@ _
           </div>
           <div class="ag-stat-cell">
             <small>バーストレート</small>
-            <strong id="ag-rate-stat">4〜12 フレーム/秒</strong>
+            <strong id="ag-rate-stat">最大 30 フレーム/秒</strong>
           </div>
           <div class="ag-stat-cell">
             <small>エンベロープのハッシュ</small>
@@ -2571,8 +2572,8 @@ _
       <div class="ag-intel-panel">
         <div class="ag-intel-header">
           <span class="ag-intel-tag mono" id="ag-intel-tag">光学リンク · カメラと画面</span>
-          <h3 class="ag-intel-title" id="ag-intel-title">アニメーションのファウンテン符号（Luby Transform）</h3>
-          <p class="ag-intel-desc" id="ag-intel-desc">画面からカメラへ、一方向、最大 1 MiB。ファウンテン符号（Hummingbird、32 KiB ページ）が、欠けたり遮られたりしたフレームを越えて暗号化ファイルを復元します。</p>
+          <h3 class="ag-intel-title" id="ag-intel-title">Q-Photon &amp; リード・ソロモン QR (QOF2)</h3>
+          <p class="ag-intel-desc" id="ag-intel-desc">画面からカメラへ片方向で最大 16 MiB、スマホ間または PC の Q-P1NG Node と転送。コーシー・リード・ソロモン符号がフレーム欠落を補い、暗号化ファイルもオフライン直接ファイルも復元します。</p>
         </div>
 
         <div class="ag-spec-grid mono">
@@ -2590,7 +2591,7 @@ _
           </div>
           <div class="ag-spec-item">
             <span>ソースコードのクラス</span>
-            <strong id="ag-spec-class">OpticalFountain.kt / OpticalQrStream.kt</strong>
+            <strong id="ag-spec-class">QPhotonStream.kt / OpticalErasureCode.kt</strong>
           </div>
         </div>
 
@@ -2599,13 +2600,13 @@ _
             <span class="ag-btn-glitch">[ PAUSE / RESUME STREAM ]</span>
           </button>
           <button id="ag-cycle-payload" class="ag-btn-ghost mono">
-            <span>ペイロード: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (0.9 MB)</strong></span>
+            <span>ペイロード: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (12.4 MB)</strong></span>
           </button>
         </div>
 
         <div class="ag-log-box mono" id="ag-log-terminal">
-          <div class="ag-log-line ok">> FOUNTAIN_PAGE_0: 32768 BYTES [SYSTEMATIC SWEEP: COMPLETE]</div>
-          <div class="ag-log-line ok">> RATELESS_REPAIR_PART: バースト #12 送信済み (CRC32: 0x514F4631)</div>
+          <div class="ag-log-line ok">> QPHOTON_BLOCK_0: 376 BYTES [REED-SOLOMON QOF2: COMPLETE]</div>
+          <div class="ag-log-line ok">> PARITY_REPAIR_SLICE: バースト #12 送信済 (CRC32: 0x514F4632)</div>
           <div class="ag-log-line">> PERSPECTIVE_TRACKING: 4 隅をロック // ジッター: 0.04ms</div>
         </div>
       </div>
@@ -2630,8 +2631,8 @@ _
             <line x1="17" y1="12" x2="19" y2="12"/>
           </svg>
         </div>
-        <h4 class="ag-card-title">光学ファウンテンストリーム</h4>
-        <p class="ag-card-p">4〜12 FPS の一方向 QR。Luby Transform 符号が、フレームが欠けても最大 1 MiB の暗号化ファイルを復元します。</p>
+        <h4 class="ag-card-title">Q-Photon 光学ストリーム</h4>
+        <p class="ag-card-p">最大 30 FPS の片方向 Q-Photon またはデュアル QR。フレーム落ちがあってもリード・ソロモン符号が最大 16 MiB のファイルを再構成。</p>
         <span class="ag-card-meta mono">SRC: com.qp1ng.android.transfer.optical</span>
       </div>
 
@@ -2768,11 +2769,11 @@ _
           <span class="qmap-pro-dot" aria-hidden="true"></span>
           <span>Q-MAP マインドマップ</span>
           <span class="qmap-pro-sep">//</span>
-          <span>署名付きの共有マインドマップ</span>
+          <span>ローカル &amp; 共有マインドマップ</span>
         </div>
         <h2 class="qmap-pro-title"><span>Q-Map</span><span>マインドマップ</span></h2>
         <p class="qmap-pro-subtitle mono">点と点をつなぐ。外には出さない。</p>
-        <p class="qmap-pro-desc">連絡先と一緒に調査をマップ化。変更はすべて署名付きの差分で、チャットのメッセージと同じように暗号化され、Tor で、Pro なら LoRa でも送られます。</p>
+        <p class="qmap-pro-desc">端末内に非公開マップや調査ドシエを作成、または連絡先と共同編集。変更はすべて署名付き差分として暗号化 Tor や LoRa（Pro）で同期します。</p>
       </div>
       <div class="qmap-pro-status mono" aria-label="Q-Map の運用態勢">
         <div><span>01</span><strong>アイデアグラフ</strong><em>テキスト、画像、ファイル</em></div>
@@ -2945,7 +2946,7 @@ _
         <span class="qgeo-badge qgeo-badge--purple"><span class="badge-dot"></span> コンパクトな無線エンベロープ（0x01-0x19）</span>
         <span class="qgeo-badge qgeo-badge--amber"><span class="badge-dot"></span> 座標を約 111 m に丸め</span>
         <span class="qgeo-badge qgeo-badge--red"><span class="badge-dot"></span> Ed25519 署名付きの LoRa イベント</span>
-        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> ナイト、OLED、タクティカルのテーマ</span>
+        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> OLED・Cyberpunk を含む 8 テーマ</span>
       </div>
     </div>
 
@@ -3092,7 +3093,7 @@ _
 
             <!-- Theme Palette Switcher -->
             <div class="qgeo-theme-switcher mono">
-              <span class="ctrl-label">パレットのサンプル（アプリには 7 種類）:</span>
+              <span class="ctrl-label">サンプル配色（アプリは全 8 種）：</span>
               <div class="theme-buttons">
                 <button class="qgeo-theme-btn active" data-theme="hud">危機</button>
                 <button class="qgeo-theme-btn" data-theme="topo">タクティカル</button>
@@ -3201,7 +3202,7 @@ _
           <div class="qgeo-info-col">
             <div class="qgeo-badge-label mono">パックマネージャー // QMAPCATALOGMANAGER.KT</div>
             <h3 class="qgeo-pane-title">オフライン PMTiles パック（Pro）</h3>
-            <p class="qgeo-text">パックは PMTiles のベクター地図で、インストール前に Ed25519 署名付きカタログと SHA-256 で検証されます。経路探索、POI、等高線はまだパックに含まれていません。</p>
+            <p class="qgeo-text">パックは PMTiles ベクター地図で、導入前に Ed25519 署名カタログと SHA-256 を検証し、都市・通りのオフライン検索を備えます。経路探索と等高線は未収録です。</p>
 
             <!-- Catalog Area Selector -->
             <div class="qgeo-catalog-list mono">
@@ -3231,7 +3232,7 @@ _
               <span class="ctrl-label">パックの内容:</span>
               <div class="comp-row"><span>[x] ベクターベースマップ（PMTiles）</span><strong>195 MB</strong></div>
               <div class="comp-row"><span>[ ] 経路グラフ：未対応</span><strong>&mdash;</strong></div>
-              <div class="comp-row"><span>[ ] POI 検索：未対応</span><strong>&mdash;</strong></div>
+              <div class="comp-row"><span>[x] 都市・通りのオフライン検索</span><strong>索引収録</strong></div>
               <div class="comp-row"><span>[ ] 等高線：未対応</span><strong>&mdash;</strong></div>
             </div>
 
@@ -3587,7 +3588,7 @@ _
                 <img src="../assets/img/qgeo_map_globe.svg" alt="戦術 GIS" width="30" height="30" loading="lazy" decoding="async">
               </div>
               <h4>1. 地図とテーマ</h4>
-              <p><strong>レイヤー</strong>で、インストール済みの <strong>PMTiles</strong> パックかオンラインのソースを選び、7 つのテーマから 1 つを選択：</p>
+              <p><strong>レイヤー</strong> をタップし、導入済みの <strong>PMTiles</strong> パックまたはオンライン地図と 8 つのテーマから選択：</p>
               <ul>
                 <li><strong>タクティカル：</strong>落ち着いた緑、暖色のルート。</li>
                 <li><strong>危機：</strong>暗い背景、警告を最前面に。</li>
@@ -4402,7 +4403,7 @@ _
         <dl>
           <div><dt>ストレージ</dt><dd>端末上で暗号化（SQLCipher）</dd></div>
           <div><dt>同期</dt><dd>なし：アカウントもクラウドのコピーもなし</dd></div>
-          <div><dt>ロック解除</dt><dd>任意のマスターパスワードまたは生体認証</dd></div>
+          <div><dt>ロック解除</dt><dd>9 セクションを守るマスターパスワード／生体認証</dd></div>
           <div><dt>緊急消去</dt><dd>パスワードとメモは個別に消去</dd></div>
           <div><dt>共有</dt><dd>連絡先へのメモと招待を Tor で</dd></div>
         </dl>
@@ -4426,7 +4427,7 @@ _
         <p>テキストはデータベース内で暗号化、音声はアプリ専用ストレージに。どのクラウドからも離れています。</p>
         <ul>
           <li>端末上の Whisper による文字起こし（Pro）</li>
-          <li>Tor で連絡先にメモを送信</li>
+          <li>検証可能なドシエ、Tor 経由のノート送信</li>
           <li>緊急消去の対象</li>
         </ul>
       </article>
@@ -4437,7 +4438,7 @@ _
         <ul>
           <li>P2P の連絡先からのイベント招待</li>
           <li>イベントを Bitcoin の請求に紐づけ（Pro）</li>
-          <li>オフラインで動作、アカウント不要</li>
+          <li>ローカル通知とスヌーズ、完全オフライン</li>
         </ul>
       </article>
     </div>
@@ -4843,7 +4844,7 @@ _
           <span>エフェクト · 音声入力 · 確認</span>
         </h2>
         <p class="qx-subtitle mono">変えるのは声。言葉はそのまま。</p>
-        <p class="qx-desc">チャットの録音機能は、ボイススタジオにもなります。声をそのまま送るか、Pro ならエフェクトをかけたり、Whisper で音声入力したり、Kokoro に読み上げさせたり。すべてスマートフォン上で処理され、どのメッセージも送信前に確認画面が開きます。</p>
+        <p class="qx-desc">チャット録音と Q-Voice 画面は端末上で動作。Pro では RNNoise ノイズ除去、音声エフェクトや声クローン、Whisper 音声入力、Kokoro 読み上げが使え、送信前に試聴できます。</p>
         <div class="qx-badges" aria-label="Secure Voice の機能">
           <span>端末上</span>
           <span>音声エフェクト</span>
@@ -4855,7 +4856,7 @@ _
       <aside class="qx-spec mono" aria-label="Secure Voice のモデル">
         <div class="qx-spec-head"><span>音声モデル</span><span>Pro、任意</span></div>
         <dl>
-          <div><dt>エフェクト</dt><dd>Ghost, Interview, Robot, Shadow, Studio</dd></div>
+          <div><dt>エフェクト</dt><dd>クリーン (RNNoise)、Ghost、Robot、Shadow、Studio、クローン</dd></div>
           <div><dt>音声入力</dt><dd>Whisper、スマートフォン上で文字起こし</dd></div>
           <div><dt>読み上げ音声</dt><dd>Kokoro 82M、83 MB、イタリア語と英語の音声</dd></div>
           <div><dt>ダウンロード</dt><dd>直接または Tor 経由。録音はアップロードされません</dd></div>
@@ -4867,7 +4868,7 @@ _
       <article class="qx-card">
         <span class="qx-card-index mono">01</span>
         <h3>音声エフェクト</h3>
-        <p>Ghost、Interview、Robot、Shadow、Studio を端末上で適用。Ghost はフェイルクローズ：エフェクトなしでは送信しません。</p>
+        <p>クリーン (RNNoise)、Ghost、Robot、Shadow、Studio、ローカル声クローン。Ghost はフェイルクローズ：未適用なら送信しません。</p>
       </article>
       <article class="qx-card">
         <span class="qx-card-index mono">02</span>
@@ -4898,7 +4899,7 @@ _
       <span class="mono">注意</span>
       <p>エフェクトが隠すのは声で、話し手ではありません。言葉遣い、背景音、文脈から、あなたが特定されることがあります。</p>
     </div>
-    <p class="qx-credit">音声入力には OpenAI の Whisper（MIT）、読み上げ音声には hexgrad の Kokoro 82M（Apache 2.0）を使用しています。</p>
+    <p class="qx-credit">音声入力は OpenAI の Whisper (MIT)、ノイズ除去は Xiph.Org の RNNoise (BSD-3-Clause)、読み上げは hexgrad の Kokoro 82M (Apache 2.0) を使用しています。</p>
   </div>
 </section>
 <!-- ================================================
@@ -5233,7 +5234,7 @@ _
               <h4 class="sdr-hw-name">RTL-SDR Blog V4</h4>
               <span class="sdr-hw-mfr">RTL-SDR.COM</span>
             </div>
-            <p class="sdr-hw-lead">0.5 PPM TCXO を備えた低ノイズ受信機。Q-P1NG は 24 MHz から同調し、Bias-T と HF ダイレクトサンプリングはオフ。</p>
+            <p class="sdr-hw-lead">0.5 PPM TCXO 搭載の低雑音受信機。Android USB Host 経由で 24 MHz〜1.766 GHz を受信し、V3 の HF ダイレクトサンプリングにも対応。</p>
 
             <div class="sdr-hw-specs">
               <div class="sdr-hw-spec-item">
@@ -5258,7 +5259,7 @@ _
               </div>
               <div class="sdr-hw-spec-item">
                 <span class="spec-label">BIAS-T / HF:</span>
-                <strong class="spec-val txt-amber">ドングルにはあり、Q-P1NG ではオフ</strong>
+                <strong class="spec-val txt-amber">Bias-T オフ／RTL-SDR V3 で HF 直接受信</strong>
               </div>
             </div>
 
@@ -5283,7 +5284,7 @@ _
             <span>プロトコルデコーダー // 端末上の DSP</span>
           </div>
           <h3 class="q-sigint-title">ポケットにデコーダー</h3>
-          <p class="q-sigint-desc">RTL-SDR や HackRF で、民間航空、海上、アマチュア無線のプロトコルを。航空機や船舶を追跡し、ACARS ヘッダーを読み、APRS を受信。<strong>DSP はすべてスマートフォン上で &mdash; クラウドなし</strong>。</p>
+          <p class="q-sigint-desc">RTL-SDR / HackRF 向けの航空・船舶・アマチュア無線デコーダ：ADS-B、AIS、ACARS、APRS、SSTV、NAVTEX、RTTY、FM/RDS を <strong>すべて端末内 DSP で処理 &mdash; クラウド不要</strong>。</p>
         </div>
 
         <!-- SIGINT Mode Selector Tabs -->
@@ -5377,7 +5378,7 @@ _
             </div>
             <div class="q-sigint-engine-spec">
               <span>ハードウェア接続:</span>
-              <strong>USB-OTG &bull; libusb &bull; root 不要</strong>
+              <strong>USB-OTG &bull; Android USB Host &bull; root 不要</strong>
             </div>
           </div>
         </div>
@@ -5414,7 +5415,7 @@ _
         <span class="qsat-title-text">Q-Sat と GhostWave リグ</span>
       </h2>
       <p class="qsat-subtitle mono">見上げて、耳を澄ます。</p>
-      <p class="qsat-lead">低軌道衛星は秒速 7.5 km で通過し、信号の周波数をずらしていきます。Q-Sat（Pro）は TLE からパスを計算し、向けるべき方向を示し、補正済みの周波数を Q-SDR に渡します。</p>
+      <p class="qsat-lead">秒速 7.5 km で通過する低軌道衛星の周波数偏移に対応。Q-Sat（Pro）は 145.825 MHz ISS APRS プリセット付きの 5 段階 TLE パス計画を備え、ドップラー補正済み周波数を Q-SDR に渡します。</p>
 
       <div class="qsat-badges" aria-label="Q-Sat の機能">
         <span class="qsat-badge qsat-badge--cyan"><span class="badge-dot"></span> TLE / J2 軌道伝播</span>
@@ -5746,7 +5747,7 @@ _
                   <div class="card-body">
                     <strong class="card-title">Q-AirChat データバースト</strong>
                     <span class="card-meta mono">POLAR/BCH FEC // GhostWaveQAirChatNative.kt</span>
-                    <p class="card-desc">Polar/BCH 誤り訂正付きのチャットとテレメトリーのバースト。暗号化はオプトインの Secure Lab でのみ。</p>
+                    <p class="card-desc">Polar/BCH 誤り訂正によるテキスト・圧縮写真・8 kHz 音声メモ伝送。オプトインの Secure Lab で暗号化可能。</p>
                   </div>
                 </div>
               </div>
@@ -6643,12 +6644,12 @@ _
           <span class="q-ai-title-text">Q-AI</span>
         </h2>
         <p class="q-ai-subtitle mono">クラウドとは、他人のコンピューターのこと。Q-Brain はあなたの端末で動く。</p>
-        <p class="q-ai-desc">Q-Brain（Pro）はモデルをスマートフォン上で動かします：チャットと画像認識は GGUF、画像生成は Q-Dream。オンラインのプロバイダーは自分のキーでのみ。モデルのダウンロードと十分な性能の端末が必要です。</p>
+        <p class="q-ai-desc">Q-Brain（Pro）は GGUF チャット・画像認識、リランカー付き文書アーカイブ、オフライン Wikipedia（ZIM）、Q-Dream Studio を端末上で実行し、Q-P1NG Node で Windows PC とも連携できます。</p>
 
         <div class="qai-badges" aria-label="Q-AI の機能バッジ">
           <span class="qai-badge qai-badge--green">ローカル GGUF</span>
-          <span class="qai-badge qai-badge--cyan">AiPacks</span>
-          <span class="qai-badge qai-badge--violet">プロバイダールーター</span>
+          <span class="qai-badge qai-badge--cyan">97 種の AiPack</span>
+          <span class="qai-badge qai-badge--violet">オフライン Wiki &amp; Node</span>
           <span class="qai-badge qai-badge--rose">サンドボックス · ウェブサイト版 Pro</span>
           <span class="qai-badge qai-badge--amber">人間による承認</span>
           <a href="https://huggingface.co/Q-P1NG" target="_blank" rel="noopener" class="qai-badge qai-badge--amber" style="text-decoration:none; gap:6px; cursor:pointer;" title="Hugging Face の Q-P1NG モデル">
@@ -6731,13 +6732,13 @@ _
                 <span class="qai-module-badge mono" id="qaiModuleBadge">レイヤー 01 // ローカルコア</span>
               </div>
               <h3 id="qaiScenarioTitle">プライベートなアシスタントのランタイム</h3>
-              <p id="qaiScenarioText">生成、メモリ、画像認識、保護付きのツール呼び出しが、スマートフォン上で一度に 1 つのモデルジョブずつ動きます。</p>
+              <p id="qaiScenarioText">生成、メモリ、視覚、文書アーカイブ、オフライン Wikipedia、制御付きツール呼び出しが端末上で動作し、PC の Q-P1NG Node とも連携可能。</p>
 
               <div class="qai-pills-row" id="qaiPillsRow" aria-label="モジュールの機能タグ">
                 <span class="qai-feat-pill">ローカル GGUF</span>
-                <span class="qai-feat-pill">AiPack LLM</span>
-                <span class="qai-feat-pill">画像の取り込み</span>
-                <span class="qai-feat-pill">テレメトリーゼロ</span>
+                <span class="qai-feat-pill">オフライン Wiki ZIM</span>
+                <span class="qai-feat-pill">文書アーカイブ RAG</span>
+                <span class="qai-feat-pill">Q-P1NG Node</span>
               </div>
 
               <div class="qai-meter-block">
@@ -6805,7 +6806,7 @@ _
       <article class="qai-tool-card" data-qai-card="models">
         <span class="qai-card-index mono">02</span>
         <h3>モデルマトリクス</h3>
-        <p>LLM、埋め込み、STT、TTS、翻訳、画像認識、画像生成の AiPack。SHA-256 で検証。</p>
+        <p>97 の署名付きパック：LLM、リランク RAG、オフライン Wikipedia ZIM、OCR、音声、画像。</p>
         <ul>
           <li>GGUF、量子化レベル、プロンプト形式</li>
           <li>CPU, GPU, NPU, MNN, QNN</li>
@@ -6849,7 +6850,7 @@ _
       <article class="qai-tool-card qai-tool-card--info">
         <span class="qai-card-index mono">06</span>
         <h3>ガバナンス</h3>
-        <p>スキルが、許可・ブロックするツール、あなたの OK が必要なもの、最大ステップ数を決めます。</p>
+        <p>公式署名スキルと個人用 SKILL.md、ツール制限、「端末のみ」スイッチ、監査ログ。</p>
         <ul>
           <li>Ghost Mode の制限</li>
           <li>ドライランのトレースと監査ログ</li>
@@ -6986,7 +6987,7 @@ _
       <article class="qai-arch-card">
         <span class="qai-arch-label mono">モデルランタイム</span>
         <h3>ローカル優先、クラウドは任意</h3>
-        <p>既定はローカル。OpenAI、Gemini、Claude、OpenRouter、または OpenAI 形式の API には自分のキーで。</p>
+        <p>標準で端末内実行。「端末のみ」完全遮断モード、Q-P1NG Node 経由の自前 Windows PC、または自分の API キーを選択可能。</p>
         <div class="qai-chipline"><span>local</span><span>openai</span><span>gemini</span><span>claude</span><span>custom</span></div>
       </article>
 
@@ -7016,17 +7017,17 @@ _
       </div>
       <div class="qai-feature-row">
         <span class="mono">スキルカタログ</span>
-        <strong>セキュリティ、OPSEC、エンジニアリング、画像認識、文書、インシデント、ツール、無線のスキル。</strong>
+        <strong>署名付きパック、/learn による個人用 SKILL.md、オフライン Wikipedia ZIM、ページ引用付き文書アーカイブ。</strong>
       </div>
     </div>
 
     <div class="qai-metrics" aria-label="Q-AI の運用原則">
       <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>プロバイダーの経路</span></div>
-      <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>AiPack の種類</span></div>
+      <div class="qai-metric"><strong class="mono" data-qai-count="11">0</strong><span>AiPack カテゴリ</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="5">0</strong><span>リスクレベル</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="0">0</strong><span>テレメトリー SDK</span></div>
     </div>
-  <p class="qx-credit">Built with Llama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright &copy; Meta Platforms, Inc. All Rights Reserved. その他のローカルモデル：Gemma 4、Qwen 3.5、SmolVLM2（Apache License 2.0）、Liquid AI の LFM2.5（LFM Open License v1.0）。</p>
+  <p class="qx-credit">Built with Llama. Llama 3.2 は Llama 3.2 Community License の下で提供されます（Copyright &copy; Meta Platforms, Inc. All Rights Reserved）。その他のローカルモデル：Gemma 4、Qwen 3.5、Granite、PaddleOCR、SmolVLM2（Apache License 2.0）、Liquid AI の LFM2.5 および LFM3（LFM Open License v1.0）。</p>
   </div>
 </section>
 <!-- ===================================================================== -->
@@ -7055,9 +7056,9 @@ _
           <span class="qdream-tagline">夢を描く。形にする。<br>手元に残す。</span>
         </h2>
         <p class="qx-subtitle mono">想像力を、オフラインで。</p>
-        <p class="qx-desc">数語を入れれば、ポートレートや世界が生まれる。ダウンロードしたモデルで、Q-Brain があなたのスマートフォン上で描きます。Pro の機能です。画像は共有するまでローカルに残ります。</p>
+        <p class="qx-desc">言葉から端末上で画像を生成し、Q-Dream Studio で編集：4&times; 高解像度化、不要物消去、切り抜き、インペイント、アウトペイント、スケッチガイド。Pro に収録、共有するまで端末内に保持。</p>
         <div class="qx-badges" aria-label="Q-Dream の特性">
-          <span>Pro · 端末上</span><span>ダウンロードできる 3 つのモデル</span><span>設定後はオフライン</span>
+          <span>Pro · 端末上</span><span>3 LCM モデル + Studio</span><span>4&times; 拡大・消去・切り抜き</span>
         </div>
       </div>
       <div class="app-walkthrough-screen qdream-phone">
@@ -7282,7 +7283,7 @@ _
         <span>PRO · QP1NG.FLOW.V1</span>
       </div>
       <h2 class="section-title"><span class="text-gradient">必要になる前に、</span>OPSEC を自動化。</h2>
-      <p class="section-desc">サーバーではなくスマートフォンで動く Pro の自動化：端末、ネットワーク、Tor、Bluetooth、スケジュールの 18 トリガー、ノードグラフのフロー、ウェブサイト版 Pro では PRoot サンドボックス。</p>
+      <p class="section-desc">サーバー不要の端末内 Pro 自動化：端末・通信・Tor・Bluetooth・時刻の 18 トリガー、Simulate テスト実行、型付き／秘密変数、ウェブサイト版 Pro の PRoot サンドボックス。</p>
 
       <!-- Tactical Repository & Sandbox Release Links -->
       <div class="af-repo-links">
@@ -7565,7 +7566,7 @@ _
                   <path d="M23.955 13.587l-1.342-4.135-2.664-8.189c-.135-.423-.73-.423-.867 0L16.418 9.45H7.582L4.918 1.263c-.136-.423-.731-.423-.867 0L1.387 9.452.045 13.587a1.247 1.247 0 00.453 1.396L12 23.542l11.502-8.559a1.247 1.247 0 00.453-1.396z"/>
                 </svg>ZONKEYNET/Q-SCENARIO </a></div>
             <h3 class="af-pane-title">Tor 専用のフィールドキットマーケットプレイス</h3>
-            <p class="af-text">ツールとシナリオは Tor 経由でのみ届き、カタログのサイズと SHA-256（署名ではなくハッシュ）で検証され、あなたが有効にするまで OFF のままです。</p>
+            <p class="af-text">ツールとシナリオは Tor 経由のみで取得し、発行者署名のカタログ索引・サイズ・SHA-256 を検証。有効化するまで OFF のまま保たれます。</p>
 
             <!-- Catalog Items List -->
             <div class="tool-catalog-list mono">
@@ -7674,7 +7675,7 @@ _
           <span>プライバシー撮影</span>
         </h2>
         <p class="qcam-subtitle mono">撮るのは出来事。通行人ではない。</p>
-        <p class="qcam-desc">抗議、情報源、文書を撮影。Q-CAM は検出した顔をスマートフォン上でマスクし、EXIF を削除します。コピーの行き先はあなたが選びます。</p>
+        <p class="qcam-desc">抗議現場、取材源、文書を安全に撮影。Q-CAM は端末上で検出した顔をマスクまたはフェイススワップし、EXIF を除去。保存・共有先は自分で選べます。</p>
 
         <div class="qcam-badges" aria-label="Q-CAM の保護態勢">
           <span>ローカル顔検出</span>
@@ -7788,7 +7789,7 @@ _
     <div class="qcam-flow" aria-label="Q-CAM 保護撮影のワークフロー">
       <div><span class="mono">録音</span><strong>カメラの権限 + マスクの選択</strong></div>
       <div><span class="mono">検出</span><strong>スマートフォン上の ML Kit + 顔の輪郭</strong></div>
-      <div><span class="mono">顔隠し</span><strong>モザイク、黒塗り、ランダム、マスク</strong></div>
+      <div><span class="mono">顔隠し</span><strong>モザイク、黒塗り、マスク、フェイススワップ</strong></div>
       <div><span class="mono">クリーン化</span><strong>カメラの EXIF なしで再エンコード</strong></div>
       <div><span class="mono">ルート</span><strong>保存、Q-NET、バーン、外部共有</strong></div>
     </div>
@@ -8117,7 +8118,7 @@ _
             <span class="rm-status mono">[ DEPLOYED_AI ]</span>
           </div>
           <h3>Q-Brain AI スイート</h3>
-          <p>Pro：llama.cpp チャット、モデルパック、画像認識、Q-Dream の画像生成、ツールガバナンス。ツール呼び出しはサンドボックスを考慮。</p>
+          <p>Pro：llama.cpp v0.9、97 の署名付きパック、リランク RAG、オフライン Wikipedia ZIM、Q-Dream Studio、個人スキル、Q-P1NG Node PC 連携。</p>
           <div class="rm-evidence-list">
             <span>llama.cpp ランタイム</span>
             <span>AI パック</span>
@@ -8189,7 +8190,7 @@ _
             <span class="rm-status mono">[ LAB_ACTIVE ]</span>
           </div>
           <h3>RF ラボと RadioBridge</h3>
-          <p>ラボでの作業、すでにコードにあるもの：SDR の検出と受信、DSP 表示、IQ ファイル、AFSK フレーミング、USB オーディオ、AIOC/CM108 RadioBridge の MVP。</p>
+          <p>実装済み：root 不要の Android USB-Host SDR 受信、ADS-B/AIS/ACARS/APRS/SSTV/NAVTEX/RTTY デコーダ、Q-Sat パス計画、GhostWave RadioBridge。</p>
           <div class="rm-evidence-list">
             <span>Q-RF アナライザー</span>
             <span>HackRF / RTL-SDR</span>
@@ -8449,7 +8450,7 @@ _
   </script>
   <!-- The texts the scripts write, in the page's language (i18n/build.py). -->
   <!-- i18n:messages --><script type="application/json" id="site-i18n">{"COPIED": "コピーしました", "REPLAY_BUFFER": "REPLAY_BUFFER", "REPLAY_FAIL": "REPLAY_FAIL", "MIN": "最小化", "RST": "リセット", "PAUSE STREAM": "ストリームを一時停止", "CLICK TO PLAY": "クリックで再生", "AIOC RIG ACTIVE": "AIOC リグ稼働中", "RF LINK ACTIVE": "RF リンク稼働中", "SCANNING": "スキャン中", "PAUSED": "一時停止中", "PAUSE FEED": "フィードを一時停止", "CALL DEMO VIDEO": "通話デモ動画", "REPLAY FEED": "フィードを再生", "[ PAUSE STREAM ]": "[ ストリームを一時停止 ]", "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]": "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]", "[BUFFER_ZEROIZED: 00 00 00 00]": "[BUFFER_ZEROIZED: 00 00 00 00]", "BUFFER: ZEROIZED": "バッファ: ゼロ化済み", "0s": "0s", "BUFFER: ENCRYPTED (AES-256)": "バッファ: 暗号化済み（AES-256）", "AUTH_GRANTED // REAL APP UNLOCKED": "AUTH_GRANTED // 本物のアプリをロック解除", "DECOY PIN // WEATHER COVER": "ダミー PIN // 天気のカバー", "DECOY PIN // SHOPPING LIST COVER": "ダミー PIN // 買い物リストのカバー", "SILENT_DURESS_TRIGGERED // DELETING KEYSTORE KEYS": "SILENT_DURESS_TRIGGERED // KEYSTORE の鍵を削除中", "ERR: INVALID_PIN (REMAINING: 2)": "ERR: INVALID_PIN (残り: 2)", "PIN BUFFER CLEARED": "PIN バッファを消去", "STANDBY // CLICK PRESETS OR KEYPAD": "待機中 // プリセットかキーパッドをクリック", "EXECUTING WIPE SEQUENCE...": "消去シーケンスを実行中...", "SIMULATION COMPLETE // KEYS VERIFIED GONE": "シミュレーション完了 // 鍵の消失を確認", "EXECUTE PIPELINE SIMULATION": "パイプラインのシミュレーションを実行", "AOS APPROACH (BLUE SHIFT)": "AOS 接近（青方偏移）", "LOS RECEDING (RED SHIFT)": "LOS 遠ざかり（赤方偏移）", "TCA ZENITH (PEAK ELEVATION)": "TCA 天頂（最大仰角）", "DEMO · PTT BURST...": "デモ · PTT バースト...", "DEMO PTT: NO RF TRANSMISSION": "デモ PTT: RF 送信なし", "DEMO PTT: TAIL PREVIEW": "デモ PTT: テールのプレビュー", "PREVIEW PTT BURST": "PTT バーストをプレビュー", "DEMO PTT: STANDBY": "デモ PTT: 待機", "DEMO: APPROXIMATE COORDINATES": "デモ：おおよその座標", "PREVIEW EXACT COORDINATES": "正確な座標をプレビュー", "DEMO: EXACT COORDINATES": "デモ：正確な座標", "PREVIEW APPROXIMATE COORDINATES": "おおよその座標をプレビュー", "VERIFIED (+1 ACK)": "検証済み (+1 ACK)", "CONFIRM (0x03)": "確認 (0x03)", "PREVIEW OFFLINE SETUP": "オフライン設定をプレビュー", "Dynamic Hazard": "動的ハザード", "DEMO PACKET PREVIEWED OK": "デモパケットのプレビュー OK", "BUILD SAMPLE PACKET": "サンプルパケットを作成", "PREVIEWING FLOW GRAPH...": "フローグラフをプレビュー中...", "DEMO: EVENT NODE 01": "デモ: イベントノード 01", "DEMO: CONDITION NODE 02": "デモ: 条件ノード 02", "DEMO: ACTIONS 03 & 04": "デモ: アクション 03 と 04", "DEMO COMPLETE · NO ACTIONS EXECUTED": "デモ完了 · アクションは未実行", "PREVIEW GRAPH FLOW": "グラフフローをプレビュー", "✓ DEMO TIMER RESET (24H)": "✓ デモタイマーをリセット (24H)", "RESET DEMO TIMER (24H)": "デモタイマーをリセット (24H)", "DEMO · HASH CHECK...": "デモ · ハッシュチェック中...", "PREVIEW HASH CHECK": "ハッシュチェックをプレビュー", "DEMO COMPLETE · NO HASH CHECKED": "デモ完了 · ハッシュは未検証", "When you can no longer trust governments and institutions.": "政府や制度を、もはや信頼できないとき。", "When Big Tech sells your life to the highest bidder.": "ビッグテックが、あなたの人生を最高入札者に売り渡すとき。", "When dissent is monitored, intercepted and weaponized.": "異議の声が監視され、傍受され、武器にされるとき。", "Do not submit to mass surveillance.": "大量監視に屈するな。", "Cryptography is self-defense. Freedom is a protocol.": "暗号は自己防衛。自由はプロトコル。", "QUANTUM P1NG // WELCOME TO THE RESISTANCE.": "QUANTUM P1NG // レジスタンスへようこそ。", "MUTED": "ミュート", "AUDIO": "オーディオ", "COMPLETED · CLICK TO REPLAY": "完了 · クリックでもう一度再生", "Click to play": "クリックで再生", "Click to pause": "クリックで一時停止", "Click to replay": "クリックでもう一度再生", "Click to retry": "クリックで再試行", "The video could not load. Click the preview to retry.": "動画を読み込めませんでした。プレビューをクリックして再試行してください。", "Retry the Q-Geo app walkthrough": "Q-Geo アプリ紹介を再試行", "Pause the Q-Geo app walkthrough": "Q-Geo アプリ紹介を一時停止", "Replay the Q-Geo app walkthrough": "Q-Geo アプリ紹介をもう一度再生", "Play the Q-Geo app walkthrough": "Q-Geo アプリ紹介を再生", "The video could not load. Click the image to retry.": "動画を読み込めませんでした。画像をクリックして再試行してください。"}</script><!-- /i18n:messages -->
-  <script src="../script.js?v=2.6.32" defer></script>
+  <script src="../script.js?v=2.6.33" defer></script>
   <script src="../app-feature-demos.js?v=7" defer></script>
   <script src="../qdream-gallery.js?v=1" defer></script>
   <script src="../qcast-hero-player.js?v=1" defer></script>

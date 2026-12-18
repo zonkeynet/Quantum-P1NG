@@ -38,13 +38,15 @@ for availability. Google Play is also in preparation; the Pro licence checkout i
 ## Why choose Q-P1NG?
 
 - **Keep your number to yourself.** Create an identity on your phone. Exchange contact cards offline by animated QR,
-  acoustic signals, NFC or nearby Wi-Fi/Bluetooth discovery. Tor runs inside the app, with no separate Orbot setup.
-- **Keep talking without internet.** Use Bluetooth mesh or local Wi-Fi for nearby communication. Pro adds radio
-  routes when you have the required hardware.
-- **Choose what stays.** Ghost sessions keep their message database in RAM. Calculator covers, decoy and duress PINs
-  give you separate controls for access and emergencies.
-- **Bring your tools with you.** Pro puts AI, maps, voice tools and automations on the phone, for work in the field
-  as well as everyday tasks.
+  acoustic signals, NFC or nearby Wi-Fi/Bluetooth discovery, and move files up to 16 MiB screen-to-camera via Q-Photon
+  Reed-Solomon QR. Tor runs inside the app, with no separate Orbot setup.
+- **Keep talking without internet.** Use Bluetooth mesh or local Wi-Fi for nearby communication. Pro adds LoRa,
+  no-root USB SDR receivers, Q-Sat pass tracking and GhostWave radio links when you have the required hardware.
+- **Choose what stays.** Ghost sessions keep their message database in RAM. Lock up to 9 sensitive sections behind a
+  Master Password or biometrics; calculator covers, decoy and duress PINs give you separate controls for emergencies.
+- **Bring your tools with you.** Pro puts 97 signed AI packs, offline Wikipedia (`ZIM`), reranked document archives,
+  Q-Dream Studio, offline maps, voice tools and automations on the phone—or pairs with your own Windows PC via
+  [Q-P1NG Node](https://github.com/zonkeynet/Q-P1NG-Node).
 
 Built for journalists, activists, researchers, radio operators and anyone who wants private conversations without
 handing over a phone number.
@@ -56,23 +58,24 @@ handing over a phone number.
 | Encrypted chat, voice notes, files, voice and video calls | ✓ | ✓ |
 | Built-in Tor, Bluetooth mesh and local Wi-Fi communication | ✓ | ✓ |
 | Ghost sessions, decoy and duress controls, panic wipe | ✓ | ✓ |
-| Encrypted passwords and notes, secure keyboard and accessibility themes | ✓ | ✓ |
-| Q-Feed, Q-Cast listening and Secure Live with face blur | ✓ | ✓ |
-| Local AI, image generation, dictation and voice tools | — | ✓ |
-| Offline map packs, radio and counter-surveillance tools | — | ✓ |
-| Bitcoin vault, Q-Torrent, automations and Q-Cast broadcasting | — | ✓ |
+| Encrypted passwords, notes, dossiers and agenda, 9-section lock and secure keyboard | ✓ | ✓ |
+| Q-Feed, Q-Map private/shared maps, Q-Cast listening and Q-CAM face masks/swap | ✓ | ✓ |
+| Q-Brain local AI, document RAG, offline Wikipedia (`ZIM`), Q-Dream Studio and Q-P1NG Node PC pairing | — | ✓ |
+| Whisper dictation, RNNoise clean voice, Kokoro TTS, local voice clone and call voice effects | — | ✓ |
+| Q-GEO offline map packs with offline city/street search, LoRa, Q-SDR, Q-Sat, RadioBridge and Q-SWEEP | — | ✓ |
+| Bitcoin vault, Q-Torrent, Q-Scenarios, signed ActionForge tools and Q-Cast broadcasting | — | ✓ |
 | Every theme, font and background | — | ✓ |
 | Alpine Linux sandbox | — | Website edition |
 
-¹ Website licence. Google Play Pro will be a separate paid app. Play builds exclude the Linux sandbox and self-updates.
+¹ Website licence. On Google Play, Pro is an in-app purchase in the same app. Play builds exclude the Linux sandbox and self-updates.
 
 ## What Pro adds
 
 | Put it to work | Tools in Pro |
 |---|---|
-| **Use AI away from the cloud** | Q-Brain chat and vision, Q-Dream images, Whisper dictation, reading voices and call voice effects. Download models first; performance depends on your phone and model. Online AI is optional and uses your own provider key. |
-| **Prepare for a blackout** | Download Q-GEO map packs before losing connectivity. Add LoRa, SDR and GhostWave radio tools for routes and signals beyond the mobile network. Radio features need the appropriate hardware. |
-| **Build your own workflow** | Q-Scenarios and ActionForge automate tasks on the phone. The website edition adds an Alpine Linux sandbox for scripts and tools. |
+| **Use AI away from the cloud** | Q-Brain (`llama.cpp v0.9`) chat and vision, page-cited document archives with cross-encoder reranking and `PP-OCRv6`, offline Wikipedia (`ZIM`), personal `SKILL.md` skills, a strict **Phone-Only** air-gap switch, **Q-Dream Studio** (3 LCM generators + 4× upscale, object removal, cut-outs, inpaint/outpaint, sketch guides), Whisper dictation, RNNoise clean voice, Kokoro reading voices and local voice clone. Optionally pair your own Windows PC over mTLS LAN or Tor v3 with [Q-P1NG Node](https://github.com/zonkeynet/Q-P1NG-Node), or bring your own API key. |
+| **Prepare for a blackout** | Download Ed25519-signed Q-GEO `.pmtiles` map packs with 8 themes and offline city/street search before losing connectivity. Add LilyGO T-Deck LoRa, no-root Android USB-Host Q-SDR (ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY, FM/RDS), 5-step Q-Sat pass tracking and GhostWave RadioBridge (text, compressed photos and 8 kHz voice notes over K1 radio cables). |
+| **Build your own workflow** | Q-Scenarios and ActionForge automate tasks on the phone with `Simulate` dry-runs, typed/secret variables and a publisher-signed Tor-only Field Kit catalog. The website edition adds a kernel-isolated PRoot Alpine Linux sandbox for scripts and CLI tools. |
 | **Request Bitcoin in chat** | Create an amount and memo, share a payment request with a contact and review it in the conversation. The self-custody vault keeps your keys on the phone. |
 | **Share and broadcast** | Q-Torrent shares large files between contacts. Q-Cast broadcasting turns your phone into your own audio station. Listening stays free. |
 | **Inspect and personalise** | Q-SWEEP offers counter-surveillance and tracker checks. Theme Lab unlocks every theme, font, background and custom colours. |
@@ -133,9 +136,10 @@ The app's source code is not public. This repository holds what the website and 
 
 | Path | Content |
 |---|---|
-| `docs/` | The website [www.qp1ng.com](https://www.qp1ng.com), also mirrored on IPFS (`ipns://qp1ng.com`) |
-| `docs/pro/` | The Pro checkout page |
-| `docs/manifest.json`, `docs/categories/` | The catalog of on-device AI models |
+| `docs/` | The website [www.qp1ng.com](https://www.qp1ng.com) in 15 languages (`i18n/`), also mirrored on IPFS (`ipns://qp1ng.com`) |
+| `docs/pro/` | The Pro checkout page (15 languages) |
+| `docs/docs/` | Technical protocol, transport and cryptographic architecture reference |
+| `docs/manifest.json`, `docs/categories/` | The Ed25519-signed catalog of on-device AI packs (97 packs across 11 categories) |
 | `docs/maps/` | Q-GEO sample maps and the signed map catalog |
 | `docs/firmware/` | LoRa firmware for the LilyGO T-Deck, with a browser installer |
 | `docs/updates/` | The website edition's signed update manifest, from the first app release |

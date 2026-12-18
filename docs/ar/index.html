@@ -178,9 +178,10 @@
           "Local Whisper STT speech-to-text dictation and private voice notes without cloud APIs",
           "AES-256-GCM encrypted local vault with Android Keystore keys and biometric unlock",
           "Tor onion-service messaging and sealed offline envelopes on Nostr relays",
-          "Tactical SIGINT radar tracking (ADS-B, AIS, ACARS, APRS)",
+          "Tactical SIGINT radar & RF decoders (ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY)",
           "LoRa Nexus encrypted text and telemetry mesh on a 433 MHz LilyGO T-Deck",
-          "Q-Geo offline vector maps, map packs and location reports",
+          "Q-Geo offline vector maps, 8 themes, offline city/street search and location reports",
+          "Q-Brain local AI, reranked document archives, offline Wikipedia ZIM, Q-Dream Studio and Q-P1NG Node PC pairing",
           "Anti-forensic panic wipe, duress PIN, decoy PIN and shake-to-decoy screen",
           "GhostWave RadioBridge transceiver control via USB-C AIOC interface",
           "Q-Cast personal radio studio: microphone, music, jingles and Tor broadcasting",
@@ -258,7 +259,7 @@
             "name": "What offline transports are supported when cellular networks fail or are shut down?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Animated QR streams with fountain codes (Luby Transform), contact exchange by sound, local Wi-Fi links between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
+              "text": "Q-Photon and Cauchy Reed-Solomon animated QR streams (QOF2, up to 16 MiB), contact exchange by sound, Bluetooth LE multi-hop mesh, local Wi-Fi links up to 1 GiB between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
             }
           },
           {
@@ -2465,14 +2466,14 @@ _
         <span>روابط مادية قريبة</span>
       </div>
       <h2 class="ag-title">اتصالات العزل الهوائي وخارج الشبكة</h2>
-      <p class="ag-subtitle">إن أمكن رؤيته، أمكن إرساله. انقل الملفات المشفرة عبر <strong>رموز QR متحركة</strong> أو <strong>Wi-Fi محلية</strong> بلا إنترنت، وتبادل جهات الاتصال عبر <strong>الصوت</strong>، وتحادث عبر <strong>شبكة Bluetooth متداخلة</strong>.</p>
+      <p class="ag-subtitle">ما يمكن رؤيته يمكن إرساله. انقل ملفات حتى 16 MiB عبر <strong>QR متحرك</strong> أو 1 GiB عبر <strong>Wi-Fi محلي</strong> بلا إنترنت، وتبادل جهات الاتصال عبر <strong>الصوت</strong>، وتحدث عبر <strong>شبكة Bluetooth</strong>.</p>
     </div>
 
     <!-- Mode Selector Tabs -->
     <div class="ag-tabs mono" role="tablist" aria-label="أوضاع النقل عبر العزل الهوائي">
       <button class="ag-tab is-active" role="tab" aria-selected="true" data-ag-tab="optical">
         <span class="ag-tab-num">01</span>
-        <span class="ag-tab-label">QR نافوري بصري</span>
+        <span class="ag-tab-label">Q-PHOTON وQR البصري</span>
         <span class="ag-tab-badge">لا حاجة إلى رابط RF</span>
       </button>
       <button class="ag-tab" role="tab" aria-selected="false" data-ag-tab="wifi">
@@ -2498,8 +2499,8 @@ _
       <!-- Left: Interactive Visualizer -->
       <div class="ag-visualizer-deck">
         <div class="ag-deck-header mono">
-          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> رابط تجريبي // <span id="ag-deck-mode-name">OPTICAL_FOUNTAIN_STREAM</span></span>
-          <span class="ag-deck-telemetry" id="ag-deck-telemetry">FPS: 4-12 | LOSS_REPAIR: ACTIVE</span>
+          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> رابط تجريبي // <span id="ag-deck-mode-name">QPHOTON_REED_SOLOMON_QR</span></span>
+          <span class="ag-deck-telemetry" id="ag-deck-telemetry">حتى 30/ث | REED-SOLOMON: نشط</span>
         </div>
 
         <div class="ag-canvas-box" id="agCanvasBox">
@@ -2558,7 +2559,7 @@ _
           </div>
           <div class="ag-stat-cell">
             <small>معدل الدفعات</small>
-            <strong id="ag-rate-stat">4-12 إطاراً/ثانية</strong>
+            <strong id="ag-rate-stat">حتى 30 إطاراً/ث</strong>
           </div>
           <div class="ag-stat-cell">
             <small>تجزئة الظرف</small>
@@ -2571,8 +2572,8 @@ _
       <div class="ag-intel-panel">
         <div class="ag-intel-header">
           <span class="ag-intel-tag mono" id="ag-intel-tag">رابط بصري · كاميرا إلى شاشة</span>
-          <h3 class="ag-intel-title" id="ag-intel-title">رموز نافورية متحركة (Luby Transform)</h3>
-          <p class="ag-intel-desc" id="ag-intel-desc">من الشاشة إلى الكاميرا، باتجاه واحد، حتى 1 MiB. رموز النافورة (Hummingbird، صفحات 32 KiB) تعيد بناء الملف المشفر رغم الإطارات المفقودة أو المحجوبة.</p>
+          <h3 class="ag-intel-title" id="ag-intel-title">رموز Q-Photon وReed-Solomon البصرية (QOF2)</h3>
+          <p class="ag-intel-desc" id="ag-intel-desc">من الشاشة إلى الكاميرا في اتجاه واحد حتى 16 MiB، بين هاتفين أو مع Q-P1NG Node على الحاسوب. تعيد كتل Cauchy Reed-Solomon بناء الملفات المشفرة أو المباشرة بلا اتصال رغم فقدان الإطارات.</p>
         </div>
 
         <div class="ag-spec-grid mono">
@@ -2590,7 +2591,7 @@ _
           </div>
           <div class="ag-spec-item">
             <span>صنف الشيفرة المصدرية</span>
-            <strong id="ag-spec-class">OpticalFountain.kt / OpticalQrStream.kt</strong>
+            <strong id="ag-spec-class">QPhotonStream.kt / OpticalErasureCode.kt</strong>
           </div>
         </div>
 
@@ -2599,13 +2600,13 @@ _
             <span class="ag-btn-glitch">[ PAUSE / RESUME STREAM ]</span>
           </button>
           <button id="ag-cycle-payload" class="ag-btn-ghost mono">
-            <span>الحمولة: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (0.9 MB)</strong></span>
+            <span>الحمولة: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (12.4 MB)</strong></span>
           </button>
         </div>
 
         <div class="ag-log-box mono" id="ag-log-terminal">
-          <div class="ag-log-line ok">> FOUNTAIN_PAGE_0: 32768 BYTES [SYSTEMATIC SWEEP: COMPLETE]</div>
-          <div class="ag-log-line ok">> RATELESS_REPAIR_PART: أُرسلت الدفعة #12 (CRC32: 0x514F4631)</div>
+          <div class="ag-log-line ok">> QPHOTON_BLOCK_0: 376 BYTES [REED-SOLOMON QOF2: COMPLETE]</div>
+          <div class="ag-log-line ok">> PARITY_REPAIR_SLICE: أُرسلت الدفعة #12 (CRC32: 0x514F4632)</div>
           <div class="ag-log-line">> PERSPECTIVE_TRACKING: 4 زوايا مقفلة // التذبذب: 0.04ms</div>
         </div>
       </div>
@@ -2630,8 +2631,8 @@ _
             <line x1="17" y1="12" x2="19" y2="12"/>
           </svg>
         </div>
-        <h4 class="ag-card-title">تدفق نافوري بصري</h4>
-        <p class="ag-card-p">QR باتجاه واحد بمعدل 4-12 FPS. رموز Luby Transform تعيد بناء ملف مشفر حتى 1 MiB رغم الإطارات المفقودة.</p>
+        <h4 class="ag-card-title">بث Q-Photon البصري</h4>
+        <p class="ag-card-p">بث Q-Photon أو QR مزدوج باتجاه واحد حتى 30 إطاراً/ث. تعيد رموز Reed-Solomon بناء ملفات حتى 16 MiB رغم الإطارات المفقودة.</p>
         <span class="ag-card-meta mono">SRC: com.qp1ng.android.transfer.optical</span>
       </div>
 
@@ -2768,11 +2769,11 @@ _
           <span class="qmap-pro-dot" aria-hidden="true"></span>
           <span>Q-MAP خرائط ذهنية</span>
           <span class="qmap-pro-sep">//</span>
-          <span>خرائط ذهنية مشتركة وموقّعة</span>
+          <span>خرائط ذهنية محلية ومشتركة</span>
         </div>
         <h2 class="qmap-pro-title"><span>Q-Map</span><span>الخريطة الذهنية</span></h2>
         <p class="qmap-pro-subtitle mono">اربط الخيوط. وأبقِها خاصة.</p>
-        <p class="qmap-pro-desc">ارسم خريطة تحقيق مع جهات اتصالك. كل تغيير دلتا موقّعة، تُرسل مشفرة كرسالة محادثة عبر Tor، أو عبر LoRa مع Pro.</p>
+        <p class="qmap-pro-desc">أنشئ خريطة خاصة أو ملف تحقيق على الهاتف، أو اعمل مع جهات اتصالك: كل تعديل هو فرق موقّع عبر Tor المشفر، أو عبر LoRa في Pro.</p>
       </div>
       <div class="qmap-pro-status mono" aria-label="وضع تشغيل Q-Map">
         <div><span>01</span><strong>مخطط الأفكار</strong><em>نصوص وصور وملفات</em></div>
@@ -2945,7 +2946,7 @@ _
         <span class="qgeo-badge qgeo-badge--purple"><span class="badge-dot"></span> ظرف راديو مضغوط (0x01-0x19)</span>
         <span class="qgeo-badge qgeo-badge--amber"><span class="badge-dot"></span> إحداثيات مقرّبة إلى ~111 m</span>
         <span class="qgeo-badge qgeo-badge--red"><span class="badge-dot"></span> أحداث LoRa موقّعة بـ Ed25519</span>
-        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> سمات ليلية وOLED وتكتيكية</span>
+        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> 8 سمات تشمل OLED وCyberpunk</span>
       </div>
     </div>
 
@@ -3092,7 +3093,7 @@ _
 
             <!-- Theme Palette Switcher -->
             <div class="qgeo-theme-switcher mono">
-              <span class="ctrl-label">لوحات ألوان نموذجية (في التطبيق 7):</span>
+              <span class="ctrl-label">لوحات نموذجية (يضم التطبيق 8):</span>
               <div class="theme-buttons">
                 <button class="qgeo-theme-btn active" data-theme="hud">أزمة</button>
                 <button class="qgeo-theme-btn" data-theme="topo">تكتيكية</button>
@@ -3201,7 +3202,7 @@ _
           <div class="qgeo-info-col">
             <div class="qgeo-badge-label mono">مدير الحزم // QMAPCATALOGMANAGER.KT</div>
             <h3 class="qgeo-pane-title">حزم PMTiles بلا اتصال (Pro)</h3>
-            <p class="qgeo-text">الحزم خرائط PMTiles متجهية، يُتحقق منها مقابل فهرس موقّع بـ Ed25519 وبـ SHA-256 قبل التثبيت. التوجيه ونقاط الاهتمام وخطوط الكنتور ليست في الحزم بعد.</p>
+            <p class="qgeo-text">الحزم خرائط متجهة PMTiles، يُتحقق منها عبر فهرس موقّع بـ Ed25519 وSHA-256 قبل التثبيت، مع بحث بلا اتصال عن المدن والشوارع. التوجيه وخطوط الارتفاع ليست ضمن الحزم بعد.</p>
 
             <!-- Catalog Area Selector -->
             <div class="qgeo-catalog-list mono">
@@ -3231,7 +3232,7 @@ _
               <span class="ctrl-label">محتويات الحزمة:</span>
               <div class="comp-row"><span>[x] خريطة أساس متجهية (PMTiles)</span><strong>195 MB</strong></div>
               <div class="comp-row"><span>[ ] مخطط التوجيه: ليس بعد</span><strong>&mdash;</strong></div>
-              <div class="comp-row"><span>[ ] البحث عن نقاط الاهتمام: ليس بعد</span><strong>&mdash;</strong></div>
+              <div class="comp-row"><span>[x] بحث بلا اتصال عن المدن والشوارع</span><strong>مفهرس</strong></div>
               <div class="comp-row"><span>[ ] خطوط الكنتور: ليس بعد</span><strong>&mdash;</strong></div>
             </div>
 
@@ -3587,7 +3588,7 @@ _
                 <img src="../assets/img/qgeo_map_globe.svg" alt="GIS تكتيكي" width="30" height="30" loading="lazy" decoding="async">
               </div>
               <h4>1. الخرائط والسمات</h4>
-              <p>انقر <strong>الطبقات</strong>: اختر حزمة <strong>PMTiles</strong> مثبتة أو مصدراً عبر الإنترنت، ثم إحدى 7 سمات:</p>
+              <p>اضغط <strong>الطبقات</strong>: اختر حزمة <strong>PMTiles</strong> مثبتة أو مصدراً عبر الإنترنت، ثم إحدى السمات الـ 8:</p>
               <ul>
                 <li><strong>تكتيكية:</strong> أخضر خافت وطرق بألوان دافئة.</li>
                 <li><strong>أزمة:</strong> داكنة، والتنبيهات في الواجهة.</li>
@@ -4402,7 +4403,7 @@ _
         <dl>
           <div><dt>التخزين</dt><dd>مشفر على الجهاز (SQLCipher)</dd></div>
           <div><dt>مزامنة</dt><dd>لا شيء: بلا حساب ولا نسخة سحابية</dd></div>
-          <div><dt>فتح</dt><dd>كلمة مرور رئيسية أو قياسات حيوية، اختيارياً</dd></div>
+          <div><dt>فتح</dt><dd>كلمة مرور رئيسية أو بصمة عبر 9 أقسام</dd></div>
           <div><dt>مسح الطوارئ</dt><dd>كلمات المرور والملاحظات تُمسح كلٌّ على حدة</dd></div>
           <div><dt>المشاركة</dt><dd>ملاحظات ودعوات لجهات الاتصال، عبر Tor</dd></div>
         </dl>
@@ -4426,7 +4427,7 @@ _
         <p>نص مشفر في قاعدة البيانات، وصوت في التخزين الخاص بالتطبيق، بعيداً عن أي سحابة.</p>
         <ul>
           <li>نسخ نصي بـ Whisper على الجهاز (Pro)</li>
-          <li>أرسل ملاحظة إلى جهة اتصال عبر Tor</li>
+          <li>ملفات موثّقة قابلة للتحقق؛ إرسال الملاحظات عبر Tor</li>
           <li>يشملها مسح الطوارئ</li>
         </ul>
       </article>
@@ -4437,7 +4438,7 @@ _
         <ul>
           <li>دعوات فعاليات من جهات اتصالك عبر P2P</li>
           <li>اربط فعالية بطلب Bitcoin (Pro)</li>
-          <li>يعمل بلا اتصال، بلا حساب</li>
+          <li>تذكيرات محلية وتأجيل، بلا اتصال</li>
         </ul>
       </article>
     </div>
@@ -4843,7 +4844,7 @@ _
           <span>مؤثرات · إملاء · مراجعة</span>
         </h2>
         <p class="qx-subtitle mono">غيّر صوتك، لا رسالتك.</p>
-        <p class="qx-desc">مسجّل المحادثة استوديو صوتي أيضاً. أرسل صوتك كما هو، أو مع Pro أضف مؤثراً، أو أملِ بـ Whisper، أو دع Kokoro يقرأ بصوت عالٍ. كل ذلك على الهاتف؛ وكل رسالة تُفتح للمراجعة أولاً.</p>
+        <p class="qx-desc">يعمل مسجل المحادثة وشاشة Q-Voice على الهاتف. مع Pro نقِّ الضجيج بـ RNNoise، أو طبّق مؤثراً أو استنساخ صوت، أو أملِ بـ Whisper أو اقرأ بصوت Kokoro؛ راجع قبل الإرسال.</p>
         <div class="qx-badges" aria-label="قدرات الصوت الآمن">
           <span>على الجهاز</span>
           <span>مؤثرات صوتية</span>
@@ -4855,7 +4856,7 @@ _
       <aside class="qx-spec mono" aria-label="نماذج الصوت الآمن">
         <div class="qx-spec-head"><span>نماذج الصوت</span><span>Pro، اختيارية</span></div>
         <dl>
-          <div><dt>المؤثرات</dt><dd>شبح، مقابلة، روبوت، ظل، استوديو</dd></div>
+          <div><dt>المؤثرات</dt><dd>نقي (RNNoise)، Ghost، Robot، Shadow، Studio، استنساخ</dd></div>
           <div><dt>الإملاء</dt><dd>Whisper، نسخ نصي على الهاتف</dd></div>
           <div><dt>أصوات قراءة</dt><dd>Kokoro 82M، بحجم 83 MB، أصوات إيطالية وإنجليزية</dd></div>
           <div><dt>التنزيل</dt><dd>مباشرة أو عبر Tor؛ ولا تُرفع أي تسجيلات</dd></div>
@@ -4867,7 +4868,7 @@ _
       <article class="qx-card">
         <span class="qx-card-index mono">01</span>
         <h3>مؤثرات صوتية</h3>
-        <p>شبح، مقابلة، روبوت، ظل، استوديو، تُطبَّق على الهاتف. مؤثر الشبح مغلق عند الفشل: بلا مؤثر، لا إرسال.</p>
+        <p>نقي (RNNoise) أو Ghost أو Robot أو Shadow أو Studio أو استنساخ محلي. وضع Ghost يغلق بأمان: بلا مؤثر لا يتم الإرسال.</p>
       </article>
       <article class="qx-card">
         <span class="qx-card-index mono">02</span>
@@ -4898,7 +4899,7 @@ _
       <span class="mono">ملاحظة</span>
       <p>المؤثر يخفي الصوت، لا المتحدث: الصياغة وأصوات الخلفية والسياق قد تكشف هويتك.</p>
     </div>
-    <p class="qx-credit">يستخدم الإملاء Whisper من OpenAI (MIT). وتستخدم أصوات القراءة Kokoro 82M من hexgrad (Apache 2.0).</p>
+    <p class="qx-credit">يستخدم الإملاء Whisper من OpenAI (MIT). وتستخدم تنقية الصوت RNNoise من Xiph.Org (BSD-3-Clause). وتستخدم أصوات القراءة Kokoro 82M من hexgrad (Apache 2.0).</p>
   </div>
 </section>
 <!-- ================================================
@@ -5233,7 +5234,7 @@ _
               <h4 class="sdr-hw-name">RTL-SDR Blog V4</h4>
               <span class="sdr-hw-mfr">RTL-SDR.COM</span>
             </div>
-            <p class="sdr-hw-lead">مستقبل منخفض الضجيج مع TCXO بدقة 0.5 PPM. يضبطه Q-P1NG بدءاً من 24 MHz، مع إيقاف Bias-T وأخذ عينات HF المباشر.</p>
+            <p class="sdr-hw-lead">مستقبل منخفض الضجيج بمذبذب 0.5 PPM TCXO. يولف Q-P1NG من 24 MHz إلى 1.766 GHz عبر Android USB Host مع أخذ عينات HF المباشر في V3.</p>
 
             <div class="sdr-hw-specs">
               <div class="sdr-hw-spec-item">
@@ -5258,7 +5259,7 @@ _
               </div>
               <div class="sdr-hw-spec-item">
                 <span class="spec-label">BIAS-T / HF:</span>
-                <strong class="spec-val txt-amber">موجودة في الجهاز، معطّلة في Q-P1NG</strong>
+                <strong class="spec-val txt-amber">Bias-T متوقف؛ HF مباشر على RTL-SDR V3</strong>
               </div>
             </div>
 
@@ -5283,7 +5284,7 @@ _
             <span>مفكّكات ترميز البروتوكولات // DSP على الجهاز</span>
           </div>
           <h3 class="q-sigint-title">مفكّكات الترميز في جيبك</h3>
-          <p class="q-sigint-desc">بروتوكولات الطيران المدني والملاحة البحرية والهواة من RTL-SDR أو HackRF. تتبّع الطائرات والسفن، واقرأ ترويسات ACARS، والتقط APRS، مع <strong>كل DSP على الهاتف &mdash; بلا سحابة</strong>.</p>
+          <p class="q-sigint-desc">مفككات ترميز الطيران والملاحة البحرية والهواة لـ RTL-SDR أو HackRF: ADS-B وAIS وACARS وAPRS وSSTV وNAVTEX وRTTY وFM/RDS، مع <strong>كامل معالجة الإشارة على الهاتف &mdash; بلا سحابة</strong>.</p>
         </div>
 
         <!-- SIGINT Mode Selector Tabs -->
@@ -5377,7 +5378,7 @@ _
             </div>
             <div class="q-sigint-engine-spec">
               <span>رابط العتاد:</span>
-              <strong>USB-OTG &bull; libusb &bull; بلا root</strong>
+              <strong>USB-OTG &bull; Android USB Host &bull; بلا روت</strong>
             </div>
           </div>
         </div>
@@ -5414,7 +5415,7 @@ _
         <span class="qsat-title-text">Q-Sat وجهاز GhostWave</span>
       </h2>
       <p class="qsat-subtitle mono">ارفع رأسك. وأنصِت.</p>
-      <p class="qsat-lead">تمر أقمار LEO بسرعة 7.5 km/s وتجرّ إشارتها بعيداً عن ترددها. يخطط Q-Sat (Pro) للمرور انطلاقاً من TLE، ويريك أين تصوّب، ويسلّم Q-SDR التردد المصحَّح.</p>
+      <p class="qsat-lead">تعبر أقمار المدار المنخفض بسرعة 7.5 كم/ث فتنزاح تردداتها. يخطط Q-Sat (Pro) العبور في 5 خطوات مع إعداد ISS APRS على 145.825 MHz ويسلّم Q-SDR التردد المصحح لدوبلر.</p>
 
       <div class="qsat-badges" aria-label="قدرات Q-Sat">
         <span class="qsat-badge qsat-badge--cyan"><span class="badge-dot"></span> حساب المدار بـ TLE / J2</span>
@@ -5746,7 +5747,7 @@ _
                   <div class="card-body">
                     <strong class="card-title">دفعات بيانات Q-AirChat</strong>
                     <span class="card-meta mono">POLAR/BCH FEC // GhostWaveQAirChatNative.kt</span>
-                    <p class="card-desc">دفعات محادثة وقياس عن بُعد مع تصحيح أخطاء Polar/BCH، مشفرة فقط في Secure Lab الاختياري.</p>
+                    <p class="card-desc">نصوص وصور مضغوطة وملاحظات صوتية 8 kHz مع تصحيح Polar/BCH، مشفرة عند تفعيل Secure Lab.</p>
                   </div>
                 </div>
               </div>
@@ -6643,12 +6644,12 @@ _
           <span class="q-ai-title-text">Q-AI</span>
         </h2>
         <p class="q-ai-subtitle mono">السحابة حاسوب شخص آخر. Q-Brain يعمل على حاسوبك.</p>
-        <p class="q-ai-desc">يشغّل Q-Brain (Pro) النماذج على هاتفك: GGUF للمحادثة والرؤية، وQ-Dream للصور. المزوّدون عبر الإنترنت فقط بمفتاحك. يحتاج إلى نماذج منزّلة وهاتف قادر.</p>
+        <p class="q-ai-desc">يشغّل Q-Brain (Pro) محادثة ورؤية GGUF وأرشيف المستندات المعاد ترتيبه وويكيبيديا بلا اتصال (ZIM) وQ-Dream Studio على هاتفك، أو يقترن بحاسوب Windows عبر Q-P1NG Node.</p>
 
         <div class="qai-badges" aria-label="شارات قدرات Q-AI">
           <span class="qai-badge qai-badge--green">GGUF محلي</span>
-          <span class="qai-badge qai-badge--cyan">AiPacks</span>
-          <span class="qai-badge qai-badge--violet">موجّه المزوّدين</span>
+          <span class="qai-badge qai-badge--cyan">97 حزمة ذكاء</span>
+          <span class="qai-badge qai-badge--violet">ويكي بلا اتصال وNode</span>
           <span class="qai-badge qai-badge--rose">البيئة المعزولة · Pro من الموقع</span>
           <span class="qai-badge qai-badge--amber">موافقة بشرية</span>
           <a href="https://huggingface.co/Q-P1NG" target="_blank" rel="noopener" class="qai-badge qai-badge--amber" style="text-decoration:none; gap:6px; cursor:pointer;" title="نماذج Q-P1NG على Hugging Face">
@@ -6731,13 +6732,13 @@ _
                 <span class="qai-module-badge mono" id="qaiModuleBadge">الطبقة 01 // النواة المحلية</span>
               </div>
               <h3 id="qaiScenarioTitle">بيئة تشغيل المساعد الخاص</h3>
-              <p id="qaiScenarioText">التوليد والذاكرة والرؤية واستدعاءات الأدوات المحروسة تعمل على الهاتف، مهمة نموذج واحدة في كل مرة.</p>
+              <p id="qaiScenarioText">التوليد والذاكرة والرؤية وأرشيف المستندات وويكيبيديا بلا اتصال واستدعاءات الأدوات المحكومة تعمل على الهاتف أو تقترن بـ Q-P1NG Node على الحاسوب.</p>
 
               <div class="qai-pills-row" id="qaiPillsRow" aria-label="وسوم ميزات الوحدة">
                 <span class="qai-feat-pill">GGUF محلي</span>
-                <span class="qai-feat-pill">AiPack LLM</span>
-                <span class="qai-feat-pill">إدخال بصري</span>
-                <span class="qai-feat-pill">بلا قياس عن بُعد</span>
+                <span class="qai-feat-pill">ويكي ZIM بلا اتصال</span>
+                <span class="qai-feat-pill">RAG للمستندات</span>
+                <span class="qai-feat-pill">Q-P1NG Node</span>
               </div>
 
               <div class="qai-meter-block">
@@ -6805,7 +6806,7 @@ _
       <article class="qai-tool-card" data-qai-card="models">
         <span class="qai-card-index mono">02</span>
         <h3>مصفوفة النماذج</h3>
-        <p>AiPacks لـ LLM والتضمينات وSTT وTTS والترجمة والرؤية والصور؛ مفحوصة بـ SHA-256.</p>
+        <p>97 حزمة موقّعة: نماذج لغوية، وRAG مع إعادة ترتيب، وويكيبيديا ZIM بلا اتصال، وOCR، وصوت وصور.</p>
         <ul>
           <li>GGUF، ومستويات التكميم، وصيغ الموجّهات</li>
           <li>CPU, GPU, NPU, MNN, QNN</li>
@@ -6849,7 +6850,7 @@ _
       <article class="qai-tool-card qai-tool-card--info">
         <span class="qai-card-index mono">06</span>
         <h3>الحوكمة</h3>
-        <p>تحدد المهارات الأدوات المسموحة والمحظورة، وما يحتاج إلى موافقتك، وحداً أقصى لعدد الخطوات.</p>
+        <p>مهارات SKILL.md موقّعة وشخصية، وحدود للأدوات، ومفتاح «على الهاتف فقط» وسجلات تدقيق.</p>
         <ul>
           <li>قيود Ghost Mode</li>
           <li>آثار التشغيل التجريبي وسجل التدقيق</li>
@@ -6986,7 +6987,7 @@ _
       <article class="qai-arch-card">
         <span class="qai-arch-label mono">بيئة تشغيل النماذج</span>
         <h3>المحلي أولاً، والسحابة اختيارية</h3>
-        <p>محلي افتراضياً. مفتاحك الخاص لـ OpenAI أو Gemini أو Claude أو OpenRouter أو أي API بنمط OpenAI.</p>
+        <p>على الهاتف افتراضياً، أو وضع العزل «على الهاتف فقط»، أو حاسوبك Windows عبر Q-P1NG Node، أو مفتاح API الخاص بك.</p>
         <div class="qai-chipline"><span>local</span><span>openai</span><span>gemini</span><span>claude</span><span>custom</span></div>
       </article>
 
@@ -7016,17 +7017,17 @@ _
       </div>
       <div class="qai-feature-row">
         <span class="mono">فهرس المهارات</span>
-        <strong>مهارات الأمان وOPSEC والهندسة والرؤية والمستندات والحوادث والأدوات والراديو.</strong>
+        <strong>حزم موقّعة، ومهارات SKILL.md شخصية عبر /learn، وويكيبيديا ZIM بلا اتصال، وأرشيف مستندات موثّق بالصفحات.</strong>
       </div>
     </div>
 
     <div class="qai-metrics" aria-label="مبادئ تشغيل Q-AI">
       <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>مسارات المزوّدين</span></div>
-      <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>عائلات AiPack</span></div>
+      <div class="qai-metric"><strong class="mono" data-qai-count="11">0</strong><span>فئات AiPack</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="5">0</strong><span>مستويات الخطورة</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="0">0</strong><span>حزم SDK للقياس عن بُعد</span></div>
     </div>
-  <p class="qx-credit">Built with Llama. Llama 3.2 مرخّص بموجب Llama 3.2 Community License، Copyright &copy; Meta Platforms, Inc. All Rights Reserved. نماذج محلية أخرى: Gemma 4 وQwen 3.5 وSmolVLM2 (Apache License 2.0)، وLFM2.5 من Liquid AI (LFM Open License v1.0).</p>
+  <p class="qx-credit">مبني باستخدام Llama. يُرخَّص Llama 3.2 بموجب Llama 3.2 Community License، حقوق النشر &copy; Meta Platforms, Inc. جميع الحقوق محفوظة. نماذج محلية أخرى: Gemma 4 وQwen 3.5 وGranite وPaddleOCR وSmolVLM2 (Apache License 2.0)، وLFM2.5 وLFM3 من Liquid AI (LFM Open License v1.0).</p>
   </div>
 </section>
 <!-- ===================================================================== -->
@@ -7055,9 +7056,9 @@ _
           <span class="qdream-tagline">احلم بها. اصنعها.<br>واحتفظ بها لنفسك.</span>
         </h2>
         <p class="qx-subtitle mono">خيال بلا اتصال.</p>
-        <p class="qx-desc">بضع كلمات تدخل، وتخرج صورة شخصية أو عالم كامل، يرسمها Q-Brain على هاتفك بنماذج تنزّلها. جزء من Pro. تبقى الصور محلية حتى تشاركها.</p>
+        <p class="qx-desc">ولّد المشاهد بالكلمات على هاتفك ثم حرّرها في Q-Dream Studio: تكبير 4&times;، وإزالة العناصر، والقص، والرسم الداخلي والخارجي، وموجّهات التخطيط. ضمن Pro؛ يبقى محلياً حتى تشاركه.</p>
         <div class="qx-badges" aria-label="خصائص Q-Dream">
-          <span>Pro · على الجهاز</span><span>3 نماذج قابلة للتنزيل</span><span>بلا اتصال بعد الإعداد</span>
+          <span>Pro · على الجهاز</span><span>3 نماذج LCM + Studio</span><span>تكبير 4&times; ومحو وقص</span>
         </div>
       </div>
       <div class="app-walkthrough-screen qdream-phone">
@@ -7282,7 +7283,7 @@ _
         <span>PRO · QP1NG.FLOW.V1</span>
       </div>
       <h2 class="section-title">أتمِت OPSEC <span class="text-gradient">قبل أن تحتاج إليه.</span></h2>
-      <p class="section-desc">أتمتة Pro تعمل على هاتفك، لا على خادم: 18 مشغّلاً للجهاز والشبكة وTor وBluetooth والجدولة، وتدفقات بمخطط عُقد، وبيئة PRoot معزولة في Pro من الموقع.</p>
+      <p class="section-desc">أتمتة Pro على هاتفك لا على خادم: 18 مشغّلاً للجهاز والشبكة وTor وBluetooth والجدولة، وتجارب Simulate، ومتغيرات محددة النوع وسرية، وبيئة PRoot في إصدار الموقع Pro.</p>
 
       <!-- Tactical Repository & Sandbox Release Links -->
       <div class="af-repo-links">
@@ -7565,7 +7566,7 @@ _
                   <path d="M23.955 13.587l-1.342-4.135-2.664-8.189c-.135-.423-.73-.423-.867 0L16.418 9.45H7.582L4.918 1.263c-.136-.423-.731-.423-.867 0L1.387 9.452.045 13.587a1.247 1.247 0 00.453 1.396L12 23.542l11.502-8.559a1.247 1.247 0 00.453-1.396z"/>
                 </svg>ZONKEYNET/Q-SCENARIO </a></div>
             <h3 class="af-pane-title">سوق العُدّة الميدانية عبر Tor فقط</h3>
-            <p class="af-text">تصل الأدوات والسيناريوهات عبر Tor فقط، ويُتحقق منها مقابل الحجم وSHA-256 في الفهرس (تجزئات، لا تواقيع)، وتبقى معطّلة حتى تفعّلها.</p>
+            <p class="af-text">تصل الأدوات والسيناريوهات عبر Tor فقط، مع التحقق من فهرس الكتالوج الموقّع والحجم وSHA-256، وتبقى معطّلة حتى تفعّلها.</p>
 
             <!-- Catalog Items List -->
             <div class="tool-catalog-list mono">
@@ -7674,7 +7675,7 @@ _
           <span>تصوير يحمي الخصوصية</span>
         </h2>
         <p class="qcam-subtitle mono">صوّر القصة، لا المارّة.</p>
-        <p class="qcam-desc">صوّر الاحتجاجات والمصادر والوثائق. يخفي Q-CAM الوجوه المكتشفة على الهاتف ويزيل EXIF؛ وأنت تختار وجهة النسخة.</p>
+        <p class="qcam-desc">صوّر الاحتجاجات والمصادر والوثائق. تحجب Q-CAM الوجوه المكتشفة أو تستبدلها على الهاتف وتزيل بيانات EXIF؛ وأنت تختار وجهة النسخة.</p>
 
         <div class="qcam-badges" aria-label="وضع حماية Q-CAM">
           <span>اكتشاف محلي للوجوه</span>
@@ -7788,7 +7789,7 @@ _
     <div class="qcam-flow" aria-label="سير عمل التصوير المحمي في Q-CAM">
       <div><span class="mono">التقط</span><strong>إذن الكاميرا + اختيار القناع</strong></div>
       <div><span class="mono">اكتشف</span><strong>ML Kit على الهاتف + حدود الوجوه</strong></div>
-      <div><span class="mono">أخفِ</span><strong>تنقيط أو تعتيم أو عشوائي أو قناع</strong></div>
+      <div><span class="mono">أخفِ</span><strong>تمويه بكسلي أو تعتيم أو قناع أو تبديل وجه</strong></div>
       <div><span class="mono">نظّف</span><strong>إعادة ترميز بلا EXIF الكاميرا</strong></div>
       <div><span class="mono">المسار</span><strong>حفظ أو Q-NET أو إتلاف أو مشاركة خارجية</strong></div>
     </div>
@@ -8117,7 +8118,7 @@ _
             <span class="rm-status mono">[ DEPLOYED_AI ]</span>
           </div>
           <h3>حزمة Q-Brain للذكاء الاصطناعي</h3>
-          <p>Pro: محادثة llama.cpp وحزم النماذج والرؤية وصور Q-Dream وحوكمة الأدوات، مع استدعاءات أدوات تراعي البيئة المعزولة.</p>
+          <p>Pro: محرك llama.cpp v0.9، و97 حزمة موقّعة، وRAG مع إعادة ترتيب، وويكيبيديا ZIM بلا اتصال، وQ-Dream Studio، ومهارات شخصية، وربط الحاسوب عبر Q-P1NG Node.</p>
           <div class="rm-evidence-list">
             <span>بيئة تشغيل llama.cpp</span>
             <span>حزم الذكاء الاصطناعي</span>
@@ -8189,7 +8190,7 @@ _
             <span class="rm-status mono">[ LAB_ACTIVE ]</span>
           </div>
           <h3>مختبر RF وRadioBridge</h3>
-          <p>عمل المختبر، في الشيفرة اليوم: اكتشاف SDR والاستقبال، وعرض DSP، وملفات IQ، وتأطير AFSK، وصوت USB، والنسخة الأولية MVP من RadioBridge لـ AIOC/CM108.</p>
+          <p>في الشيفرة اليوم: استقبال SDR عبر Android USB-Host بلا روت، ومفككات ADS-B/AIS/ACARS/APRS/SSTV/NAVTEX/RTTY، ومخطط Q-Sat، وGhostWave RadioBridge.</p>
           <div class="rm-evidence-list">
             <span>محلل Q-RF</span>
             <span>HackRF / RTL-SDR</span>
@@ -8449,7 +8450,7 @@ _
   </script>
   <!-- The texts the scripts write, in the page's language (i18n/build.py). -->
   <!-- i18n:messages --><script type="application/json" id="site-i18n">{"COPIED": "تم النسخ", "REPLAY_BUFFER": "REPLAY_BUFFER", "REPLAY_FAIL": "REPLAY_FAIL", "MIN": "تصغير", "RST": "إعادة", "PAUSE STREAM": "إيقاف البث مؤقتاً", "CLICK TO PLAY": "انقر للتشغيل", "AIOC RIG ACTIVE": "جهاز AIOC نشط", "RF LINK ACTIVE": "رابط RF نشط", "SCANNING": "جارٍ البحث", "PAUSED": "متوقف مؤقتاً", "PAUSE FEED": "إيقاف التغذية مؤقتاً", "CALL DEMO VIDEO": "فيديو عرض المكالمة", "REPLAY FEED": "إعادة تشغيل التغذية", "[ PAUSE STREAM ]": "[ إيقاف البث مؤقتاً ]", "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]": "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]", "[BUFFER_ZEROIZED: 00 00 00 00]": "[BUFFER_ZEROIZED: 00 00 00 00]", "BUFFER: ZEROIZED": "المخزن المؤقت: صُفّر", "0s": "0s", "BUFFER: ENCRYPTED (AES-256)": "المخزن المؤقت: مشفر (AES-256)", "AUTH_GRANTED // REAL APP UNLOCKED": "AUTH_GRANTED // فُتح التطبيق الحقيقي", "DECOY PIN // WEATHER COVER": "رمز تمويه // غطاء الطقس", "DECOY PIN // SHOPPING LIST COVER": "رمز تمويه // غطاء قائمة التسوق", "SILENT_DURESS_TRIGGERED // DELETING KEYSTORE KEYS": "SILENT_DURESS_TRIGGERED // جارٍ حذف مفاتيح KEYSTORE", "ERR: INVALID_PIN (REMAINING: 2)": "خطأ: INVALID_PIN (المتبقي: 2)", "PIN BUFFER CLEARED": "مُسح مخزن الرمز", "STANDBY // CLICK PRESETS OR KEYPAD": "استعداد // انقر الإعدادات الجاهزة أو لوحة الأرقام", "EXECUTING WIPE SEQUENCE...": "جارٍ تنفيذ تسلسل المسح...", "SIMULATION COMPLETE // KEYS VERIFIED GONE": "اكتملت المحاكاة // تأكّد زوال المفاتيح", "EXECUTE PIPELINE SIMULATION": "تشغيل محاكاة المسار", "AOS APPROACH (BLUE SHIFT)": "AOS اقتراب (انزياح أزرق)", "LOS RECEDING (RED SHIFT)": "LOS ابتعاد (انزياح أحمر)", "TCA ZENITH (PEAK ELEVATION)": "TCA سمت الرأس (أقصى ارتفاع)", "DEMO · PTT BURST...": "عرض · دفعة PTT...", "DEMO PTT: NO RF TRANSMISSION": "PTT تجريبي: بلا إرسال RF", "DEMO PTT: TAIL PREVIEW": "PTT تجريبي: معاينة الذيل", "PREVIEW PTT BURST": "معاينة دفعة PTT", "DEMO PTT: STANDBY": "PTT تجريبي: استعداد", "DEMO: APPROXIMATE COORDINATES": "عرض: إحداثيات تقريبية", "PREVIEW EXACT COORDINATES": "معاينة الإحداثيات الدقيقة", "DEMO: EXACT COORDINATES": "عرض: إحداثيات دقيقة", "PREVIEW APPROXIMATE COORDINATES": "معاينة الإحداثيات التقريبية", "VERIFIED (+1 ACK)": "موثّق (+1 ACK)", "CONFIRM (0x03)": "تأكيد (0x03)", "PREVIEW OFFLINE SETUP": "معاينة الإعداد بلا اتصال", "Dynamic Hazard": "خطر متغيّر", "DEMO PACKET PREVIEWED OK": "عُرضت الحزمة التجريبية بنجاح", "BUILD SAMPLE PACKET": "أنشئ حزمة نموذجية", "PREVIEWING FLOW GRAPH...": "جارٍ معاينة مخطط التدفق...", "DEMO: EVENT NODE 01": "عرض: عقدة الحدث 01", "DEMO: CONDITION NODE 02": "عرض: عقدة الشرط 02", "DEMO: ACTIONS 03 & 04": "عرض: الإجراءان 03 و04", "DEMO COMPLETE · NO ACTIONS EXECUTED": "اكتمل العرض · لم يُنفَّذ أي إجراء", "PREVIEW GRAPH FLOW": "معاينة تدفق المخطط", "✓ DEMO TIMER RESET (24H)": "✓ أُعيد ضبط المؤقت التجريبي (24H)", "RESET DEMO TIMER (24H)": "إعادة ضبط المؤقت التجريبي (24H)", "DEMO · HASH CHECK...": "عرض · فحص التجزئة...", "PREVIEW HASH CHECK": "معاينة فحص التجزئة", "DEMO COMPLETE · NO HASH CHECKED": "اكتمل العرض · لم تُفحص أي تجزئة", "When you can no longer trust governments and institutions.": "حين لا تعود قادراً على الوثوق بالحكومات والمؤسسات.", "When Big Tech sells your life to the highest bidder.": "حين تبيع شركات التكنولوجيا الكبرى حياتك لمن يدفع أكثر.", "When dissent is monitored, intercepted and weaponized.": "حين يُراقَب الرأي المخالف ويُعترَض ويُستخدم سلاحاً ضد أصحابه.", "Do not submit to mass surveillance.": "لا تخضع للمراقبة الجماعية.", "Cryptography is self-defense. Freedom is a protocol.": "التشفير دفاع عن النفس. والحرية بروتوكول.", "QUANTUM P1NG // WELCOME TO THE RESISTANCE.": "QUANTUM P1NG // أهلاً بك في المقاومة.", "MUTED": "صامت", "AUDIO": "الصوت", "COMPLETED · CLICK TO REPLAY": "اكتمل · انقر لإعادة التشغيل", "Click to play": "انقر للتشغيل", "Click to pause": "انقر للإيقاف المؤقت", "Click to replay": "انقر لإعادة المشاهدة", "Click to retry": "انقر لإعادة المحاولة", "The video could not load. Click the preview to retry.": "تعذّر تحميل الفيديو. انقر على المعاينة لإعادة المحاولة.", "Retry the Q-Geo app walkthrough": "إعادة محاولة جولة تطبيق Q-Geo", "Pause the Q-Geo app walkthrough": "إيقاف جولة تطبيق Q-Geo مؤقتاً", "Replay the Q-Geo app walkthrough": "إعادة مشاهدة جولة تطبيق Q-Geo", "Play the Q-Geo app walkthrough": "تشغيل جولة تطبيق Q-Geo", "The video could not load. Click the image to retry.": "تعذّر تحميل الفيديو. انقر على الصورة لإعادة المحاولة."}</script><!-- /i18n:messages -->
-  <script src="../script.js?v=2.6.32" defer></script>
+  <script src="../script.js?v=2.6.33" defer></script>
   <script src="../app-feature-demos.js?v=7" defer></script>
   <script src="../qdream-gallery.js?v=1" defer></script>
   <script src="../qcast-hero-player.js?v=1" defer></script>

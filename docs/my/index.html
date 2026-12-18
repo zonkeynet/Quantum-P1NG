@@ -178,9 +178,10 @@
           "Local Whisper STT speech-to-text dictation and private voice notes without cloud APIs",
           "AES-256-GCM encrypted local vault with Android Keystore keys and biometric unlock",
           "Tor onion-service messaging and sealed offline envelopes on Nostr relays",
-          "Tactical SIGINT radar tracking (ADS-B, AIS, ACARS, APRS)",
+          "Tactical SIGINT radar & RF decoders (ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY)",
           "LoRa Nexus encrypted text and telemetry mesh on a 433 MHz LilyGO T-Deck",
-          "Q-Geo offline vector maps, map packs and location reports",
+          "Q-Geo offline vector maps, 8 themes, offline city/street search and location reports",
+          "Q-Brain local AI, reranked document archives, offline Wikipedia ZIM, Q-Dream Studio and Q-P1NG Node PC pairing",
           "Anti-forensic panic wipe, duress PIN, decoy PIN and shake-to-decoy screen",
           "GhostWave RadioBridge transceiver control via USB-C AIOC interface",
           "Q-Cast personal radio studio: microphone, music, jingles and Tor broadcasting",
@@ -258,7 +259,7 @@
             "name": "What offline transports are supported when cellular networks fail or are shut down?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Animated QR streams with fountain codes (Luby Transform), contact exchange by sound, local Wi-Fi links between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
+              "text": "Q-Photon and Cauchy Reed-Solomon animated QR streams (QOF2, up to 16 MiB), contact exchange by sound, Bluetooth LE multi-hop mesh, local Wi-Fi links up to 1 GiB between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
             }
           },
           {
@@ -2465,14 +2466,14 @@ _
         <span>အနီးရှိ ရုပ်ပိုင်း ချိတ်ဆက်မှုများ</span>
       </div>
       <h2 class="ag-title">Air-Gap နှင့် ကွန်ရက်ပြင်ပ ဆက်သွယ်ရေး</h2>
-      <p class="ag-subtitle">မြင်နိုင်လျှင် ပို့နိုင်သည်။ အင်တာနက်မလိုဘဲ စာဝှက်ဖိုင်များကို <strong>animated QR</strong> သို့မဟုတ် <strong>ဒေသတွင်း Wi-Fi</strong> ဖြင့် ရွှေ့ပါ၊ <strong>အသံ</strong>ဖြင့် အဆက်အသွယ် လဲလှယ်ပါ၊ <strong>Bluetooth mesh</strong> ပေါ်တွင် ချက်လုပ်ပါ။</p>
+      <p class="ag-subtitle">မြင်နိုင်လျှင် ပို့နိုင်သည်။ အင်တာနက်မလိုဘဲ <strong>လှုပ်ရှားနေသော QR</strong> ဖြင့် 16 MiB အထိ သို့မဟုတ် <strong>ဒေသတွင်း Wi-Fi</strong> ဖြင့် 1 GiB အထိ ဖိုင်ပို့နိုင်ပြီး <strong>အသံ</strong> ဖြင့် အဆက်အသွယ်လဲကာ <strong>Bluetooth mesh</strong> ပေါ်တွင် စကားပြောနိုင်သည်။</p>
     </div>
 
     <!-- Mode Selector Tabs -->
     <div class="ag-tabs mono" role="tablist" aria-label="Air-Gap ပို့ဆောင်မှု mode များ">
       <button class="ag-tab is-active" role="tab" aria-selected="true" data-ag-tab="optical">
         <span class="ag-tab-num">01</span>
-        <span class="ag-tab-label">အလင်း FOUNTAIN QR</span>
+        <span class="ag-tab-label">Q-PHOTON နှင့် အလင်းပြ QR</span>
         <span class="ag-tab-badge">RF ချိတ်ဆက်မှု မလို</span>
       </button>
       <button class="ag-tab" role="tab" aria-selected="false" data-ag-tab="wifi">
@@ -2498,8 +2499,8 @@ _
       <!-- Left: Interactive Visualizer -->
       <div class="ag-visualizer-deck">
         <div class="ag-deck-header mono">
-          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> သရုပ်ပြ LINK // <span id="ag-deck-mode-name">OPTICAL_FOUNTAIN_STREAM</span></span>
-          <span class="ag-deck-telemetry" id="ag-deck-telemetry">FPS: 4-12 | LOSS_REPAIR: ACTIVE</span>
+          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> သရုပ်ပြချိတ်ဆက်မှု // <span id="ag-deck-mode-name">QPHOTON_REED_SOLOMON_QR</span></span>
+          <span class="ag-deck-telemetry" id="ag-deck-telemetry">တစ်စက္ကန့် ၃၀ အထိ | REED-SOLOMON: အသက်ဝင်</span>
         </div>
 
         <div class="ag-canvas-box" id="agCanvasBox">
@@ -2558,7 +2559,7 @@ _
           </div>
           <div class="ag-stat-cell">
             <small>BURST နှုန်း</small>
-            <strong id="ag-rate-stat">4-12 FRAME/စက္ကန့်</strong>
+            <strong id="ag-rate-stat">တစ်စက္ကန့် ၃၀ ဖရိမ်အထိ</strong>
           </div>
           <div class="ag-stat-cell">
             <small>ENVELOPE HASH</small>
@@ -2571,8 +2572,8 @@ _
       <div class="ag-intel-panel">
         <div class="ag-intel-header">
           <span class="ag-intel-tag mono" id="ag-intel-tag">အလင်း LINK · ကင်မရာမှ မျက်နှာပြင်</span>
-          <h3 class="ag-intel-title" id="ag-intel-title">Animated Fountain Code များ (Luby Transform)</h3>
-          <p class="ag-intel-desc" id="ag-intel-desc">မျက်နှာပြင်မှ ကင်မရာသို့၊ တစ်လမ်းသွား၊ 1 MiB အထိ။ Fountain code များ (Hummingbird၊ 32 KiB စာမျက်နှာ) က frame ပျောက် သို့မဟုတ် ပိတ်ဆို့ခံရသော်လည်း စာဝှက်ဖိုင်ကို ပြန်တည်ဆောက်သည်။</p>
+          <h3 class="ag-intel-title" id="ag-intel-title">Q-Photon နှင့် Reed-Solomon QR (QOF2)</h3>
+          <p class="ag-intel-desc" id="ag-intel-desc">ဖန်သားပြင်မှ ကင်မရာသို့ တစ်ဖက်သွား 16 MiB အထိ၊ ဖုန်းချင်း သို့မဟုတ် PC ပေါ်ရှိ Q-P1NG Node နှင့် ပို့နိုင်သည်။ ဖရိမ်များ လွတ်သွားသော်လည်း Cauchy Reed-Solomon က စာဝှက်ဖိုင် သို့မဟုတ် တိုက်ရိုက်အော့ဖ်လိုင်းဖိုင်ကို ပြန်တည်ဆောက်ပေးသည်။</p>
         </div>
 
         <div class="ag-spec-grid mono">
@@ -2590,7 +2591,7 @@ _
           </div>
           <div class="ag-spec-item">
             <span>SOURCE CODE CLASS</span>
-            <strong id="ag-spec-class">OpticalFountain.kt / OpticalQrStream.kt</strong>
+            <strong id="ag-spec-class">QPhotonStream.kt / OpticalErasureCode.kt</strong>
           </div>
         </div>
 
@@ -2599,13 +2600,13 @@ _
             <span class="ag-btn-glitch">[ PAUSE / RESUME STREAM ]</span>
           </button>
           <button id="ag-cycle-payload" class="ag-btn-ghost mono">
-            <span>PAYLOAD: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (0.9 MB)</strong></span>
+            <span>ဒေတာထုပ်- <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (12.4 MB)</strong></span>
           </button>
         </div>
 
         <div class="ag-log-box mono" id="ag-log-terminal">
-          <div class="ag-log-line ok">> FOUNTAIN_PAGE_0: 32768 BYTES [SYSTEMATIC SWEEP: COMPLETE]</div>
-          <div class="ag-log-line ok">> RATELESS_REPAIR_PART: BURST #12 TRANSMITTED (CRC32: 0x514F4631)</div>
+          <div class="ag-log-line ok">> QPHOTON_BLOCK_0: 376 BYTES [REED-SOLOMON QOF2: COMPLETE]</div>
+          <div class="ag-log-line ok">> PARITY_REPAIR_SLICE: အသုတ် #12 ပို့ပြီး (CRC32: 0x514F4632)</div>
           <div class="ag-log-line">> PERSPECTIVE_TRACKING: 4 CORNERS LOCKED // JITTER: 0.04ms</div>
         </div>
       </div>
@@ -2630,8 +2631,8 @@ _
             <line x1="17" y1="12" x2="19" y2="12"/>
           </svg>
         </div>
-        <h4 class="ag-card-title">အလင်း Fountain Stream</h4>
-        <p class="ag-card-p">4-12 FPS ဖြင့် တစ်လမ်းသွား QR။ Luby Transform code များက frame ပျောက်သော်လည်း 1 MiB အထိ စာဝှက်ဖိုင်ကို ပြန်တည်ဆောက်သည်။</p>
+        <h4 class="ag-card-title">Q-Photon အလင်းပြ စီးကြောင်း</h4>
+        <p class="ag-card-p">30 FPS အထိ တစ်ဖက်သွား Q-Photon သို့မဟုတ် QR နှစ်ခုတွဲ။ ဖရိမ်လွတ်သွားသည့်တိုင် Reed-Solomon ကုဒ်များက 16 MiB အထိ ဖိုင်များကို ပြန်ဖော်ပေးသည်။</p>
         <span class="ag-card-meta mono">SRC: com.qp1ng.android.transfer.optical</span>
       </div>
 
@@ -2768,11 +2769,11 @@ _
           <span class="qmap-pro-dot" aria-hidden="true"></span>
           <span>Q-MAP MINDMAP</span>
           <span class="qmap-pro-sep">//</span>
-          <span>လက်မှတ်ထိုးထားသော မျှဝေ MIND MAP များ</span>
+          <span>ဖုန်းတွင်းနှင့် မျှဝေထားသော စိတ်ကူးမြေပုံများ</span>
         </div>
         <h2 class="qmap-pro-title"><span>Q-Map</span><span>MindMap</span></h2>
         <p class="qmap-pro-subtitle mono">အစက်များကို ဆက်ပါ။ လျှို့ဝှက်ထားပါ။</p>
-        <p class="qmap-pro-desc">သင့်အဆက်အသွယ်များနှင့် စုံစမ်းစစ်ဆေးမှုကို မြေပုံဆွဲပါ။ ပြောင်းလဲမှုတိုင်းသည် လက်မှတ်ထိုးထားသော delta ဖြစ်ပြီး ချက်မက်ဆေ့ချ်ကဲ့သို့ Tor ပေါ်တွင် စာဝှက်၍ ပို့သည်၊ Pro ဖြင့် LoRa ပေါ်တွင်လည်း ပို့နိုင်သည်။</p>
+        <p class="qmap-pro-desc">ဖုန်းပေါ်တွင် သီးသန့်မြေပုံ သို့မဟုတ် အထောက်အထားတွဲ တည်ဆောက်ပါ၊ သို့မဟုတ် အဆက်အသွယ်များနှင့် ပူးတွဲရေးဆွဲပါ- ပြောင်းလဲမှုတိုင်းသည် စာဝှက်ထားသော Tor သို့မဟုတ် Pro ရှိ LoRa မှတစ်ဆင့် လက်မှတ်ထိုးပေးပို့သည်။</p>
       </div>
       <div class="qmap-pro-status mono" aria-label="Q-Map လုပ်ငန်း အနေအထား">
         <div><span>01</span><strong>အိုင်ဒီယာ GRAPH</strong><em>စာသား၊ ပုံ၊ ဖိုင်</em></div>
@@ -2945,7 +2946,7 @@ _
         <span class="qgeo-badge qgeo-badge--purple"><span class="badge-dot"></span> ကျစ်လျစ်သော ရေဒီယို Envelope (0x01-0x19)</span>
         <span class="qgeo-badge qgeo-badge--amber"><span class="badge-dot"></span> ~111 m အထိ အနီးစပ်ဆုံးယူသော ကိုဩဒိနိတ်</span>
         <span class="qgeo-badge qgeo-badge--red"><span class="badge-dot"></span> Ed25519 လက်မှတ်ထိုး LoRa Event များ</span>
-        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> ည၊ OLED နှင့် နည်းဗျူဟာ theme များ</span>
+        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> OLED နှင့် Cyberpunk အပါအဝင် အပြင်အဆင် ၈ မျိုး</span>
       </div>
     </div>
 
@@ -3092,7 +3093,7 @@ _
 
             <!-- Theme Palette Switcher -->
             <div class="qgeo-theme-switcher mono">
-              <span class="ctrl-label">နမူနာ PALETTE များ (အက်ပ်တွင် 7 ခု ရှိ):</span>
+              <span class="ctrl-label">နမူနာ အရောင်စုံများ (အက်ပ်တွင် ၈ မျိုးပါသည်)-</span>
               <div class="theme-buttons">
                 <button class="qgeo-theme-btn active" data-theme="hud">အကျပ်အတည်း</button>
                 <button class="qgeo-theme-btn" data-theme="topo">နည်းဗျူဟာ</button>
@@ -3201,7 +3202,7 @@ _
           <div class="qgeo-info-col">
             <div class="qgeo-badge-label mono">PACK စီမံခန့်ခွဲမှု // QMAPCATALOGMANAGER.KT</div>
             <h3 class="qgeo-pane-title">အော့ဖ်လိုင်း PMTiles Pack များ (Pro)</h3>
-            <p class="qgeo-text">Pack များသည် PMTiles vector မြေပုံများ ဖြစ်ပြီး ထည့်သွင်းမီ Ed25519 လက်မှတ်ထိုး catalog နှင့် SHA-256 ဖြင့် စစ်ဆေးသည်။ Routing၊ POI နှင့် contour များ pack ထဲတွင် မပါသေးပါ။</p>
+            <p class="qgeo-text">မြေပုံထုပ်များသည် သွင်းယူမီ Ed25519 လက်မှတ်ထိုး စာရင်းနှင့် SHA-256 ဖြင့် စစ်ဆေးထားသော PMTiles vector မြေပုံများဖြစ်ပြီး အော့ဖ်လိုင်း မြို့နှင့်လမ်း ရှာဖွေမှု ပါဝင်သည်။ လမ်းကြောင်းဆွဲခြင်းနှင့် အမြင့်မျဉ်းများ မပါသေးပါ။</p>
 
             <!-- Catalog Area Selector -->
             <div class="qgeo-catalog-list mono">
@@ -3231,7 +3232,7 @@ _
               <span class="ctrl-label">PACK အကြောင်းအရာ:</span>
               <div class="comp-row"><span>[x] Vector basemap (PMTiles)</span><strong>195 MB</strong></div>
               <div class="comp-row"><span>[ ] Routing graph: မရှိသေး</span><strong>&mdash;</strong></div>
-              <div class="comp-row"><span>[ ] POI ရှာဖွေမှု: မရှိသေး</span><strong>&mdash;</strong></div>
+              <div class="comp-row"><span>[x] အော့ဖ်လိုင်း မြို့နှင့် လမ်း ရှာဖွေမှု</span><strong>အညွှန်းသွင်းပြီး</strong></div>
               <div class="comp-row"><span>[ ] Contour: မရှိသေး</span><strong>&mdash;</strong></div>
             </div>
 
@@ -3587,7 +3588,7 @@ _
                 <img src="../assets/img/qgeo_map_globe.svg" alt="နည်းဗျူဟာ GIS" width="30" height="30" loading="lazy" decoding="async">
               </div>
               <h4>1. မြေပုံနှင့် Theme များ</h4>
-              <p><strong>Layers</strong> ကို နှိပ်ပါ- ထည့်သွင်းထားသော <strong>PMTiles</strong> pack သို့မဟုတ် အွန်လိုင်း source ကို ရွေးပြီး theme 7 ခုထဲမှ တစ်ခု ရွေးပါ-</p>
+              <p><strong>Layers</strong> ကိုနှိပ်ပါ- သွင်းထားသော <strong>PMTiles</strong> မြေပုံထုပ် သို့မဟုတ် အွန်လိုင်းရင်းမြစ်ကို ရွေးပြီး အပြင်အဆင် ၈ မျိုးမှ တစ်ခုကို ရွေးပါ-</p>
               <ul>
                 <li><strong>နည်းဗျူဟာ:</strong> မှိန်သော အစိမ်း၊ နွေးသော လမ်းကြောင်း။</li>
                 <li><strong>အကျပ်အတည်း:</strong> အမှောင်၊ သတိပေးချက်များ အပေါ်ဆုံး။</li>
@@ -4402,7 +4403,7 @@ _
         <dl>
           <div><dt>သိုလှောင်မှု</dt><dd>စက်ပေါ်တွင် စာဝှက်ထား (SQLCipher)</dd></div>
           <div><dt>Sync</dt><dd>မရှိ- အကောင့် မရှိ၊ cloud မိတ္တူ မရှိ</dd></div>
-          <div><dt>ဖွင့်</dt><dd>ရွေးချယ်နိုင်သော master password သို့မဟုတ် biometric</dd></div>
+          <div><dt>ဖွင့်</dt><dd>ကဏ္ဍ ၉ ခုလုံးအတွက် ပင်မစကားဝှက် သို့မဟုတ် လက်ဗွေသော့</dd></div>
           <div><dt>အရေးပေါ်ဖျက်ခြင်း</dt><dd>Password နှင့် မှတ်စုကို သီးခြား ဖျက်</dd></div>
           <div><dt>မျှဝေခြင်း</dt><dd>အဆက်အသွယ်များထံ မှတ်စုနှင့် ဖိတ်ကြားချက်၊ Tor ပေါ်မှ</dd></div>
         </dl>
@@ -4426,7 +4427,7 @@ _
         <p>database ထဲတွင် စာဝှက်ထားသော စာသား၊ အက်ပ် သီးသန့် storage ထဲရှိ အသံ၊ cloud နှင့် ဝေး။</p>
         <ul>
           <li>ဖုန်းပေါ်ရှိ Whisper စာသားမှတ်တမ်း (Pro)</li>
-          <li>Tor ပေါ်မှ အဆက်အသွယ်ထံ မှတ်စု ပို့ပါ</li>
+          <li>စစ်ဆေးနိုင်သော အထောက်အထားတွဲများ၊ Tor မှ မှတ်စုပို့ခြင်း</li>
           <li>အရေးပေါ်ဖျက်ခြင်းတွင် ပါဝင်</li>
         </ul>
       </article>
@@ -4437,7 +4438,7 @@ _
         <ul>
           <li>သင့် P2P အဆက်အသွယ်များထံမှ event ဖိတ်ကြားချက်</li>
           <li>event ကို Bitcoin တောင်းခံမှုနှင့် ချိတ်ပါ (Pro)</li>
-          <li>အော့ဖ်လိုင်း အလုပ်လုပ်၊ အကောင့် မလို</li>
+          <li>ဖုန်းတွင်း သတိပေးချက်နှင့် ရွှေ့ဆိုင်းမှု၊ အော့ဖ်လိုင်း</li>
         </ul>
       </article>
     </div>
@@ -4843,7 +4844,7 @@ _
           <span>Effect · အသံမှစာရိုက် · ပြန်စစ်</span>
         </h2>
         <p class="qx-subtitle mono">အသံကို ပြောင်းပါ၊ သတင်းစကားကို မဟုတ်။</p>
-        <p class="qx-desc">ချက်ရှိ အသံဖမ်းစက်သည် voice studio လည်း ဖြစ်သည်။ သင့်အသံကို ဒီအတိုင်း ပို့ပါ၊ သို့မဟုတ် Pro ဖြင့် effect ထည့်ပါ၊ Whisper ဖြင့် စာရိုက်ပါ၊ Kokoro ကို အသံထွက် ဖတ်ခိုင်းပါ။ အားလုံး ဖုန်းပေါ်တွင်၊ မက်ဆေ့ချ်တိုင်း ပြန်စစ်ရန် အရင်ဖွင့်သည်။</p>
+        <p class="qx-desc">ချက်အသံဖမ်းစက်နှင့် Q-Voice မျက်နှာပြင်သည် ဖုန်းပေါ်တွင် အလုပ်လုပ်သည်။ Pro ဖြင့် RNNoise ဆူညံသံဖယ်ခြင်း၊ အသံပြောင်း သို့မဟုတ် အသံပွားခြင်း၊ Whisper အသံမှစာရိုက်ခြင်းနှင့် Kokoro စာဖတ်ခြင်းတို့ သုံးနိုင်ပြီး မပို့မီ ပြန်နားထောင်နိုင်သည်။</p>
         <div class="qx-badges" aria-label="လုံခြုံသော အသံ စွမ်းရည်များ">
           <span>ဖုန်းပေါ်တွင်</span>
           <span>အသံ effect များ</span>
@@ -4855,7 +4856,7 @@ _
       <aside class="qx-spec mono" aria-label="လုံခြုံသော အသံ မော်ဒယ်များ">
         <div class="qx-spec-head"><span>အသံ မော်ဒယ်များ</span><span>Pro၊ ရွေးချယ်နိုင်</span></div>
         <dl>
-          <div><dt>Effect များ</dt><dd>Ghost, Interview, Robot, Shadow, Studio</dd></div>
+          <div><dt>Effect များ</dt><dd>သန့်စင်သံ (RNNoise)၊ Ghost၊ Robot၊ Shadow၊ Studio၊ အသံပွား</dd></div>
           <div><dt>အသံမှစာရိုက်</dt><dd>Whisper၊ ဖုန်းပေါ်တွင် စာသားပြောင်း</dd></div>
           <div><dt>ဖတ်ပြအသံများ</dt><dd>Kokoro 82M၊ 83 MB၊ အီတလီနှင့် အင်္ဂလိပ် အသံများ</dd></div>
           <div><dt>ဒေါင်းလုဒ်</dt><dd>တိုက်ရိုက် သို့မဟုတ် Tor ပေါ်မှ၊ အသံဖမ်းချက် upload မလုပ်</dd></div>
@@ -4867,7 +4868,7 @@ _
       <article class="qx-card">
         <span class="qx-card-index mono">01</span>
         <h3>အသံ effect များ</h3>
-        <p>Ghost၊ Interview၊ Robot၊ Shadow၊ Studio ကို ဖုန်းပေါ်တွင် အသုံးချသည်။ Ghost သည် fail-closed- effect မရလျှင် မပို့။</p>
+        <p>သန့်စင်သံ (RNNoise)၊ Ghost၊ Robot၊ Shadow၊ Studio သို့မဟုတ် ဖုန်းတွင်း အသံပွားခြင်း။ Ghost သည် စိတ်ချရအောင် ပိတ်သည်- effect မဝင်လျှင် မပို့ပါ။</p>
       </article>
       <article class="qx-card">
         <span class="qx-card-index mono">02</span>
@@ -4898,7 +4899,7 @@ _
       <span class="mono">မှတ်ချက်</span>
       <p>effect က အသံကို ဖုံးသည်၊ ပြောသူကို မဟုတ်- စကားလုံးရွေးချယ်ပုံ၊ နောက်ခံအသံနှင့် အခြေအနေက သင့်ကို ဖော်ထုတ်နိုင်ဆဲ။</p>
     </div>
-    <p class="qx-credit">အသံမှစာရိုက်ခြင်းသည် OpenAI ၏ Whisper (MIT) ကို သုံးသည်။ ဖတ်ပြအသံများသည် hexgrad ၏ Kokoro 82M (Apache 2.0) ကို သုံးသည်။</p>
+    <p class="qx-credit">အသံမှစာရိုက်ခြင်းအတွက် OpenAI ၏ Whisper (MIT)၊ အသံသန့်စင်ခြင်းအတွက် Xiph.Org ၏ RNNoise (BSD-3-Clause) နှင့် စာဖတ်အသံအတွက် hexgrad ၏ Kokoro 82M (Apache 2.0) တို့ကို အသုံးပြုထားသည်။</p>
   </div>
 </section>
 <!-- ================================================
@@ -5233,7 +5234,7 @@ _
               <h4 class="sdr-hw-name">RTL-SDR Blog V4</h4>
               <span class="sdr-hw-mfr">RTL-SDR.COM</span>
             </div>
-            <p class="sdr-hw-lead">0.5 PPM TCXO ပါ noise နည်းသော လက်ခံစက်။ Q-P1NG က 24 MHz မှစ၍ tune လုပ်ပြီး Bias-T နှင့် HF direct sampling ကို ပိတ်ထားသည်။</p>
+            <p class="sdr-hw-lead">0.5 PPM TCXO ပါသော ဆူညံသံနည်း လက်ခံစက်။ Q-P1NG သည် Android USB Host မှတစ်ဆင့် 24 MHz မှ 1.766 GHz အထိနှင့် V3 HF တိုက်ရိုက်ဖမ်းယူမှုကို ချိန်ညှိပေးသည်။</p>
 
             <div class="sdr-hw-specs">
               <div class="sdr-hw-spec-item">
@@ -5258,7 +5259,7 @@ _
               </div>
               <div class="sdr-hw-spec-item">
                 <span class="spec-label">BIAS-T / HF:</span>
-                <strong class="spec-val txt-amber">dongle တွင် ရှိ၊ Q-P1NG တွင် ပိတ်</strong>
+                <strong class="spec-val txt-amber">Bias-T ပိတ်ထားသည်၊ RTL-SDR V3 တွင် HF တိုက်ရိုက်ရသည်</strong>
               </div>
             </div>
 
@@ -5283,7 +5284,7 @@ _
             <span>ပရိုတိုကော DECODER များ // ဖုန်းပေါ်ရှိ DSP</span>
           </div>
           <h3 class="q-sigint-title">သင့်အိတ်ကပ်ထဲရှိ decoder များ</h3>
-          <p class="q-sigint-desc">RTL-SDR သို့မဟုတ် HackRF မှ အရပ်ဘက် လေကြောင်း၊ ပင်လယ်နှင့် amateur ပရိုတိုကောများ။ လေယာဉ်နှင့် သင်္ဘောများကို ခြေရာခံ၊ ACARS header ဖတ်၊ APRS ဖမ်းပါ၊ <strong>DSP အားလုံး ဖုန်းပေါ်တွင် &mdash; cloud မလို</strong>။</p>
+          <p class="q-sigint-desc">RTL-SDR သို့မဟုတ် HackRF အတွက် လေကြောင်း၊ ရေကြောင်းနှင့် အပျော်တမ်းရေဒီယို ကုဒ်ဖြည်စနစ်များ- ADS-B၊ AIS၊ ACARS၊ APRS၊ SSTV၊ NAVTEX၊ RTTY နှင့် FM/RDS တို့ကို <strong>ဖုန်းပေါ်တွင်သာ DSP တွက်ချက်သည် &mdash; cloud မသုံးပါ</strong>။</p>
         </div>
 
         <!-- SIGINT Mode Selector Tabs -->
@@ -5377,7 +5378,7 @@ _
             </div>
             <div class="q-sigint-engine-spec">
               <span>HARDWARE LINK:</span>
-              <strong>USB-OTG &bull; libusb &bull; root မလို</strong>
+              <strong>USB-OTG &bull; Android USB Host &bull; root မလိုပါ</strong>
             </div>
           </div>
         </div>
@@ -5414,7 +5415,7 @@ _
         <span class="qsat-title-text">Q-Sat နှင့် GhostWave Rig</span>
       </h2>
       <p class="qsat-subtitle mono">မော့ကြည့်ပါ။ နားစွင့်ပါ။</p>
-      <p class="qsat-lead">LEO ဂြိုဟ်တုများ 7.5 km/s ဖြင့် ဖြတ်သွားပြီး signal ကို ကြိမ်နှုန်းမှ ရွေ့စေသည်။ Q-Sat (Pro) က TLE မှ ဖြတ်ချိန်ကို တွက်၊ ချိန်ရမည့်နေရာ ပြပြီး ပြင်ထားသော ကြိမ်နှုန်းကို Q-SDR ထံ ပေးသည်။</p>
+      <p class="qsat-lead">LEO ဂြိုဟ်တုများသည် တစ်စက္ကန့် 7.5 km ဖြင့် ဖြတ်သန်းပြီး လှိုင်းနှုန်းရွေ့သွားသည်။ Q-Sat (Pro) သည် 145.825 MHz ISS APRS အသင့်သုံးချိန်ညှိချက်ပါ အဆင့် ၅ ဆင့် TLE အစီအစဉ်ဖြင့် Doppler ပြင်ပြီးသား လှိုင်းနှုန်းကို Q-SDR သို့ ပေးပို့သည်။</p>
 
       <div class="qsat-badges" aria-label="Q-Sat စွမ်းရည်များ">
         <span class="qsat-badge qsat-badge--cyan"><span class="badge-dot"></span> TLE / J2 ပတ်လမ်း တွက်ချက်ခြင်း</span>
@@ -5746,7 +5747,7 @@ _
                   <div class="card-body">
                     <strong class="card-title">Q-AirChat ဒေတာ Burst များ</strong>
                     <span class="card-meta mono">POLAR/BCH FEC // GhostWaveQAirChatNative.kt</span>
-                    <p class="card-desc">Polar/BCH error correction ပါ ချက်နှင့် telemetry burst များ၊ ကိုယ်တိုင်ဖွင့်ရသော Secure Lab တွင်သာ စာဝှက်သည်။</p>
+                    <p class="card-desc">Polar/BCH အမှားပြင်စနစ်ပါ စာသား၊ ချုံ့ထားသော ဓာတ်ပုံနှင့် 8 kHz အသံမှတ်စုများ၊ ရွေးချယ်ဖွင့်နိုင်သော Secure Lab တွင်သာ စာဝှက်ပေးသည်။</p>
                   </div>
                 </div>
               </div>
@@ -6643,12 +6644,12 @@ _
           <span class="q-ai-title-text">Q-AI</span>
         </h2>
         <p class="q-ai-subtitle mono">Cloud သည် သူတစ်ပါး၏ ကွန်ပျူတာ ဖြစ်သည်။ Q-Brain ကမူ သင့်စက်ပေါ်တွင် လည်ပတ်သည်။</p>
-        <p class="q-ai-desc">Q-Brain (Pro) က မော်ဒယ်များကို သင့်ဖုန်းပေါ်တွင် လည်ပတ်စေသည်- ချက်နှင့် vision အတွက် GGUF၊ ပုံများအတွက် Q-Dream။ အွန်လိုင်း provider များကို သင့်ကီးဖြင့်သာ။ ဒေါင်းလုဒ်လုပ်ထားသော မော်ဒယ်နှင့် စွမ်းဆောင်ရည်ရှိ ဖုန်း လိုသည်။</p>
+        <p class="q-ai-desc">Q-Brain (Pro) သည် GGUF ချက်နှင့် ရုပ်ပုံမြင်ခြင်း၊ ပြန်စီထားသော စာရွက်စာတမ်း မော်ကွန်း၊ အော့ဖ်လိုင်း Wikipedia (ZIM) နှင့် Q-Dream Studio တို့ကို ဖုန်းပေါ်တွင် လည်ပတ်စေပြီး Q-P1NG Node ဖြင့် Windows PC နှင့်လည်း ချိတ်ဆက်နိုင်သည်။</p>
 
         <div class="qai-badges" aria-label="Q-AI စွမ်းရည် badge များ">
           <span class="qai-badge qai-badge--green">စက်တွင်း GGUF</span>
-          <span class="qai-badge qai-badge--cyan">AiPacks</span>
-          <span class="qai-badge qai-badge--violet">Provider Router</span>
+          <span class="qai-badge qai-badge--cyan">AiPack ၉၇ ခု</span>
+          <span class="qai-badge qai-badge--violet">အော့ဖ်လိုင်း Wiki နှင့် Node</span>
           <span class="qai-badge qai-badge--rose">Sandbox · ဝက်ဘ်ဆိုက် Pro</span>
           <span class="qai-badge qai-badge--amber">လူ့ အတည်ပြုချက်</span>
           <a href="https://huggingface.co/Q-P1NG" target="_blank" rel="noopener" class="qai-badge qai-badge--amber" style="text-decoration:none; gap:6px; cursor:pointer;" title="Hugging Face ပေါ်ရှိ Q-P1NG မော်ဒယ်များ">
@@ -6731,13 +6732,13 @@ _
                 <span class="qai-module-badge mono" id="qaiModuleBadge">LAYER 01 // စက်တွင်း CORE</span>
               </div>
               <h3 id="qaiScenarioTitle">ကိုယ်ပိုင် လက်ထောက် runtime</h3>
-              <p id="qaiScenarioText">ထုတ်လုပ်ခြင်း၊ မှတ်ဉာဏ်၊ vision နှင့် ကာကွယ်ထားသော tool call များ ဖုန်းပေါ်တွင် လည်ပတ်သည်၊ တစ်ကြိမ်လျှင် model job တစ်ခု။</p>
+              <p id="qaiScenarioText">စာထုတ်ခြင်း၊ မှတ်ဉာဏ်၊ ရုပ်ပုံမြင်ခြင်း၊ စာရွက်စာတမ်း မော်ကွန်း၊ အော့ဖ်လိုင်း Wikipedia နှင့် စိစစ်ထားသော ကိရိယာခေါ်ဆိုမှုများ ဖုန်းပေါ်တွင် သို့မဟုတ် PC ရှိ Q-P1NG Node နှင့် ချိတ်ဆက် လည်ပတ်သည်။</p>
 
               <div class="qai-pills-row" id="qaiPillsRow" aria-label="Module လုပ်ဆောင်ချက် tag များ">
                 <span class="qai-feat-pill">စက်တွင်း GGUF</span>
-                <span class="qai-feat-pill">AiPack LLM</span>
-                <span class="qai-feat-pill">Vision အဝင်</span>
-                <span class="qai-feat-pill">Telemetry သုည</span>
+                <span class="qai-feat-pill">အော့ဖ်လိုင်း Wiki ZIM</span>
+                <span class="qai-feat-pill">စာရွက်စာတမ်း RAG</span>
+                <span class="qai-feat-pill">Q-P1NG Node</span>
               </div>
 
               <div class="qai-meter-block">
@@ -6805,7 +6806,7 @@ _
       <article class="qai-tool-card" data-qai-card="models">
         <span class="qai-card-index mono">02</span>
         <h3>မော်ဒယ် Matrix</h3>
-        <p>LLM၊ embedding၊ STT၊ TTS၊ ဘာသာပြန်၊ vision၊ ပုံ အတွက် AiPack များ၊ SHA-256 စစ်ဆေးပြီး။</p>
+        <p>လက်မှတ်ထိုးထားသော ပက်ကေ့ချ် ၉၇ ခု- LLM၊ ပြန်စီထားသော RAG၊ အော့ဖ်လိုင်း Wikipedia ZIM၊ OCR၊ အသံနှင့် ရုပ်ပုံများ။</p>
         <ul>
           <li>GGUF၊ quant tier၊ prompt format များ</li>
           <li>CPU, GPU, NPU, MNN, QNN</li>
@@ -6849,7 +6850,7 @@ _
       <article class="qai-tool-card qai-tool-card--info">
         <span class="qai-card-index mono">06</span>
         <h3>စီမံအုပ်ချုပ်မှု</h3>
-        <p>Skill များက ခွင့်ပြု/ပိတ်ထားသော tool များ၊ သင့် OK လိုသည်များနှင့် အများဆုံး အဆင့်အရေအတွက်ကို သတ်မှတ်သည်။</p>
+        <p>လက်မှတ်ထိုးထားသောနှင့် ကိုယ်ပိုင် SKILL.md စွမ်းရည်များ၊ ကိရိယာကန့်သတ်ချက်၊ ဖုန်းသီးသန့်ခလုတ်နှင့် စစ်ဆေးမှတ်တမ်းများ။</p>
         <ul>
           <li>Ghost Mode ကန့်သတ်ချက်များ</li>
           <li>Dry-run trace နှင့် audit log</li>
@@ -6986,7 +6987,7 @@ _
       <article class="qai-arch-card">
         <span class="qai-arch-label mono">မော်ဒယ် RUNTIME</span>
         <h3>စက်တွင်း ဦးစားပေး၊ cloud ရွေးချယ်နိုင်</h3>
-        <p>မူလအားဖြင့် စက်တွင်း။ OpenAI၊ Gemini၊ Claude၊ OpenRouter သို့မဟုတ် OpenAI ပုံစံ API မည်သည့်အတွက်မဆို ကိုယ်ပိုင်ကီး။</p>
+        <p>ပုံသေအားဖြင့် ဖုန်းပေါ်တွင် လည်ပတ်ပြီး ဖုန်းသီးသန့်မုဒ်၊ Q-P1NG Node မှတစ်ဆင့် ကိုယ်ပိုင် Windows PC သို့မဟုတ် ကိုယ်ပိုင် API သော့ကို သုံးနိုင်သည်။</p>
         <div class="qai-chipline"><span>local</span><span>openai</span><span>gemini</span><span>claude</span><span>custom</span></div>
       </article>
 
@@ -7016,17 +7017,17 @@ _
       </div>
       <div class="qai-feature-row">
         <span class="mono">Skill catalog</span>
-        <strong>လုံခြုံရေး၊ OPSEC၊ အင်ဂျင်နီယာ၊ vision၊ စာရွက်စာတမ်း၊ incident၊ ကိရိယာနှင့် ရေဒီယို skill များ။</strong>
+        <strong>လက်မှတ်ထိုး ပက်ကေ့ချ်များ၊ /learn ကိုယ်ပိုင် SKILL.md လုပ်ငန်းစဉ်များ၊ အော့ဖ်လိုင်း Wikipedia ZIM နှင့် စာမျက်နှာကိုးကားချက်ပါ စာရွက်စာတမ်း မော်ကွန်း။</strong>
       </div>
     </div>
 
     <div class="qai-metrics" aria-label="Q-AI လုပ်ငန်း မူများ">
       <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>Provider လမ်းကြောင်းများ</span></div>
-      <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>AiPack အမျိုးအစားများ</span></div>
+      <div class="qai-metric"><strong class="mono" data-qai-count="11">0</strong><span>AiPack အမျိုးအစားများ</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="5">0</strong><span>အန္တရာယ် အဆင့်များ</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="0">0</strong><span>Telemetry SDK များ</span></div>
     </div>
-  <p class="qx-credit">Built with Llama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright &copy; Meta Platforms, Inc. All Rights Reserved. အခြား စက်တွင်း မော်ဒယ်များ- Gemma 4၊ Qwen 3.5 နှင့် SmolVLM2 (Apache License 2.0)၊ Liquid AI ၏ LFM2.5 (LFM Open License v1.0)။</p>
+  <p class="qx-credit">Llama ဖြင့် တည်ဆောက်ထားသည်။ Llama 3.2 ကို Llama 3.2 Community License အောက်တွင် လိုင်စင်ပေးထားသည်၊ Copyright &copy; Meta Platforms, Inc. မူပိုင်ခွင့်အားလုံး လက်ဝယ်ရှိသည်။ အခြား ဖုန်းတွင်း မော်ဒယ်များ- Gemma 4၊ Qwen 3.5၊ Granite၊ PaddleOCR နှင့် SmolVLM2 (Apache License 2.0)၊ Liquid AI ၏ LFM2.5 နှင့် LFM3 (LFM Open License v1.0)။</p>
   </div>
 </section>
 <!-- ===================================================================== -->
@@ -7055,9 +7056,9 @@ _
           <span class="qdream-tagline">စိတ်ကူးပါ။ ဖန်တီးပါ။<br>ကိုယ်ပိုင်အဖြစ် ထားပါ။</span>
         </h2>
         <p class="qx-subtitle mono">စိတ်ကူးစိတ်သန်း၊ အော့ဖ်လိုင်း။</p>
-        <p class="qx-desc">စကားလုံး အနည်းငယ် ထည့်လိုက်ရုံဖြင့် portrait တစ်ပုံ သို့မဟုတ် ကမ္ဘာတစ်ခု ထွက်လာသည်၊ သင်ဒေါင်းလုဒ်လုပ်သော မော်ဒယ်များဖြင့် Q-Brain က သင့်ဖုန်းပေါ်တွင် ဆွဲသည်။ Pro ၏ အစိတ်အပိုင်း။ ပုံများကို သင်မျှဝေသည်အထိ စက်တွင်း၌သာ ထားသည်။</p>
+        <p class="qx-desc">စကားလုံးများဖြင့် ဖုန်းပေါ်တွင် ပုံဖန်တီးပြီး Q-Dream Studio တွင် ပြင်ဆင်ပါ- 4&times; ချဲ့ခြင်း၊ အရာဝတ္ထုဖယ်ရှားခြင်း၊ နောက်ခံဖြတ်ခြင်း၊ inpainting၊ outpainting နှင့် ပုံကြမ်းလမ်းညွှန်များ။ Pro တွင်ပါဝင်ပြီး မမျှဝေမချင်း ဖုန်းထဲတွင်သာ ရှိနေမည်။</p>
         <div class="qx-badges" aria-label="Q-Dream ဂုဏ်သတ္တိများ">
-          <span>Pro · ဖုန်းပေါ်တွင်</span><span>ဒေါင်းလုဒ်လုပ်နိုင်သော မော်ဒယ် 3 ခု</span><span>setup ပြီးနောက် အော့ဖ်လိုင်း</span>
+          <span>Pro · ဖုန်းပေါ်တွင်</span><span>LCM မော်ဒယ် ၃ ခု + Studio</span><span>4&times; ချဲ့ခြင်း၊ ဖျက်ခြင်းနှင့် ဖြတ်ထုတ်ခြင်း</span>
         </div>
       </div>
       <div class="app-walkthrough-screen qdream-phone">
@@ -7282,7 +7283,7 @@ _
         <span>PRO · QP1NG.FLOW.V1</span>
       </div>
       <h2 class="section-title"><span class="text-gradient">မလိုခင်ကတည်းက</span> OPSEC ကို အလိုအလျောက် လုပ်ထားပါ။</h2>
-      <p class="section-desc">ဆာဗာပေါ်တွင် မဟုတ်ဘဲ သင့်ဖုန်းပေါ်တွင် လည်ပတ်သော Pro အလိုအလျောက်စနစ်- စက်၊ ကွန်ရက်၊ Tor၊ Bluetooth နှင့် အချိန်ဇယား trigger 18 ခု၊ node-graph flow များနှင့် ဝက်ဘ်ဆိုက် Pro တွင် PRoot sandbox။</p>
+      <p class="section-desc">ဆာဗာမသုံးဘဲ ဖုန်းပေါ်တွင် လည်ပတ်သော Pro အလိုအလျောက်စနစ်- စက်၊ ကွန်ရက်၊ Tor၊ Bluetooth နှင့် အချိန်ဇယား အစပျိုးမှု ၁၈ မျိုး၊ Simulate အစမ်းစမ်းသပ်မှု၊ အမျိုးအစားသတ်မှတ်/လျှို့ဝှက် ကိန်းရှင်များနှင့် ဝက်ဘ်ဆိုက် Pro ရှိ PRoot sandbox။</p>
 
       <!-- Tactical Repository & Sandbox Release Links -->
       <div class="af-repo-links">
@@ -7565,7 +7566,7 @@ _
                   <path d="M23.955 13.587l-1.342-4.135-2.664-8.189c-.135-.423-.73-.423-.867 0L16.418 9.45H7.582L4.918 1.263c-.136-.423-.731-.423-.867 0L1.387 9.452.045 13.587a1.247 1.247 0 00.453 1.396L12 23.542l11.502-8.559a1.247 1.247 0 00.453-1.396z"/>
                 </svg>ZONKEYNET/Q-SCENARIO </a></div>
             <h3 class="af-pane-title">Tor သီးသန့် Field Kit Marketplace</h3>
-            <p class="af-text">ကိရိယာနှင့် scenario များ Tor မှတစ်ဆင့်သာ ရောက်လာပြီး catalog ၏ အရွယ်အစားနှင့် SHA-256 (hash ဖြစ်သည်၊ လက်မှတ် မဟုတ်) ဖြင့် စစ်ဆေးကာ သင်ဖွင့်သည်အထိ OFF အဖြစ် ရှိနေသည်။</p>
+            <p class="af-text">ကိရိယာများနှင့် scenario များသည် Tor မှတစ်ဆင့်သာ ရောက်ရှိပြီး ထုတ်ဝေသူလက်မှတ်ထိုး စာရင်း၊ အရွယ်အစားနှင့် SHA-256 တို့ဖြင့် စစ်ဆေးကာ သင်မဖွင့်မချင်း ပိတ်ထားမြဲ ဖြစ်သည်။</p>
 
             <!-- Catalog Items List -->
             <div class="tool-catalog-list mono">
@@ -7674,7 +7675,7 @@ _
           <span>ကိုယ်ရေးကိုယ်တာ ရိုက်ကူးခြင်း</span>
         </h2>
         <p class="qcam-subtitle mono">ဇာတ်လမ်းကို ရိုက်ပါ၊ ဘေးလူများကို မဟုတ်။</p>
-        <p class="qcam-desc">ဆန္ဒပြပွဲ၊ သတင်းရင်းမြစ်နှင့် စာရွက်စာတမ်းများကို ရိုက်ပါ။ Q-CAM က ရှာတွေ့သော မျက်နှာများကို ဖုန်းပေါ်တွင် ဖုံးပြီး EXIF ကို ဖယ်သည်၊ မိတ္တူ သွားမည့်နေရာကို သင် ရွေးသည်။</p>
+        <p class="qcam-desc">ဆန္ဒပြပွဲများ၊ သတင်းရင်းမြစ်များနှင့် စာရွက်စာတမ်းများကို ရိုက်ကူးပါ။ Q-CAM သည် ဖုန်းပေါ်တွင် တွေ့ရှိသော မျက်နှာများကို ဖုံးအုပ် သို့မဟုတ် မျက်နှာလဲပေးပြီး EXIF ကို ဖယ်ရှားပေးသည်- မိတ္တူကို မည်သည့်နေရာသို့ ပို့မည်ကို သင်ရွေးချယ်နိုင်သည်။</p>
 
         <div class="qcam-badges" aria-label="Q-CAM ကာကွယ်မှု အနေအထား">
           <span>စက်တွင်း မျက်နှာ ရှာဖွေမှု</span>
@@ -7788,7 +7789,7 @@ _
     <div class="qcam-flow" aria-label="Q-CAM ကာကွယ်ထားသော ရိုက်ကူးမှု workflow">
       <div><span class="mono">ဖမ်းယူ</span><strong>ကင်မရာ ခွင့်ပြုချက် + mask ရွေးချယ်မှု</strong></div>
       <div><span class="mono">ရှာဖွေ</span><strong>ဖုန်းပေါ်ရှိ ML Kit + မျက်နှာ outline</strong></div>
-      <div><span class="mono">မျက်နှာဖုံး</span><strong>pixel ဝါး၊ အမည်းဖုံး၊ ကျပန်း သို့မဟုတ် mask</strong></div>
+      <div><span class="mono">မျက်နှာဖုံး</span><strong>မှုန်ဝါးခြင်း၊ အမည်းဖုံးခြင်း၊ မျက်နှာဖုံး သို့မဟုတ် မျက်နှာလဲခြင်း</strong></div>
       <div><span class="mono">သန့်စင်</span><strong>ကင်မရာ EXIF မပါဘဲ ပြန် encode</strong></div>
       <div><span class="mono">လမ်းကြောင်း</span><strong>သိမ်း၊ Q-NET၊ burn သို့မဟုတ် ပြင်ပ share</strong></div>
     </div>
@@ -8117,7 +8118,7 @@ _
             <span class="rm-status mono">[ DEPLOYED_AI ]</span>
           </div>
           <h3>Q-Brain AI Suite</h3>
-          <p>Pro- llama.cpp ချက်၊ model pack၊ vision၊ Q-Dream ပုံများနှင့် tool governance၊ sandbox ကို သိသော tool call များနှင့်အတူ။</p>
+          <p>Pro- llama.cpp v0.9၊ လက်မှတ်ထိုး ပက်ကေ့ချ် ၉၇ ခု၊ ပြန်စီထားသော RAG၊ အော့ဖ်လိုင်း Wikipedia ZIM၊ Q-Dream Studio၊ ကိုယ်ပိုင်စွမ်းရည်များနှင့် Q-P1NG Node PC ချိတ်ဆက်မှု။</p>
           <div class="rm-evidence-list">
             <span>llama.cpp runtime</span>
             <span>AI pack များ</span>
@@ -8189,7 +8190,7 @@ _
             <span class="rm-status mono">[ LAB_ACTIVE ]</span>
           </div>
           <h3>RF Lab နှင့် RadioBridge</h3>
-          <p>ယနေ့ code ထဲရှိ lab လုပ်ငန်း- SDR ရှာဖွေမှုနှင့် RX၊ DSP ပြကွက်၊ IQ ဖိုင်၊ AFSK framing၊ USB အသံနှင့် AIOC/CM108 RadioBridge MVP။</p>
+          <p>ယနေ့ ကုဒ်ထဲတွင်- root မလိုသော Android USB-Host SDR ဖမ်းယူမှု၊ ADS-B/AIS/ACARS/APRS/SSTV/NAVTEX/RTTY ကုဒ်ဖြည်စနစ်များ၊ Q-Sat ဂြိုဟ်တုအစီအစဉ်နှင့် GhostWave RadioBridge။</p>
           <div class="rm-evidence-list">
             <span>Q-RF Analyzer</span>
             <span>HackRF / RTL-SDR</span>
@@ -8449,7 +8450,7 @@ _
   </script>
   <!-- The texts the scripts write, in the page's language (i18n/build.py). -->
   <!-- i18n:messages --><script type="application/json" id="site-i18n">{"COPIED": "ကူးယူပြီး", "REPLAY_BUFFER": "REPLAY_BUFFER", "REPLAY_FAIL": "REPLAY_FAIL", "MIN": "MIN", "RST": "RST", "PAUSE STREAM": "STREAM ခေတ္တရပ်", "CLICK TO PLAY": "ဖွင့်ရန် ကလစ်နှိပ်ပါ", "AIOC RIG ACTIVE": "AIOC RIG အလုပ်လုပ်နေ", "RF LINK ACTIVE": "RF LINK အလုပ်လုပ်နေ", "SCANNING": "စကင်လုပ်နေ", "PAUSED": "ခေတ္တရပ်ထား", "PAUSE FEED": "FEED ခေတ္တရပ်", "CALL DEMO VIDEO": "ခေါ်ဆိုမှု သရုပ်ပြ ဗီဒီယို", "REPLAY FEED": "FEED ပြန်ဖွင့်", "[ PAUSE STREAM ]": "[ STREAM ခေတ္တရပ် ]", "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]": "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]", "[BUFFER_ZEROIZED: 00 00 00 00]": "[BUFFER_ZEROIZED: 00 00 00 00]", "BUFFER: ZEROIZED": "BUFFER: သုညဖြင့် ဖျက်ပြီး", "0s": "0s", "BUFFER: ENCRYPTED (AES-256)": "BUFFER: စာဝှက်ထား (AES-256)", "AUTH_GRANTED // REAL APP UNLOCKED": "AUTH_GRANTED // အက်ပ်အစစ် ဖွင့်ပြီး", "DECOY PIN // WEATHER COVER": "အတု PIN // မိုးလေဝသ အဖုံး", "DECOY PIN // SHOPPING LIST COVER": "အတု PIN // ဈေးဝယ်စာရင်း အဖုံး", "SILENT_DURESS_TRIGGERED // DELETING KEYSTORE KEYS": "SILENT_DURESS_TRIGGERED // KEYSTORE သော့များ ဖျက်နေသည်", "ERR: INVALID_PIN (REMAINING: 2)": "ERR: INVALID_PIN (ကျန်: 2)", "PIN BUFFER CLEARED": "PIN BUFFER ရှင်းပြီး", "STANDBY // CLICK PRESETS OR KEYPAD": "အသင့်စောင့် // PRESET သို့မဟုတ် KEYPAD ကို နှိပ်ပါ", "EXECUTING WIPE SEQUENCE...": "ဖျက်ခြင်း အစီအစဉ် လုပ်ဆောင်နေသည်...", "SIMULATION COMPLETE // KEYS VERIFIED GONE": "SIMULATION ပြီးဆုံး // သော့များ ပျောက်ကြောင်း စစ်ဆေးပြီး", "EXECUTE PIPELINE SIMULATION": "PIPELINE SIMULATION ကို လုပ်ဆောင်ရန်", "AOS APPROACH (BLUE SHIFT)": "AOS နီးလာ (BLUE SHIFT)", "LOS RECEDING (RED SHIFT)": "LOS ဝေးသွား (RED SHIFT)", "TCA ZENITH (PEAK ELEVATION)": "TCA ZENITH (အမြင့်ဆုံး ELEVATION)", "DEMO · PTT BURST...": "သရုပ်ပြ · PTT BURST...", "DEMO PTT: NO RF TRANSMISSION": "သရုပ်ပြ PTT: RF ထုတ်လွှင့်မှု မရှိ", "DEMO PTT: TAIL PREVIEW": "သရုပ်ပြ PTT: TAIL အစမ်းကြည့်", "PREVIEW PTT BURST": "PTT BURST အစမ်းကြည့်", "DEMO PTT: STANDBY": "သရုပ်ပြ PTT: အသင့်စောင့်", "DEMO: APPROXIMATE COORDINATES": "သရုပ်ပြ: အနီးစပ်ဆုံး ကိုဩဒိနိတ်", "PREVIEW EXACT COORDINATES": "တိကျသော ကိုဩဒိနိတ် အစမ်းကြည့်ရန်", "DEMO: EXACT COORDINATES": "သရုပ်ပြ: တိကျသော ကိုဩဒိနိတ်", "PREVIEW APPROXIMATE COORDINATES": "အနီးစပ်ဆုံး ကိုဩဒိနိတ် အစမ်းကြည့်ရန်", "VERIFIED (+1 ACK)": "စစ်ဆေးပြီး (+1 ACK)", "CONFIRM (0x03)": "အတည်ပြု (0x03)", "PREVIEW OFFLINE SETUP": "အော့ဖ်လိုင်း SETUP အစမ်းကြည့်", "Dynamic Hazard": "ပြောင်းလဲနေသော အန္တရာယ်", "DEMO PACKET PREVIEWED OK": "သရုပ်ပြ PACKET အစမ်းကြည့် OK", "BUILD SAMPLE PACKET": "နမူနာ PACKET တည်ဆောက်ရန်", "PREVIEWING FLOW GRAPH...": "FLOW GRAPH အစမ်းကြည့်နေသည်...", "DEMO: EVENT NODE 01": "သရုပ်ပြ: EVENT NODE 01", "DEMO: CONDITION NODE 02": "သရုပ်ပြ: CONDITION NODE 02", "DEMO: ACTIONS 03 & 04": "သရုပ်ပြ: ACTION 03 နှင့် 04", "DEMO COMPLETE · NO ACTIONS EXECUTED": "သရုပ်ပြ ပြီးဆုံး · ACTION မလုပ်ဆောင်ပါ", "PREVIEW GRAPH FLOW": "GRAPH FLOW အစမ်းကြည့်", "✓ DEMO TIMER RESET (24H)": "✓ သရုပ်ပြ TIMER ပြန်စပြီး (24H)", "RESET DEMO TIMER (24H)": "သရုပ်ပြ TIMER ပြန်စ (24H)", "DEMO · HASH CHECK...": "သရုပ်ပြ · HASH စစ်ဆေးနေ...", "PREVIEW HASH CHECK": "HASH စစ်ဆေးမှု အစမ်းကြည့်", "DEMO COMPLETE · NO HASH CHECKED": "သရုပ်ပြ ပြီးဆုံး · HASH မစစ်ဆေးပါ", "When you can no longer trust governments and institutions.": "အစိုးရနှင့် အဖွဲ့အစည်းများကို မယုံကြည်နိုင်တော့သည့်အခါ။", "When Big Tech sells your life to the highest bidder.": "Big Tech က သင့်ဘဝကို ဈေးအများဆုံးပေးသူထံ ရောင်းချသည့်အခါ။", "When dissent is monitored, intercepted and weaponized.": "သဘောထားကွဲလွဲမှုကို စောင့်ကြည့်၊ ကြားဖြတ်ပြီး လက်နက်အဖြစ် အသုံးချသည့်အခါ။", "Do not submit to mass surveillance.": "အစုလိုက် စောင့်ကြည့်မှုကို အညံ့မခံပါနှင့်။", "Cryptography is self-defense. Freedom is a protocol.": "စာဝှက်ပညာသည် ကိုယ်ခံပညာ။ လွတ်လပ်မှုသည် ပရိုတိုကော တစ်ခု။", "QUANTUM P1NG // WELCOME TO THE RESISTANCE.": "QUANTUM P1NG // ခုခံတော်လှန်ရေးသို့ ကြိုဆိုပါသည်။", "MUTED": "အသံပိတ်ထား", "AUDIO": "အသံ", "COMPLETED · CLICK TO REPLAY": "ပြီးဆုံး · ပြန်ဖွင့်ရန် ကလစ်နှိပ်ပါ", "Click to play": "ဖွင့်ရန် ကလစ်နှိပ်ပါ", "Click to pause": "ခေတ္တရပ်ရန် ကလစ်နှိပ်ပါ", "Click to replay": "ပြန်ဖွင့်ရန် ကလစ်နှိပ်ပါ", "Click to retry": "ထပ်ကြိုးစားရန် ကလစ်နှိပ်ပါ", "The video could not load. Click the preview to retry.": "ဗီဒီယို ဖွင့်၍ မရပါ။ ထပ်ကြိုးစားရန် preview ကို ကလစ်နှိပ်ပါ။", "Retry the Q-Geo app walkthrough": "Q-Geo အက်ပ် လမ်းညွှန်ဗီဒီယို ထပ်ကြိုးစားရန်", "Pause the Q-Geo app walkthrough": "Q-Geo အက်ပ် လမ်းညွှန်ဗီဒီယို ခေတ္တရပ်ရန်", "Replay the Q-Geo app walkthrough": "Q-Geo အက်ပ် လမ်းညွှန်ဗီဒီယို ပြန်ဖွင့်ရန်", "Play the Q-Geo app walkthrough": "Q-Geo အက်ပ် လမ်းညွှန်ဗီဒီယို ဖွင့်ရန်", "The video could not load. Click the image to retry.": "ဗီဒီယို ဖွင့်၍ မရပါ။ ထပ်ကြိုးစားရန် ပုံကို ကလစ်နှိပ်ပါ။"}</script><!-- /i18n:messages -->
-  <script src="../script.js?v=2.6.32" defer></script>
+  <script src="../script.js?v=2.6.33" defer></script>
   <script src="../app-feature-demos.js?v=7" defer></script>
   <script src="../qdream-gallery.js?v=1" defer></script>
   <script src="../qcast-hero-player.js?v=1" defer></script>

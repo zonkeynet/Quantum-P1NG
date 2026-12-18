@@ -178,9 +178,10 @@
           "Local Whisper STT speech-to-text dictation and private voice notes without cloud APIs",
           "AES-256-GCM encrypted local vault with Android Keystore keys and biometric unlock",
           "Tor onion-service messaging and sealed offline envelopes on Nostr relays",
-          "Tactical SIGINT radar tracking (ADS-B, AIS, ACARS, APRS)",
+          "Tactical SIGINT radar & RF decoders (ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY)",
           "LoRa Nexus encrypted text and telemetry mesh on a 433 MHz LilyGO T-Deck",
-          "Q-Geo offline vector maps, map packs and location reports",
+          "Q-Geo offline vector maps, 8 themes, offline city/street search and location reports",
+          "Q-Brain local AI, reranked document archives, offline Wikipedia ZIM, Q-Dream Studio and Q-P1NG Node PC pairing",
           "Anti-forensic panic wipe, duress PIN, decoy PIN and shake-to-decoy screen",
           "GhostWave RadioBridge transceiver control via USB-C AIOC interface",
           "Q-Cast personal radio studio: microphone, music, jingles and Tor broadcasting",
@@ -258,7 +259,7 @@
             "name": "What offline transports are supported when cellular networks fail or are shut down?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Animated QR streams with fountain codes (Luby Transform), contact exchange by sound, local Wi-Fi links between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
+              "text": "Q-Photon and Cauchy Reed-Solomon animated QR streams (QOF2, up to 16 MiB), contact exchange by sound, Bluetooth LE multi-hop mesh, local Wi-Fi links up to 1 GiB between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
             }
           },
           {
@@ -2465,14 +2466,14 @@ _
         <span>БЛИЖНІ ФІЗИЧНІ КАНАЛИ</span>
       </div>
       <h2 class="ag-title">Зв’язок air-gap і поза мережею</h2>
-      <p class="ag-subtitle">Що можна побачити, те можна передати. Передавайте зашифровані файли <strong>анімованим QR</strong> або через <strong>локальний Wi-Fi</strong> без інтернету, обмінюйтеся контактами <strong>звуком</strong>, листуйтеся в <strong>Bluetooth mesh</strong>.</p>
+      <p class="ag-subtitle">Що видно — те можна передати. Пересилайте файли до 16 МіБ через <strong>анімований QR</strong> або до 1 ГіБ через <strong>локальний Wi-Fi</strong> без інтернету, обмінюйтесь контактами <strong>звуком</strong>, спілкуйтесь у <strong>Bluetooth-мережі</strong>.</p>
     </div>
 
     <!-- Mode Selector Tabs -->
     <div class="ag-tabs mono" role="tablist" aria-label="Режими каналів air-gap">
       <button class="ag-tab is-active" role="tab" aria-selected="true" data-ag-tab="optical">
         <span class="ag-tab-num">01</span>
-        <span class="ag-tab-label">ОПТИЧНИЙ FOUNTAIN QR</span>
+        <span class="ag-tab-label">Q-PHOTON І ОПТИЧНИЙ QR</span>
         <span class="ag-tab-badge">РАДІОКАНАЛ НЕ ПОТРІБЕН</span>
       </button>
       <button class="ag-tab" role="tab" aria-selected="false" data-ag-tab="wifi">
@@ -2498,8 +2499,8 @@ _
       <!-- Left: Interactive Visualizer -->
       <div class="ag-visualizer-deck">
         <div class="ag-deck-header mono">
-          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> ДЕМО-КАНАЛ // <span id="ag-deck-mode-name">OPTICAL_FOUNTAIN_STREAM</span></span>
-          <span class="ag-deck-telemetry" id="ag-deck-telemetry">FPS: 4-12 | LOSS_REPAIR: ACTIVE</span>
+          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> ДЕМО-КАНАЛ // <span id="ag-deck-mode-name">QPHOTON_REED_SOLOMON_QR</span></span>
+          <span class="ag-deck-telemetry" id="ag-deck-telemetry">ДО 30/С | РІД — СОЛОМОН: АКТИВНИЙ</span>
         </div>
 
         <div class="ag-canvas-box" id="agCanvasBox">
@@ -2558,7 +2559,7 @@ _
           </div>
           <div class="ag-stat-cell">
             <small>ЧАСТОТА КАДРІВ</small>
-            <strong id="ag-rate-stat">4-12 КАДРІВ/С</strong>
+            <strong id="ag-rate-stat">ДО 30 КАДРІВ/С</strong>
           </div>
           <div class="ag-stat-cell">
             <small>ХЕШ КОНВЕРТА</small>
@@ -2571,8 +2572,8 @@ _
       <div class="ag-intel-panel">
         <div class="ag-intel-header">
           <span class="ag-intel-tag mono" id="ag-intel-tag">ОПТИЧНИЙ КАНАЛ · КАМЕРА — ЕКРАН</span>
-          <h3 class="ag-intel-title" id="ag-intel-title">Анімовані фонтанні коди (Luby Transform)</h3>
-          <p class="ag-intel-desc" id="ag-intel-desc">З екрана в камеру, в один бік, до 1 MiB. Фонтанні коди (Hummingbird, сторінки по 32 KiB) відновлюють зашифрований файл попри втрачені чи заблоковані кадри.</p>
+          <h3 class="ag-intel-title" id="ag-intel-title">QR Q-Photon і Ріда — Соломона (QOF2)</h3>
+          <p class="ag-intel-desc" id="ag-intel-desc">З екрана на камеру, в один бік, до 16 МіБ — між телефонами або з Q-P1NG Node на ПК. Блоки Коші — Ріда — Соломона відновлюють зашифровані чи прямі офлайн-файли попри втрачені кадри.</p>
         </div>
 
         <div class="ag-spec-grid mono">
@@ -2590,7 +2591,7 @@ _
           </div>
           <div class="ag-spec-item">
             <span>КЛАС ВИХІДНОГО КОДУ</span>
-            <strong id="ag-spec-class">OpticalFountain.kt / OpticalQrStream.kt</strong>
+            <strong id="ag-spec-class">QPhotonStream.kt / OpticalErasureCode.kt</strong>
           </div>
         </div>
 
@@ -2599,13 +2600,13 @@ _
             <span class="ag-btn-glitch">[ PAUSE / RESUME STREAM ]</span>
           </button>
           <button id="ag-cycle-payload" class="ag-btn-ghost mono">
-            <span>ВМІСТ: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (0.9 MB)</strong></span>
+            <span>ДАНІ: <strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (12.4 MB)</strong></span>
           </button>
         </div>
 
         <div class="ag-log-box mono" id="ag-log-terminal">
-          <div class="ag-log-line ok">> FOUNTAIN_PAGE_0: 32768 BYTES [SYSTEMATIC SWEEP: COMPLETE]</div>
-          <div class="ag-log-line ok">> RATELESS_REPAIR_PART: ПАКЕТ #12 ПЕРЕДАНО (CRC32: 0x514F4631)</div>
+          <div class="ag-log-line ok">> QPHOTON_BLOCK_0: 376 BYTES [REED-SOLOMON QOF2: COMPLETE]</div>
+          <div class="ag-log-line ok">> PARITY_REPAIR_SLICE: ПАКЕТ #12 ПЕРЕДАНО (CRC32: 0x514F4632)</div>
           <div class="ag-log-line">> PERSPECTIVE_TRACKING: 4 КУТИ ЗАХОПЛЕНО // ДЖИТЕР: 0.04ms</div>
         </div>
       </div>
@@ -2630,8 +2631,8 @@ _
             <line x1="17" y1="12" x2="19" y2="12"/>
           </svg>
         </div>
-        <h4 class="ag-card-title">Оптичний фонтанний потік</h4>
-        <p class="ag-card-p">Односторонній QR на 4-12 FPS. Коди Luby Transform відновлюють зашифрований файл до 1 MiB попри втрачені кадри.</p>
+        <h4 class="ag-card-title">Оптичний потік Q-Photon</h4>
+        <p class="ag-card-p">Односторонній Q-Photon або подвійний QR до 30 FPS. Коди Ріда — Соломона відновлюють файли до 16 МіБ попри пропущені кадри.</p>
         <span class="ag-card-meta mono">SRC: com.qp1ng.android.transfer.optical</span>
       </div>
 
@@ -2768,11 +2769,11 @@ _
           <span class="qmap-pro-dot" aria-hidden="true"></span>
           <span>МАПА ДУМОК Q-MAP</span>
           <span class="qmap-pro-sep">//</span>
-          <span>ПІДПИСАНІ СПІЛЬНІ МАПИ ДУМОК</span>
+          <span>ЛОКАЛЬНІ ТА СПІЛЬНІ МЕНТАЛЬНІ КАРТИ</span>
         </div>
         <h2 class="qmap-pro-title"><span>Q-Map</span><span>Мапа думок</span></h2>
         <p class="qmap-pro-subtitle mono">Зв’яжіть нитки. Тримайте їх при собі.</p>
-        <p class="qmap-pro-desc">Складіть мапу розслідування разом зі своїми контактами. Кожна зміна — підписана дельта, що йде зашифрованою, як повідомлення в чаті, через Tor або через LoRa з Pro.</p>
+        <p class="qmap-pro-desc">Ведіть приватну карту чи досьє на телефоні або працюйте з контактами: кожна зміна — підписана дельта через зашифрований Tor або LoRa в Pro.</p>
       </div>
       <div class="qmap-pro-status mono" aria-label="Режим роботи Q-Map">
         <div><span>01</span><strong>ГРАФ ІДЕЙ</strong><em>Текст, зображення, файли</em></div>
@@ -2945,7 +2946,7 @@ _
         <span class="qgeo-badge qgeo-badge--purple"><span class="badge-dot"></span> Компактний радіоконверт (0x01-0x19)</span>
         <span class="qgeo-badge qgeo-badge--amber"><span class="badge-dot"></span> Координати з округленням до ~111 m</span>
         <span class="qgeo-badge qgeo-badge--red"><span class="badge-dot"></span> Події LoRa з підписом Ed25519</span>
-        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> Нічна, OLED і тактична теми</span>
+        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> 8 тем, зокрема OLED і Cyberpunk</span>
       </div>
     </div>
 
@@ -3092,7 +3093,7 @@ _
 
             <!-- Theme Palette Switcher -->
             <div class="qgeo-theme-switcher mono">
-              <span class="ctrl-label">ПРИКЛАДИ ПАЛІТР (У ЗАСТОСУНКУ ЇХ 7):</span>
+              <span class="ctrl-label">ПРИКЛАДИ ПАЛІТР (У ДОДАТКУ ЇХ 8):</span>
               <div class="theme-buttons">
                 <button class="qgeo-theme-btn active" data-theme="hud">КРИЗА</button>
                 <button class="qgeo-theme-btn" data-theme="topo">ТАКТИЧНА</button>
@@ -3201,7 +3202,7 @@ _
           <div class="qgeo-info-col">
             <div class="qgeo-badge-label mono">МЕНЕДЖЕР ПАКЕТІВ // QMAPCATALOGMANAGER.KT</div>
             <h3 class="qgeo-pane-title">Офлайн-пакети PMTiles (Pro)</h3>
-            <p class="qgeo-text">Пакети — це векторні мапи PMTiles, які перед встановленням звіряються з каталогом із підписом Ed25519 і з SHA-256. Маршрутизації, POI й горизонталей у пакетах поки немає.</p>
+            <p class="qgeo-text">Пакети — це векторні карти PMTiles із перевіркою підпису каталогу Ed25519 і SHA-256 перед встановленням та офлайн-пошуком міст і вулиць. Маршрутів і горизонталей у пакетах ще немає.</p>
 
             <!-- Catalog Area Selector -->
             <div class="qgeo-catalog-list mono">
@@ -3231,7 +3232,7 @@ _
               <span class="ctrl-label">ВМІСТ ПАКЕТА:</span>
               <div class="comp-row"><span>[x] Векторна базова мапа (PMTiles)</span><strong>195 MB</strong></div>
               <div class="comp-row"><span>[ ] Граф маршрутів: поки немає</span><strong>&mdash;</strong></div>
-              <div class="comp-row"><span>[ ] Пошук POI: поки немає</span><strong>&mdash;</strong></div>
+              <div class="comp-row"><span>[x] Офлайн-пошук міст і вулиць</span><strong>ПРОІНДЕКСОВАНО</strong></div>
               <div class="comp-row"><span>[ ] Горизонталі: поки немає</span><strong>&mdash;</strong></div>
             </div>
 
@@ -3587,7 +3588,7 @@ _
                 <img src="../assets/img/qgeo_map_globe.svg" alt="Тактична ГІС" width="30" height="30" loading="lazy" decoding="async">
               </div>
               <h4>1. Мапи й теми</h4>
-              <p>Натисніть <strong>Шари</strong>: виберіть встановлений пакет <strong>PMTiles</strong> чи онлайн-джерело, потім одну з 7 тем:</p>
+              <p>Торкніться <strong>Шари</strong>: виберіть встановлений пакет <strong>PMTiles</strong> або онлайн-джерело, а потім одну з 8 тем:</p>
               <ul>
                 <li><strong>Тактична:</strong> приглушений зелений, теплі маршрути.</li>
                 <li><strong>Криза:</strong> темна, тривоги зверху.</li>
@@ -4402,7 +4403,7 @@ _
         <dl>
           <div><dt>Зберігання</dt><dd>Зашифровано на пристрої (SQLCipher)</dd></div>
           <div><dt>Синхронізація</dt><dd>Немає: ні акаунта, ні копії в хмарі</dd></div>
-          <div><dt>Розблокування</dt><dd>Майстер-пароль або біометрія за бажанням</dd></div>
+          <div><dt>Розблокування</dt><dd>Майстер-пароль або біометрія для 9 розділів</dd></div>
           <div><dt>Екстрене видалення</dt><dd>Паролі й нотатки видаляються окремо</dd></div>
           <div><dt>Поширення</dt><dd>Нотатки й запрошення контактам, через Tor</dd></div>
         </dl>
@@ -4426,7 +4427,7 @@ _
         <p>Текст зашифровано в базі, голос — у приватному сховищі застосунку, подалі від будь-якої хмари.</p>
         <ul>
           <li>Транскрипції Whisper на пристрої (Pro)</li>
-          <li>Надішліть нотатку контакту через Tor</li>
+          <li>Перевірювані досьє; надсилання нотаток через Tor</li>
           <li>Охоплюються екстреним видаленням</li>
         </ul>
       </article>
@@ -4437,7 +4438,7 @@ _
         <ul>
           <li>Запрошення на події від ваших P2P-контактів</li>
           <li>Прив’яжіть подію до запиту в Bitcoin (Pro)</li>
-          <li>Працює офлайн, без акаунта</li>
+          <li>Локальні нагадування й відкладення, офлайн</li>
         </ul>
       </article>
     </div>
@@ -4843,7 +4844,7 @@ _
           <span>Ефекти · диктування · перевірка</span>
         </h2>
         <p class="qx-subtitle mono">Змінюйте голос, а не зміст.</p>
-        <p class="qx-desc">Записувач у чаті — це ще й голосова студія. Надсилайте голос як є або з Pro додайте ефект, диктуйте через Whisper, дайте Kokoro прочитати вголос. Усе на телефоні; кожне повідомлення спершу відкривається для перевірки.</p>
+        <p class="qx-desc">Диктофон чату й екран Q-Voice працюють на телефоні. У Pro прибирайте шум із RNNoise, додавайте ефект чи клон голосу, диктуйте з Whisper або озвучуйте з Kokoro; прослухайте перед надсиланням.</p>
         <div class="qx-badges" aria-label="Можливості захищеного голосу">
           <span>На пристрої</span>
           <span>Голосові ефекти</span>
@@ -4855,7 +4856,7 @@ _
       <aside class="qx-spec mono" aria-label="Моделі захищеного голосу">
         <div class="qx-spec-head"><span>Голосові моделі</span><span>Pro, за бажанням</span></div>
         <dl>
-          <div><dt>Ефекти</dt><dd>Ghost, Interview, Robot, Shadow, Studio</dd></div>
+          <div><dt>Ефекти</dt><dd>Чистий (RNNoise), Ghost, Robot, Shadow, Studio, Клон</dd></div>
           <div><dt>Диктування</dt><dd>Whisper, транскрипція на телефоні</dd></div>
           <div><dt>Голоси для читання</dt><dd>Kokoro 82M, 83 MB, італійські й англійські голоси</dd></div>
           <div><dt>Завантаження</dt><dd>Напряму або через Tor; записи не вивантажуються</dd></div>
@@ -4867,7 +4868,7 @@ _
       <article class="qx-card">
         <span class="qx-card-index mono">01</span>
         <h3>Голосові ефекти</h3>
-        <p>Ghost, Interview, Robot, Shadow, Studio, обробка на телефоні. Ghost у разі збою блокує: немає ефекту — немає надсилання.</p>
+        <p>Чистий (RNNoise), Ghost, Robot, Shadow, Studio або локальний клон. Ghost блокує відправлення, якщо ефект не спрацював.</p>
       </article>
       <article class="qx-card">
         <span class="qx-card-index mono">02</span>
@@ -4898,7 +4899,7 @@ _
       <span class="mono">ПРИМІТКА</span>
       <p>Ефект маскує голос, а не мовця: формулювання, фонові звуки й контекст усе одно можуть вас видати.</p>
     </div>
-    <p class="qx-credit">Диктування використовує Whisper від OpenAI (MIT). Голоси для читання — Kokoro 82M від hexgrad (Apache 2.0).</p>
+    <p class="qx-credit">Диктування використовує Whisper від OpenAI (MIT). Очищення голосу — RNNoise від Xiph.Org (BSD-3-Clause). Озвучування — Kokoro 82M від hexgrad (Apache 2.0).</p>
   </div>
 </section>
 <!-- ================================================
@@ -5233,7 +5234,7 @@ _
               <h4 class="sdr-hw-name">RTL-SDR Blog V4</h4>
               <span class="sdr-hw-mfr">RTL-SDR.COM</span>
             </div>
-            <p class="sdr-hw-lead">Малошумний приймач із TCXO 0.5 PPM. Q-P1NG налаштовує його від 24 MHz, Bias-T і пряма дискретизація HF вимкнені.</p>
+            <p class="sdr-hw-lead">Малошумний приймач із TCXO 0,5 PPM. Q-P1NG приймає 24 МГц – 1,766 ГГц через Android USB Host, а також пряме КХ-семплювання на V3.</p>
 
             <div class="sdr-hw-specs">
               <div class="sdr-hw-spec-item">
@@ -5258,7 +5259,7 @@ _
               </div>
               <div class="sdr-hw-spec-item">
                 <span class="spec-label">BIAS-T / HF:</span>
-                <strong class="spec-val txt-amber">Є на донглі, вимкнено в Q-P1NG</strong>
+                <strong class="spec-val txt-amber">Bias-T вимк.; прямий КХ на RTL-SDR V3</strong>
               </div>
             </div>
 
@@ -5283,7 +5284,7 @@ _
             <span>ДЕКОДЕРИ ПРОТОКОЛІВ // DSP НА ПРИСТРОЇ</span>
           </div>
           <h3 class="q-sigint-title">Декодери в кишені</h3>
-          <p class="q-sigint-desc">Авіаційні, морські й аматорські протоколи з RTL-SDR чи HackRF. Стежте за літаками й суднами, читайте заголовки ACARS, ловіть APRS, і <strong>весь DSP на телефоні &mdash; без хмари</strong>.</p>
+          <p class="q-sigint-desc">Авіаційні, морські та радіоаматорські декодери для RTL-SDR чи HackRF: ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY і FM/RDS — <strong>уся ЦОС на телефоні &mdash; без хмари</strong>.</p>
         </div>
 
         <!-- SIGINT Mode Selector Tabs -->
@@ -5377,7 +5378,7 @@ _
             </div>
             <div class="q-sigint-engine-spec">
               <span>АПАРАТНЕ З’ЄДНАННЯ:</span>
-              <strong>USB-OTG &bull; libusb &bull; без root</strong>
+              <strong>USB-OTG &bull; Android USB Host &bull; без root</strong>
             </div>
           </div>
         </div>
@@ -5414,7 +5415,7 @@ _
         <span class="qsat-title-text">Q-Sat і GhostWave</span>
       </h2>
       <p class="qsat-subtitle mono">Погляньте вгору. Прислухайтеся.</p>
-      <p class="qsat-lead">Супутники LEO пролітають зі швидкістю 7.5 km/s і зсувають свій сигнал із частоти. Q-Sat (Pro) планує проліт за TLE, показує, куди цілитися, і передає Q-SDR скориговану частоту.</p>
+      <p class="qsat-lead">Низькоорбітальні супутники летять зі швидкістю 7,5 км/с і зсувають частоту. Q-Sat (Pro) веде проліт TLE у 5 кроків із пресетом МКС APRS 145,825 МГц і передає в Q-SDR частоту з поправкою Доплера.</p>
 
       <div class="qsat-badges" aria-label="Можливості Q-Sat">
         <span class="qsat-badge qsat-badge--cyan"><span class="badge-dot"></span> Розрахунок орбіти TLE / J2</span>
@@ -5746,7 +5747,7 @@ _
                   <div class="card-body">
                     <strong class="card-title">Пакети даних Q-AirChat</strong>
                     <span class="card-meta mono">POLAR/BCH FEC // GhostWaveQAirChatNative.kt</span>
-                    <p class="card-desc">Пакети чату й телеметрії з корекцією помилок Polar/BCH; шифрування — лише в Secure Lab, якщо його увімкнути.</p>
+                    <p class="card-desc">Текст, стиснені фото й голосові нотатки 8 кГц із корекцією Polar/BCH, зашифровані в опційному Secure Lab.</p>
                   </div>
                 </div>
               </div>
@@ -6643,12 +6644,12 @@ _
           <span class="q-ai-title-text">Q-AI</span>
         </h2>
         <p class="q-ai-subtitle mono">Хмара — це чужий комп’ютер. Q-Brain працює на вашому.</p>
-        <p class="q-ai-desc">Q-Brain (Pro) запускає моделі на вашому телефоні: GGUF для чату й зору, Q-Dream для зображень. Онлайн-провайдери — лише з вашим ключем. Потрібні завантажені моделі й достатньо потужний телефон.</p>
+        <p class="q-ai-desc">Q-Brain (Pro) запускає на телефоні чат і зір GGUF, архіви документів із реранкером, офлайн-Вікіпедію (ZIM) та Q-Dream Studio або з’єднується з вашим ПК на Windows через Q-P1NG Node.</p>
 
         <div class="qai-badges" aria-label="Значки можливостей Q-AI">
           <span class="qai-badge qai-badge--green">Локальні GGUF</span>
-          <span class="qai-badge qai-badge--cyan">AiPacks</span>
-          <span class="qai-badge qai-badge--violet">Маршрутизатор провайдерів</span>
+          <span class="qai-badge qai-badge--cyan">97 AI-пакетів</span>
+          <span class="qai-badge qai-badge--violet">Офлайн-Wiki та Node</span>
           <span class="qai-badge qai-badge--rose">Пісочниця · Pro із сайту</span>
           <span class="qai-badge qai-badge--amber">Схвалення людиною</span>
           <a href="https://huggingface.co/Q-P1NG" target="_blank" rel="noopener" class="qai-badge qai-badge--amber" style="text-decoration:none; gap:6px; cursor:pointer;" title="Моделі Q-P1NG на Hugging Face">
@@ -6731,13 +6732,13 @@ _
                 <span class="qai-module-badge mono" id="qaiModuleBadge">ШАР 01 // ЛОКАЛЬНЕ ЯДРО</span>
               </div>
               <h3 id="qaiScenarioTitle">Середовище приватного асистента</h3>
-              <p id="qaiScenarioText">Генерація, пам’ять, зір і контрольовані виклики інструментів працюють на телефоні, по одному завданню моделі за раз.</p>
+              <p id="qaiScenarioText">Генерація, пам’ять, зір, архіви документів, офлайн-Вікіпедія та контрольовані виклики інструментів працюють на телефоні або в парі з Q-P1NG Node на ПК.</p>
 
               <div class="qai-pills-row" id="qaiPillsRow" aria-label="Теги можливостей модуля">
                 <span class="qai-feat-pill">Локальні GGUF</span>
-                <span class="qai-feat-pill">AiPack LLM</span>
-                <span class="qai-feat-pill">Введення зображень</span>
-                <span class="qai-feat-pill">Без телеметрії</span>
+                <span class="qai-feat-pill">Офлайн-Wiki ZIM</span>
+                <span class="qai-feat-pill">RAG за документами</span>
+                <span class="qai-feat-pill">Q-P1NG Node</span>
               </div>
 
               <div class="qai-meter-block">
@@ -6805,7 +6806,7 @@ _
       <article class="qai-tool-card" data-qai-card="models">
         <span class="qai-card-index mono">02</span>
         <h3>Матриця моделей</h3>
-        <p>AiPacks для LLM, ембедингів, STT, TTS, перекладу, зору, зображень; перевірка SHA-256.</p>
+        <p>97 підписаних пакетів: LLM, RAG із реранкером, офлайн-Вікіпедія ZIM, OCR, голос і зображення.</p>
         <ul>
           <li>GGUF, рівні квантування, формати промптів</li>
           <li>CPU, GPU, NPU, MNN, QNN</li>
@@ -6849,7 +6850,7 @@ _
       <article class="qai-tool-card qai-tool-card--info">
         <span class="qai-card-index mono">06</span>
         <h3>Керування</h3>
-        <p>Навички задають дозволені й заборонені інструменти, що чекає на ваш дозвіл, і ліміт кроків.</p>
+        <p>Підписані й особисті навички SKILL.md, ліміти інструментів, режим «Лише на телефоні» та журнали аудиту.</p>
         <ul>
           <li>Обмеження Ghost Mode</li>
           <li>Трасування пробних запусків і журнал аудиту</li>
@@ -6986,7 +6987,7 @@ _
       <article class="qai-arch-card">
         <span class="qai-arch-label mono">СЕРЕДОВИЩЕ МОДЕЛЕЙ</span>
         <h3>Спершу локально, хмара за бажанням</h3>
-        <p>Типово локально. Ваш власний ключ для OpenAI, Gemini, Claude, OpenRouter чи будь-якого API в стилі OpenAI.</p>
+        <p>Типово на телефоні, в ізольованому режимі «Лише на телефоні», на власному ПК з Windows через Q-P1NG Node або з власним API-ключем.</p>
         <div class="qai-chipline"><span>local</span><span>openai</span><span>gemini</span><span>claude</span><span>custom</span></div>
       </article>
 
@@ -7016,17 +7017,17 @@ _
       </div>
       <div class="qai-feature-row">
         <span class="mono">Каталог навичок</span>
-        <strong>Навички з безпеки, OPSEC, інженерії, зору, документів, інцидентів, інструментів і радіо.</strong>
+        <strong>Підписані пакети, особисті сценарії SKILL.md через /learn, офлайн-Вікіпедія ZIM та архіви документів із посиланнями на сторінки.</strong>
       </div>
     </div>
 
     <div class="qai-metrics" aria-label="Принципи роботи Q-AI">
       <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>Маршрути провайдерів</span></div>
-      <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>Сімейства AiPack</span></div>
+      <div class="qai-metric"><strong class="mono" data-qai-count="11">0</strong><span>Категорії AiPack</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="5">0</strong><span>Рівні ризику</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="0">0</strong><span>SDK телеметрії</span></div>
     </div>
-  <p class="qx-credit">Built with Llama. Llama 3.2 ліцензовано за Llama 3.2 Community License, Copyright &copy; Meta Platforms, Inc. All Rights Reserved. Інші локальні моделі: Gemma 4, Qwen 3.5 і SmolVLM2 (Apache License 2.0), LFM2.5 від Liquid AI (LFM Open License v1.0).</p>
+  <p class="qx-credit">Створено з використанням Llama. Llama 3.2 ліцензовано за Llama 3.2 Community License, Copyright &copy; Meta Platforms, Inc. Усі права захищено. Інші локальні моделі: Gemma 4, Qwen 3.5, Granite, PaddleOCR і SmolVLM2 (Apache License 2.0), LFM2.5 і LFM3 від Liquid AI (LFM Open License v1.0).</p>
   </div>
 </section>
 <!-- ===================================================================== -->
@@ -7055,9 +7056,9 @@ _
           <span class="qdream-tagline">Намрійте. Створіть.<br>Залиште собі.</span>
         </h2>
         <p class="qx-subtitle mono">Уява офлайн.</p>
-        <p class="qx-desc">Кілька слів — і портрет чи цілий світ, намальований Q-Brain на вашому телефоні завантаженими моделями. Частина Pro. Зображення лишаються на пристрої, доки ви ними не поділитеся.</p>
+        <p class="qx-desc">Створюйте сцени за описом на телефоні й редагуйте в Q-Dream Studio: збільшення 4&times;, видалення об’єктів, вирізання, inpainting, outpainting та ескізні контури. Частина Pro; локально до поширення.</p>
         <div class="qx-badges" aria-label="Властивості Q-Dream">
-          <span>Pro · на пристрої</span><span>3 моделі для завантаження</span><span>Офлайн після налаштування</span>
+          <span>Pro · на пристрої</span><span>3 моделі LCM + Studio</span><span>4&times;, стирання й вирізання</span>
         </div>
       </div>
       <div class="app-walkthrough-screen qdream-phone">
@@ -7282,7 +7283,7 @@ _
         <span>PRO · QP1NG.FLOW.V1</span>
       </div>
       <h2 class="section-title">Автоматизуйте OPSEC, <span class="text-gradient">поки не припекло.</span></h2>
-      <p class="section-desc">Автоматизація Pro, що працює на телефоні, а не на сервері: 18 тригерів пристрою, мережі, Tor, Bluetooth і розкладу, потоки з графів вузлів і пісочниця PRoot у Pro із сайту.</p>
+      <p class="section-desc">Автоматизація Pro на телефоні, а не на сервері: 18 тригерів пристрою, мережі, Tor, Bluetooth і розкладу, пробні запуски Simulate, типізовані й таємні змінні та пісочниця PRoot у версії Pro із сайту.</p>
 
       <!-- Tactical Repository & Sandbox Release Links -->
       <div class="af-repo-links">
@@ -7565,7 +7566,7 @@ _
                   <path d="M23.955 13.587l-1.342-4.135-2.664-8.189c-.135-.423-.73-.423-.867 0L16.418 9.45H7.582L4.918 1.263c-.136-.423-.731-.423-.867 0L1.387 9.452.045 13.587a1.247 1.247 0 00.453 1.396L12 23.542l11.502-8.559a1.247 1.247 0 00.453-1.396z"/>
                 </svg>ZONKEYNET/Q-SCENARIO </a></div>
             <h3 class="af-pane-title">Маркетплейс Field Kit лише через Tor</h3>
-            <p class="af-text">Інструменти й сценарії надходять лише через Tor, звіряються з розміром і SHA-256 у каталозі (хеші, а не підписи) і лишаються ВИМКНЕНИМИ, доки ви їх не ввімкнете.</p>
+            <p class="af-text">Інструменти й сценарії надходять лише через Tor, перевіряються за підписаним індексом каталогу, розміром і SHA-256 та залишаються вимкненими, доки ви їх не увімкнете.</p>
 
             <!-- Catalog Items List -->
             <div class="tool-catalog-list mono">
@@ -7674,7 +7675,7 @@ _
           <span>Зйомка з приватністю</span>
         </h2>
         <p class="qcam-subtitle mono">Знімайте подію, а не перехожих.</p>
-        <p class="qcam-desc">Знімайте протести, джерела й документи. Q-CAM маскує виявлені обличчя на телефоні й видаляє EXIF; куди піде копія, вирішуєте ви.</p>
+        <p class="qcam-desc">Знімайте протести, джерела й документи. Q-CAM маскує або підмінює виявлені обличчя на телефоні та видаляє EXIF; куди піде копія — обираєте ви.</p>
 
         <div class="qcam-badges" aria-label="Захист Q-CAM">
           <span>ЛОКАЛЬНЕ ВИЯВЛЕННЯ ОБЛИЧ</span>
@@ -7788,7 +7789,7 @@ _
     <div class="qcam-flow" aria-label="Процес захищеної зйомки Q-CAM">
       <div><span class="mono">ЗАПИС</span><strong>дозвіл на камеру + вибір маски</strong></div>
       <div><span class="mono">ВИЯВЛЕННЯ</span><strong>ML Kit на телефоні + контури облич</strong></div>
-      <div><span class="mono">ЗНЕОСОБЛЕННЯ</span><strong>пікселізація, затемнення, випадкова чи маска</strong></div>
+      <div><span class="mono">ЗНЕОСОБЛЕННЯ</span><strong>пікселізація, плашка, маска або підміна обличчя</strong></div>
       <div><span class="mono">ОЧИЩЕННЯ</span><strong>перекодовано без EXIF камери</strong></div>
       <div><span class="mono">МАРШРУТ</span><strong>збереження, Q-NET, спалення чи зовнішнє поширення</strong></div>
     </div>
@@ -8117,7 +8118,7 @@ _
             <span class="rm-status mono">[ DEPLOYED_AI ]</span>
           </div>
           <h3>ШІ-набір Q-Brain</h3>
-          <p>Pro: чат llama.cpp, пакети моделей, зір, зображення Q-Dream і керування інструментами з викликами, що враховують пісочницю.</p>
+          <p>Pro: llama.cpp v0.9, 97 підписаних пакетів, RAG із реранкером, офлайн-Вікіпедія ZIM, Q-Dream Studio, особисті навички та підключення ПК через Q-P1NG Node.</p>
           <div class="rm-evidence-list">
             <span>Середовище llama.cpp</span>
             <span>ШІ-пакети</span>
@@ -8189,7 +8190,7 @@ _
             <span class="rm-status mono">[ LAB_ACTIVE ]</span>
           </div>
           <h3>Радіолабораторія й RadioBridge</h3>
-          <p>Лабораторна робота, уже в коді: виявлення SDR і RX, відображення DSP, файли IQ, кадрування AFSK, USB-аудіо й MVP RadioBridge для AIOC/CM108.</p>
+          <p>Сьогодні в коді: SDR-прийом через Android USB-Host без root, декодери ADS-B/AIS/ACARS/APRS/SSTV/NAVTEX/RTTY, планувальник Q-Sat і GhostWave RadioBridge.</p>
           <div class="rm-evidence-list">
             <span>Аналізатор Q-RF</span>
             <span>HackRF / RTL-SDR</span>
@@ -8449,7 +8450,7 @@ _
   </script>
   <!-- The texts the scripts write, in the page's language (i18n/build.py). -->
   <!-- i18n:messages --><script type="application/json" id="site-i18n">{"COPIED": "СКОПІЙОВАНО", "REPLAY_BUFFER": "REPLAY_BUFFER", "REPLAY_FAIL": "REPLAY_FAIL", "MIN": "ЗГОРН.", "RST": "СКИД", "PAUSE STREAM": "ПРИЗУПИНИТИ ПОТІК", "CLICK TO PLAY": "КЛАЦНІТЬ, ЩОБ ЗАПУСТИТИ", "AIOC RIG ACTIVE": "AIOC АКТИВНИЙ", "RF LINK ACTIVE": "РАДІОКАНАЛ АКТИВНИЙ", "SCANNING": "СКАНУВАННЯ", "PAUSED": "ПАУЗА", "PAUSE FEED": "ПРИЗУПИНИТИ СТРІЧКУ", "CALL DEMO VIDEO": "ДЕМОВІДЕО ДЗВІНКА", "REPLAY FEED": "ПОВТОРИТИ СТРІЧКУ", "[ PAUSE STREAM ]": "[ ПРИЗУПИНИТИ ПОТІК ]", "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]": "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]", "[BUFFER_ZEROIZED: 00 00 00 00]": "[BUFFER_ZEROIZED: 00 00 00 00]", "BUFFER: ZEROIZED": "БУФЕР: СТЕРТО", "0s": "0s", "BUFFER: ENCRYPTED (AES-256)": "БУФЕР: ЗАШИФРОВАНО (AES-256)", "AUTH_GRANTED // REAL APP UNLOCKED": "AUTH_GRANTED // СПРАВЖНІЙ ЗАСТОСУНОК РОЗБЛОКОВАНО", "DECOY PIN // WEATHER COVER": "PIN-ПРИМАНКА // ПРИКРИТТЯ: ПОГОДА", "DECOY PIN // SHOPPING LIST COVER": "PIN-ПРИМАНКА // ПРИКРИТТЯ: СПИСОК ПОКУПОК", "SILENT_DURESS_TRIGGERED // DELETING KEYSTORE KEYS": "SILENT_DURESS_TRIGGERED // ВИДАЛЕННЯ КЛЮЧІВ KEYSTORE", "ERR: INVALID_PIN (REMAINING: 2)": "ERR: INVALID_PIN (ЛИШИЛОСЯ: 2)", "PIN BUFFER CLEARED": "БУФЕР PIN ОЧИЩЕНО", "STANDBY // CLICK PRESETS OR KEYPAD": "ОЧІКУВАННЯ // НАТИСНІТЬ ПРЕСЕТ АБО КЛАВІШІ", "EXECUTING WIPE SEQUENCE...": "ВИКОНАННЯ ПОСЛІДОВНОСТІ ВИДАЛЕННЯ...", "SIMULATION COMPLETE // KEYS VERIFIED GONE": "СИМУЛЯЦІЮ ЗАВЕРШЕНО // КЛЮЧІ ЗНИЩЕНО, ПЕРЕВІРЕНО", "EXECUTE PIPELINE SIMULATION": "ЗАПУСТИТИ СИМУЛЯЦІЮ КОНВЕЄРА", "AOS APPROACH (BLUE SHIFT)": "AOS НАБЛИЖЕННЯ (СИНІЙ ЗСУВ)", "LOS RECEDING (RED SHIFT)": "LOS ВІДДАЛЕННЯ (ЧЕРВОНИЙ ЗСУВ)", "TCA ZENITH (PEAK ELEVATION)": "TCA ЗЕНІТ (ПІКОВИЙ КУТ МІСЦЯ)", "DEMO · PTT BURST...": "ДЕМО · ІМПУЛЬС PTT...", "DEMO PTT: NO RF TRANSMISSION": "ДЕМО PTT: БЕЗ РАДІОПЕРЕДАЧІ", "DEMO PTT: TAIL PREVIEW": "ДЕМО PTT: ПРЕВ’Ю ХВОСТА", "PREVIEW PTT BURST": "ПРЕВ’Ю ІМПУЛЬСУ PTT", "DEMO PTT: STANDBY": "ДЕМО PTT: ОЧІКУВАННЯ", "DEMO: APPROXIMATE COORDINATES": "ДЕМО: ПРИБЛИЗНІ КООРДИНАТИ", "PREVIEW EXACT COORDINATES": "ПОКАЗАТИ ТОЧНІ КООРДИНАТИ", "DEMO: EXACT COORDINATES": "ДЕМО: ТОЧНІ КООРДИНАТИ", "PREVIEW APPROXIMATE COORDINATES": "ПОКАЗАТИ ПРИБЛИЗНІ КООРДИНАТИ", "VERIFIED (+1 ACK)": "ПЕРЕВІРЕНО (+1 ACK)", "CONFIRM (0x03)": "ПІДТВЕРДИТИ (0x03)", "PREVIEW OFFLINE SETUP": "ПРЕВ’Ю ОФЛАЙН-НАЛАШТУВАННЯ", "Dynamic Hazard": "Динамічна загроза", "DEMO PACKET PREVIEWED OK": "ДЕМО-ПАКЕТ ПЕРЕГЛЯНУТО, OK", "BUILD SAMPLE PACKET": "ЗІБРАТИ ТЕСТОВИЙ ПАКЕТ", "PREVIEWING FLOW GRAPH...": "ПРЕВ’Ю ГРАФА ПОТОКУ...", "DEMO: EVENT NODE 01": "ДЕМО: ВУЗОЛ ПОДІЇ 01", "DEMO: CONDITION NODE 02": "ДЕМО: ВУЗОЛ УМОВИ 02", "DEMO: ACTIONS 03 & 04": "ДЕМО: ДІЇ 03 І 04", "DEMO COMPLETE · NO ACTIONS EXECUTED": "ДЕМО ЗАВЕРШЕНО · ЖОДНИХ ДІЙ НЕ ВИКОНАНО", "PREVIEW GRAPH FLOW": "ПРЕВ’Ю ПОТОКУ ГРАФА", "✓ DEMO TIMER RESET (24H)": "✓ ДЕМО-ТАЙМЕР СКИНУТО (24H)", "RESET DEMO TIMER (24H)": "СКИНУТИ ДЕМО-ТАЙМЕР (24H)", "DEMO · HASH CHECK...": "ДЕМО · ПЕРЕВІРКА ХЕШУ...", "PREVIEW HASH CHECK": "ПРЕВ’Ю ПЕРЕВІРКИ ХЕШУ", "DEMO COMPLETE · NO HASH CHECKED": "ДЕМО ЗАВЕРШЕНО · ХЕШ НЕ ПЕРЕВІРЯВСЯ", "When you can no longer trust governments and institutions.": "Коли урядам та інституціям більше не можна довіряти.", "When Big Tech sells your life to the highest bidder.": "Коли Big Tech продає ваше життя тому, хто більше заплатить.", "When dissent is monitored, intercepted and weaponized.": "Коли за інакодумством стежать, його перехоплюють і обертають на зброю.", "Do not submit to mass surveillance.": "Не скоряйтеся масовому стеженню.", "Cryptography is self-defense. Freedom is a protocol.": "Криптографія — це самозахист. Свобода — це протокол.", "QUANTUM P1NG // WELCOME TO THE RESISTANCE.": "QUANTUM P1NG // ЛАСКАВО ПРОСИМО ДО ОПОРУ.", "MUTED": "БЕЗ ЗВУКУ", "AUDIO": "ЗВУК", "COMPLETED · CLICK TO REPLAY": "ЗАВЕРШЕНО · КЛАЦНІТЬ, ЩОБ ПОВТОРИТИ", "Click to play": "Натисніть, щоб відтворити", "Click to pause": "Натисніть, щоб призупинити", "Click to replay": "Натисніть, щоб переглянути знову", "Click to retry": "Натисніть, щоб спробувати знову", "The video could not load. Click the preview to retry.": "Не вдалося завантажити відео. Натисніть на прев’ю, щоб спробувати знову.", "Retry the Q-Geo app walkthrough": "Повторити огляд застосунку Q-Geo", "Pause the Q-Geo app walkthrough": "Призупинити огляд застосунку Q-Geo", "Replay the Q-Geo app walkthrough": "Переглянути огляд застосунку Q-Geo знову", "Play the Q-Geo app walkthrough": "Відтворити огляд застосунку Q-Geo", "The video could not load. Click the image to retry.": "Не вдалося завантажити відео. Натисніть на зображення, щоб спробувати знову."}</script><!-- /i18n:messages -->
-  <script src="../script.js?v=2.6.32" defer></script>
+  <script src="../script.js?v=2.6.33" defer></script>
   <script src="../app-feature-demos.js?v=7" defer></script>
   <script src="../qdream-gallery.js?v=1" defer></script>
   <script src="../qcast-hero-player.js?v=1" defer></script>

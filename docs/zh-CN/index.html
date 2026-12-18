@@ -178,9 +178,10 @@
           "Local Whisper STT speech-to-text dictation and private voice notes without cloud APIs",
           "AES-256-GCM encrypted local vault with Android Keystore keys and biometric unlock",
           "Tor onion-service messaging and sealed offline envelopes on Nostr relays",
-          "Tactical SIGINT radar tracking (ADS-B, AIS, ACARS, APRS)",
+          "Tactical SIGINT radar & RF decoders (ADS-B, AIS, ACARS, APRS, SSTV, NAVTEX, RTTY)",
           "LoRa Nexus encrypted text and telemetry mesh on a 433 MHz LilyGO T-Deck",
-          "Q-Geo offline vector maps, map packs and location reports",
+          "Q-Geo offline vector maps, 8 themes, offline city/street search and location reports",
+          "Q-Brain local AI, reranked document archives, offline Wikipedia ZIM, Q-Dream Studio and Q-P1NG Node PC pairing",
           "Anti-forensic panic wipe, duress PIN, decoy PIN and shake-to-decoy screen",
           "GhostWave RadioBridge transceiver control via USB-C AIOC interface",
           "Q-Cast personal radio studio: microphone, music, jingles and Tor broadcasting",
@@ -258,7 +259,7 @@
             "name": "What offline transports are supported when cellular networks fail or are shut down?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Animated QR streams with fountain codes (Luby Transform), contact exchange by sound, local Wi-Fi links between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
+              "text": "Q-Photon and Cauchy Reed-Solomon animated QR streams (QOF2, up to 16 MiB), contact exchange by sound, Bluetooth LE multi-hop mesh, local Wi-Fi links up to 1 GiB between nearby phones and a 433 MHz LoRa mesh through a LilyGO T-Deck running the Q-P1NG firmware. They keep working through an internet shutdown; each has its own range and speed."
             }
           },
           {
@@ -2465,14 +2466,14 @@ _
         <span>近距离物理链路</span>
       </div>
       <h2 class="ag-title">气隙与离网通讯</h2>
-      <p class="ag-subtitle">看得见，就传得出。无需互联网，用<strong>动态二维码</strong>或<strong>本地 Wi-Fi</strong> 传送加密文件，用<strong>声音</strong>交换联系人，通过<strong>蓝牙网状网络</strong>聊天。</p>
+      <p class="ag-subtitle">看得见就能发得出。无需互联网，用<strong>动态二维码</strong>传输最大 16 MiB 文件，用<strong>局域网 Wi-Fi</strong> 传输 1 GiB 文件，靠<strong>声音</strong>互换联系人，在<strong>蓝牙网格</strong>中聊天。</p>
     </div>
 
     <!-- Mode Selector Tabs -->
     <div class="ag-tabs mono" role="tablist" aria-label="气隙传输模式">
       <button class="ag-tab is-active" role="tab" aria-selected="true" data-ag-tab="optical">
         <span class="ag-tab-num">01</span>
-        <span class="ag-tab-label">光学喷泉二维码</span>
+        <span class="ag-tab-label">Q-PHOTON 与光学二维码</span>
         <span class="ag-tab-badge">无需射频链路</span>
       </button>
       <button class="ag-tab" role="tab" aria-selected="false" data-ag-tab="wifi">
@@ -2498,8 +2499,8 @@ _
       <!-- Left: Interactive Visualizer -->
       <div class="ag-visualizer-deck">
         <div class="ag-deck-header mono">
-          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> 演示链路 // <span id="ag-deck-mode-name">OPTICAL_FOUNTAIN_STREAM</span></span>
-          <span class="ag-deck-telemetry" id="ag-deck-telemetry">FPS: 4-12 | LOSS_REPAIR: ACTIVE</span>
+          <span class="ag-deck-status"><i class="ag-pulse-dot"></i> 演示链路 // <span id="ag-deck-mode-name">QPHOTON_REED_SOLOMON_QR</span></span>
+          <span class="ag-deck-telemetry" id="ag-deck-telemetry">最高 30 帧/秒 | 里德-所罗门：已启用</span>
         </div>
 
         <div class="ag-canvas-box" id="agCanvasBox">
@@ -2558,7 +2559,7 @@ _
           </div>
           <div class="ag-stat-cell">
             <small>突发速率</small>
-            <strong id="ag-rate-stat">4-12 帧/秒</strong>
+            <strong id="ag-rate-stat">最高 30 帧/秒</strong>
           </div>
           <div class="ag-stat-cell">
             <small>信封哈希</small>
@@ -2571,8 +2572,8 @@ _
       <div class="ag-intel-panel">
         <div class="ag-intel-header">
           <span class="ag-intel-tag mono" id="ag-intel-tag">光学链路 · 摄像头对屏幕</span>
-          <h3 class="ag-intel-title" id="ag-intel-title">动态喷泉码（Luby Transform）</h3>
-          <p class="ag-intel-desc" id="ag-intel-desc">屏幕到摄像头，单向，最多 1 MiB。喷泉码（Hummingbird，32 KiB 分页）能在丢帧或遮挡时重建加密文件。</p>
+          <h3 class="ag-intel-title" id="ag-intel-title">Q-Photon 与里德-所罗门二维码 (QOF2)</h3>
+          <p class="ag-intel-desc" id="ag-intel-desc">屏幕对镜头单向传输最大 16 MiB，支持手机互传或与电脑端 Q-P1NG Node 互传。柯西里德-所罗门纠删码可在丢帧时重建加密或离线直传文件。</p>
         </div>
 
         <div class="ag-spec-grid mono">
@@ -2590,7 +2591,7 @@ _
           </div>
           <div class="ag-spec-item">
             <span>源代码类</span>
-            <strong id="ag-spec-class">OpticalFountain.kt / OpticalQrStream.kt</strong>
+            <strong id="ag-spec-class">QPhotonStream.kt / OpticalErasureCode.kt</strong>
           </div>
         </div>
 
@@ -2599,13 +2600,13 @@ _
             <span class="ag-btn-glitch">[ PAUSE / RESUME STREAM ]</span>
           </button>
           <button id="ag-cycle-payload" class="ag-btn-ghost mono">
-            <span>载荷：<strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (0.9 MB)</strong></span>
+            <span>载荷：<strong id="ag-payload-type">ENCRYPTED_VAULT_BACKUP (12.4 MB)</strong></span>
           </button>
         </div>
 
         <div class="ag-log-box mono" id="ag-log-terminal">
-          <div class="ag-log-line ok">> FOUNTAIN_PAGE_0: 32768 BYTES [SYSTEMATIC SWEEP: COMPLETE]</div>
-          <div class="ag-log-line ok">> RATELESS_REPAIR_PART：第 12 次突发已发送（CRC32: 0x514F4631）</div>
+          <div class="ag-log-line ok">> QPHOTON_BLOCK_0: 376 BYTES [REED-SOLOMON QOF2: COMPLETE]</div>
+          <div class="ag-log-line ok">> PARITY_REPAIR_SLICE: 突发包 #12 已发送 (CRC32: 0x514F4632)</div>
           <div class="ag-log-line">> PERSPECTIVE_TRACKING：4 个角已锁定 // 抖动：0.04ms</div>
         </div>
       </div>
@@ -2630,8 +2631,8 @@ _
             <line x1="17" y1="12" x2="19" y2="12"/>
           </svg>
         </div>
-        <h4 class="ag-card-title">光学喷泉流</h4>
-        <p class="ag-card-p">4-12 FPS 的单向二维码。即使丢帧，Luby Transform 码也能重建最多 1 MiB 的加密文件。</p>
+        <h4 class="ag-card-title">Q-Photon 光学传输流</h4>
+        <p class="ag-card-p">单向 Q-Photon 或双二维码流最高 30 FPS。即使丢帧，里德-所罗门编码也能还原最大 16 MiB 的文件。</p>
         <span class="ag-card-meta mono">SRC: com.qp1ng.android.transfer.optical</span>
       </div>
 
@@ -2768,11 +2769,11 @@ _
           <span class="qmap-pro-dot" aria-hidden="true"></span>
           <span>Q-MAP 思维导图</span>
           <span class="qmap-pro-sep">//</span>
-          <span>签名共享思维导图</span>
+          <span>本地与共享思维导图</span>
         </div>
         <h2 class="qmap-pro-title"><span>Q-Map</span><span>思维导图</span></h2>
         <p class="qmap-pro-subtitle mono">连点成线，秘而不宣。</p>
-        <p class="qmap-pro-desc">和联系人一起梳理调查。每次修改都是一个签名增量，像聊天消息一样加密后经 Tor 发送，有 Pro 还可走 LoRa。</p>
+        <p class="qmap-pro-desc">在手机上建立私密导图或调查卷宗，或与联系人协作：每次修改都是签名增量，经加密 Tor 或 LoRa（Pro）同步。</p>
       </div>
       <div class="qmap-pro-status mono" aria-label="Q-Map 运行态势">
         <div><span>01</span><strong>想法图</strong><em>文字、图片、文件</em></div>
@@ -2945,7 +2946,7 @@ _
         <span class="qgeo-badge qgeo-badge--purple"><span class="badge-dot"></span> 紧凑无线电信封（0x01-0x19）</span>
         <span class="qgeo-badge qgeo-badge--amber"><span class="badge-dot"></span> 坐标取整至约 111 m</span>
         <span class="qgeo-badge qgeo-badge--red"><span class="badge-dot"></span> Ed25519 签名的 LoRa 事件</span>
-        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> 夜间、OLED 与战术主题</span>
+        <span class="qgeo-badge qgeo-badge--blue"><span class="badge-dot"></span> 含 OLED 与 Cyberpunk 在内的 8 款主题</span>
       </div>
     </div>
 
@@ -3092,7 +3093,7 @@ _
 
             <!-- Theme Palette Switcher -->
             <div class="qgeo-theme-switcher mono">
-              <span class="ctrl-label">示例配色（应用内有 7 种）：</span>
+              <span class="ctrl-label">示例配色（应用内置 8 款）：</span>
               <div class="theme-buttons">
                 <button class="qgeo-theme-btn active" data-theme="hud">危机</button>
                 <button class="qgeo-theme-btn" data-theme="topo">战术</button>
@@ -3201,7 +3202,7 @@ _
           <div class="qgeo-info-col">
             <div class="qgeo-badge-label mono">地图包管理 // QMAPCATALOGMANAGER.KT</div>
             <h3 class="qgeo-pane-title">离线 PMTiles 地图包（Pro）</h3>
-            <p class="qgeo-text">地图包是 PMTiles 矢量地图，安装前会对照 Ed25519 签名的目录和 SHA-256 进行检查。地图包暂不含路线规划、POI 和等高线。</p>
+            <p class="qgeo-text">地图包为 PMTiles 矢量地图，安装前校验 Ed25519 签名目录与 SHA-256，自带离线城市与街道搜索。路径规划与等高线暂未包含。</p>
 
             <!-- Catalog Area Selector -->
             <div class="qgeo-catalog-list mono">
@@ -3231,7 +3232,7 @@ _
               <span class="ctrl-label">地图包内容：</span>
               <div class="comp-row"><span>[x] 矢量底图（PMTiles）</span><strong>195 MB</strong></div>
               <div class="comp-row"><span>[ ] 路径规划图：暂无</span><strong>&mdash;</strong></div>
-              <div class="comp-row"><span>[ ] POI 搜索：暂无</span><strong>&mdash;</strong></div>
+              <div class="comp-row"><span>[x] 离线城市与街道搜索</span><strong>已建索引</strong></div>
               <div class="comp-row"><span>[ ] 等高线：暂无</span><strong>&mdash;</strong></div>
             </div>
 
@@ -3587,7 +3588,7 @@ _
                 <img src="../assets/img/qgeo_map_globe.svg" alt="战术 GIS" width="30" height="30" loading="lazy" decoding="async">
               </div>
               <h4>1. 地图与主题</h4>
-              <p>点按<strong>图层</strong>：选择已安装的 <strong>PMTiles</strong> 地图包或在线来源，再选 7 种主题之一：</p>
+              <p>点击<strong>图层</strong>：选择已安装的 <strong>PMTiles</strong> 地图包或在线地图源，再从 8 款主题中任选其一：</p>
               <ul>
                 <li><strong>战术：</strong>柔和绿色，暖色路线。</li>
                 <li><strong>危机：</strong>暗色，警报置顶。</li>
@@ -4402,7 +4403,7 @@ _
         <dl>
           <div><dt>存储</dt><dd>在设备上加密（SQLCipher）</dd></div>
           <div><dt>同步</dt><dd>无：没有账号，没有云端副本</dd></div>
-          <div><dt>解锁</dt><dd>可选主密码或生物识别</dd></div>
+          <div><dt>解锁</dt><dd>主密码或生物识别保护 9 大敏感分区</dd></div>
           <div><dt>紧急擦除</dt><dd>密码和笔记分别擦除</dd></div>
           <div><dt>分享</dt><dd>经 Tor 向联系人发送笔记和邀请</dd></div>
         </dl>
@@ -4426,7 +4427,7 @@ _
         <p>文字加密存于数据库，语音存于应用私有存储，远离任何云。</p>
         <ul>
           <li>设备端 Whisper 转写（Pro）</li>
-          <li>经 Tor 把笔记发给联系人</li>
+          <li>可核验卷宗；通过 Tor 发送笔记</li>
           <li>纳入紧急擦除范围</li>
         </ul>
       </article>
@@ -4437,7 +4438,7 @@ _
         <ul>
           <li>来自 P2P 联系人的活动邀请</li>
           <li>将活动关联到 Bitcoin 收款请求（Pro）</li>
-          <li>可离线使用，无需账号</li>
+          <li>本地提醒与延后，全程离线</li>
         </ul>
       </article>
     </div>
@@ -4843,7 +4844,7 @@ _
           <span>效果 · 语音输入 · 审核</span>
         </h2>
         <p class="qx-subtitle mono">改变声音，不改内容。</p>
-        <p class="qx-desc">聊天录音器也是语音工作室。原声发送，或者用 Pro 加上效果、用 Whisper 语音输入、让 Kokoro 朗读。全部在手机上完成；每条消息都会先打开供你审核。</p>
+        <p class="qx-desc">聊天录音器与 Q-Voice 界面均在手机本地运行。开启 Pro 后可用 RNNoise 降噪、添加变声或声音克隆、用 Whisper 听写或由 Kokoro 朗读；发送前均可试听。</p>
         <div class="qx-badges" aria-label="安全语音功能">
           <span>设备端</span>
           <span>变声效果</span>
@@ -4855,7 +4856,7 @@ _
       <aside class="qx-spec mono" aria-label="安全语音模型">
         <div class="qx-spec-head"><span>语音模型</span><span>Pro，可选</span></div>
         <dl>
-          <div><dt>效果</dt><dd>Ghost、Interview、Robot、Shadow、Studio</dd></div>
+          <div><dt>效果</dt><dd>净音 (RNNoise)、Ghost、Robot、Shadow、Studio、克隆</dd></div>
           <div><dt>语音输入</dt><dd>Whisper，在手机上转写</dd></div>
           <div><dt>朗读音色</dt><dd>Kokoro 82M，83 MB，意大利语和英语音色</dd></div>
           <div><dt>下载</dt><dd>直连或经 Tor；不上传任何录音</dd></div>
@@ -4867,7 +4868,7 @@ _
       <article class="qx-card">
         <span class="qx-card-index mono">01</span>
         <h3>变声效果</h3>
-        <p>Ghost、Interview、Robot、Shadow、Studio，在手机上处理。Ghost 失效即阻断：效果没生效，就不发送。</p>
+        <p>净音 (RNNoise)、Ghost、Robot、Shadow、Studio 或本地声音克隆。Ghost 采用故障关闭机制：未生效则不发送。</p>
       </article>
       <article class="qx-card">
         <span class="qx-card-index mono">02</span>
@@ -4898,7 +4899,7 @@ _
       <span class="mono">注意</span>
       <p>效果掩盖的是声音，不是说话的人：措辞、背景声音和上下文仍可能暴露你的身份。</p>
     </div>
-    <p class="qx-credit">语音输入使用 OpenAI 的 Whisper（MIT）。朗读音色使用 hexgrad 的 Kokoro 82M（Apache 2.0）。</p>
+    <p class="qx-credit">语音听写采用 OpenAI 的 Whisper (MIT)，降噪净音采用 Xiph.Org 的 RNNoise (BSD-3-Clause)，朗读音色采用 hexgrad 的 Kokoro 82M (Apache 2.0)。</p>
   </div>
 </section>
 <!-- ================================================
@@ -5233,7 +5234,7 @@ _
               <h4 class="sdr-hw-name">RTL-SDR Blog V4</h4>
               <span class="sdr-hw-mfr">RTL-SDR.COM</span>
             </div>
-            <p class="sdr-hw-lead">配备 0.5 PPM TCXO 的低噪声接收机。Q-P1NG 从 24 MHz 起调谐，Bias-T 和 HF 直接采样关闭。</p>
+            <p class="sdr-hw-lead">配 0.5 PPM 温补晶振的低噪接收机。Q-P1NG 通过 Android USB Host 调谐 24 MHz 至 1.766 GHz，并支持 V3 短波直接采样。</p>
 
             <div class="sdr-hw-specs">
               <div class="sdr-hw-spec-item">
@@ -5258,7 +5259,7 @@ _
               </div>
               <div class="sdr-hw-spec-item">
                 <span class="spec-label">BIAS-T / HF：</span>
-                <strong class="spec-val txt-amber">硬件上有，Q-P1NG 中关闭</strong>
+                <strong class="spec-val txt-amber">Bias-T 关闭；RTL-SDR V3 支持短波直采</strong>
               </div>
             </div>
 
@@ -5283,7 +5284,7 @@ _
             <span>协议解码器 // 设备端 DSP</span>
           </div>
           <h3 class="q-sigint-title">口袋里的解码器</h3>
-          <p class="q-sigint-desc">用 RTL-SDR 或 HackRF 接收民航、海事和业余无线电协议。追踪飞机和船只，读取 ACARS 头部，捕获 APRS，<strong>所有 DSP 都在手机上 &mdash; 不用云端</strong>。</p>
+          <p class="q-sigint-desc">面向 RTL-SDR 与 HackRF 的航空、海事与业余无线电解码器：ADS-B、AIS、ACARS、APRS、SSTV、NAVTEX、RTTY 与 FM/RDS，<strong>全部 DSP 在手机本地完成 &mdash; 无需云端</strong>。</p>
         </div>
 
         <!-- SIGINT Mode Selector Tabs -->
@@ -5377,7 +5378,7 @@ _
             </div>
             <div class="q-sigint-engine-spec">
               <span>硬件链路：</span>
-              <strong>USB-OTG &bull; libusb &bull; 无需 root</strong>
+              <strong>USB-OTG &bull; Android USB Host &bull; 免 Root</strong>
             </div>
           </div>
         </div>
@@ -5414,7 +5415,7 @@ _
         <span class="qsat-title-text">Q-Sat 与 GhostWave 电台</span>
       </h2>
       <p class="qsat-subtitle mono">抬头看，侧耳听。</p>
-      <p class="qsat-lead">LEO 卫星以 7.5 km/s 掠过，把信号拖离原频率。Q-Sat（Pro）根据 TLE 规划过境，告诉你天线往哪儿指，并把校正后的频率交给 Q-SDR。</p>
+      <p class="qsat-lead">低轨卫星以 7.5 km/s 掠过并产生频偏。Q-Sat（Pro）提供含 145.825 MHz 国际空间站 APRS 预设的 5 步 TLE 过境向导，并将多普勒修正频率交给 Q-SDR。</p>
 
       <div class="qsat-badges" aria-label="Q-Sat 功能">
         <span class="qsat-badge qsat-badge--cyan"><span class="badge-dot"></span> TLE / J2 轨道推算</span>
@@ -5746,7 +5747,7 @@ _
                   <div class="card-body">
                     <strong class="card-title">Q-AirChat 数据突发</strong>
                     <span class="card-meta mono">POLAR/BCH FEC // GhostWaveQAirChatNative.kt</span>
-                    <p class="card-desc">带 Polar/BCH 纠错的聊天和遥测突发，仅在手动开启的 Secure Lab 中加密。</p>
+                    <p class="card-desc">带 Polar/BCH 纠错的文字、压缩照片与 8 kHz 语音消息，可在手动开启的 Secure Lab 中加密。</p>
                   </div>
                 </div>
               </div>
@@ -6643,12 +6644,12 @@ _
           <span class="q-ai-title-text">Q-AI</span>
         </h2>
         <p class="q-ai-subtitle mono">云只是别人的电脑，Q-Brain 用你自己的。</p>
-        <p class="q-ai-desc">Q-Brain（Pro）在你的手机上运行模型：GGUF 负责聊天和视觉，Q-Dream 负责图像。在线提供商只在你提供密钥时使用。需要下载模型，且手机性能足够。</p>
+        <p class="q-ai-desc">Q-Brain（Pro）在手机本地运行 GGUF 聊天与识图、重排序文档档案库、离线维基百科（ZIM）与 Q-Dream Studio，也可通过 Q-P1NG Node 配对你的 Windows 电脑。</p>
 
         <div class="qai-badges" aria-label="Q-AI 功能徽章">
           <span class="qai-badge qai-badge--green">本地 GGUF</span>
-          <span class="qai-badge qai-badge--cyan">AiPacks</span>
-          <span class="qai-badge qai-badge--violet">提供商路由</span>
+          <span class="qai-badge qai-badge--cyan">97 个 AI 包</span>
+          <span class="qai-badge qai-badge--violet">离线维基与 Node</span>
           <span class="qai-badge qai-badge--rose">沙盒 · 网站版 Pro</span>
           <span class="qai-badge qai-badge--amber">人工审批</span>
           <a href="https://huggingface.co/Q-P1NG" target="_blank" rel="noopener" class="qai-badge qai-badge--amber" style="text-decoration:none; gap:6px; cursor:pointer;" title="Hugging Face 上的 Q-P1NG 模型">
@@ -6731,13 +6732,13 @@ _
                 <span class="qai-module-badge mono" id="qaiModuleBadge">第 01 层 // 本地核心</span>
               </div>
               <h3 id="qaiScenarioTitle">私密助手运行时</h3>
-              <p id="qaiScenarioText">生成、记忆、视觉和受控工具调用都在手机上运行，一次只跑一个模型任务。</p>
+              <p id="qaiScenarioText">生成、记忆、视觉、文档档案库、离线维基百科与受控工具调用均在手机上运行，也可连接电脑端 Q-P1NG Node。</p>
 
               <div class="qai-pills-row" id="qaiPillsRow" aria-label="模块功能标签">
                 <span class="qai-feat-pill">本地 GGUF</span>
-                <span class="qai-feat-pill">AiPack LLM</span>
-                <span class="qai-feat-pill">视觉输入</span>
-                <span class="qai-feat-pill">零遥测</span>
+                <span class="qai-feat-pill">离线维基 ZIM</span>
+                <span class="qai-feat-pill">文档档案 RAG</span>
+                <span class="qai-feat-pill">Q-P1NG Node</span>
               </div>
 
               <div class="qai-meter-block">
@@ -6805,7 +6806,7 @@ _
       <article class="qai-tool-card" data-qai-card="models">
         <span class="qai-card-index mono">02</span>
         <h3>模型矩阵</h3>
-        <p>适用于 LLM、嵌入、STT、TTS、翻译、视觉、图像的 AiPack；经 SHA-256 校验。</p>
+        <p>97 个签名模型包：大语言模型、重排序 RAG、离线维基 ZIM、OCR、语音与图像。</p>
         <ul>
           <li>GGUF、量化等级、提示词格式</li>
           <li>CPU, GPU, NPU, MNN, QNN</li>
@@ -6849,7 +6850,7 @@ _
       <article class="qai-tool-card qai-tool-card--info">
         <span class="qai-card-index mono">06</span>
         <h3>治理</h3>
-        <p>技能规定允许和阻止的工具、哪些需要你确认，以及最大步数。</p>
+        <p>官方签名技能与个人 SKILL.md 技能、工具权限上限、“仅限本机”开关与审计日志。</p>
         <ul>
           <li>Ghost Mode 限制</li>
           <li>演练追踪与审计日志</li>
@@ -6986,7 +6987,7 @@ _
       <article class="qai-arch-card">
         <span class="qai-arch-label mono">模型运行时</span>
         <h3>本地优先，云端可选</h3>
-        <p>默认本地。用你自己的密钥接入 OpenAI、Gemini、Claude、OpenRouter 或任何 OpenAI 风格的 API。</p>
+        <p>默认手机本地运行，支持“仅限本机”隔离模式、通过 Q-P1NG Node 连接自有 Windows 电脑，或使用你自己的 API 密钥。</p>
         <div class="qai-chipline"><span>local</span><span>openai</span><span>gemini</span><span>claude</span><span>custom</span></div>
       </article>
 
@@ -7016,17 +7017,17 @@ _
       </div>
       <div class="qai-feature-row">
         <span class="mono">技能目录</span>
-        <strong>安全、OPSEC、工程、视觉、文档、事件响应、工具和无线电技能。</strong>
+        <strong>签名模型包、/learn 个人 SKILL.md 流程、离线维基 ZIM 与带页码引用的文档档案库。</strong>
       </div>
     </div>
 
     <div class="qai-metrics" aria-label="Q-AI 运行原则">
       <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>提供商路由</span></div>
-      <div class="qai-metric"><strong class="mono" data-qai-count="6">0</strong><span>AiPack 系列</span></div>
+      <div class="qai-metric"><strong class="mono" data-qai-count="11">0</strong><span>AiPack 类别</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="5">0</strong><span>风险等级</span></div>
       <div class="qai-metric"><strong class="mono" data-qai-count="0">0</strong><span>遥测 SDK</span></div>
     </div>
-  <p class="qx-credit">Built with Llama. Llama 3.2 依据 Llama 3.2 Community License 授权，Copyright &copy; Meta Platforms, Inc. All Rights Reserved. 其他本地模型：Gemma 4、Qwen 3.5 和 SmolVLM2（Apache License 2.0），Liquid AI 的 LFM2.5（LFM Open License v1.0）。</p>
+  <p class="qx-credit">Built with Llama。Llama 3.2 按 Llama 3.2 Community License 授权，Copyright &copy; Meta Platforms, Inc. 保留所有权利。其他本地模型：Gemma 4、Qwen 3.5、Granite、PaddleOCR 与 SmolVLM2（Apache License 2.0），以及 Liquid AI 的 LFM2.5 与 LFM3（LFM Open License v1.0）。</p>
   </div>
 </section>
 <!-- ===================================================================== -->
@@ -7055,9 +7056,9 @@ _
           <span class="qdream-tagline">心中所想，笔下所成。<br>作品只归你。</span>
         </h2>
         <p class="qx-subtitle mono">离线的想象力。</p>
-        <p class="qx-desc">输入几个词，得到一幅肖像或一个世界，由 Q-Brain 用你下载的模型在手机上绘制。属于 Pro。图像在你分享之前都留在本地。</p>
+        <p class="qx-desc">用文字在手机上生成画面，再进入 Q-Dream Studio 精修：4&times; 超分放大、物体擦除、抠图、局部重绘、扩图与线稿引导。包含于 Pro；分享前始终留在本地。</p>
         <div class="qx-badges" aria-label="Q-Dream 特性">
-          <span>Pro · 设备端</span><span>3 个可下载模型</span><span>设置后可离线</span>
+          <span>Pro · 设备端</span><span>3 款 LCM 模型 + Studio</span><span>4&times; 放大、擦除与抠图</span>
         </div>
       </div>
       <div class="app-walkthrough-screen qdream-phone">
@@ -7282,7 +7283,7 @@ _
         <span>PRO · QP1NG.FLOW.V1</span>
       </div>
       <h2 class="section-title">OPSEC 先自动化，<span class="text-gradient">别等到需要时。</span></h2>
-      <p class="section-desc">在手机上而非服务器上运行的 Pro 自动化：18 种设备、网络、Tor、蓝牙和定时触发器，节点图流程，以及网站版 Pro 中的 PRoot 沙盒。</p>
+      <p class="section-desc">运行在手机而非服务器上的 Pro 自动化：18 种设备、网络、Tor、蓝牙与定时触发器，Simulate 模拟试运行，类型化与机密变量，以及网站版 Pro 的 PRoot 沙盒。</p>
 
       <!-- Tactical Repository & Sandbox Release Links -->
       <div class="af-repo-links">
@@ -7565,7 +7566,7 @@ _
                   <path d="M23.955 13.587l-1.342-4.135-2.664-8.189c-.135-.423-.73-.423-.867 0L16.418 9.45H7.582L4.918 1.263c-.136-.423-.731-.423-.867 0L1.387 9.452.045 13.587a1.247 1.247 0 00.453 1.396L12 23.542l11.502-8.559a1.247 1.247 0 00.453-1.396z"/>
                 </svg>ZONKEYNET/Q-SCENARIO </a></div>
             <h3 class="af-pane-title">仅限 Tor 的外勤工具包市场</h3>
-            <p class="af-text">工具和场景只经 Tor 送达，按目录中的大小和 SHA-256（哈希，而非签名）校验，并保持关闭，直到你启用。</p>
+            <p class="af-text">工具与场景仅经由 Tor 下载，校验发布者签名目录索引、大小与 SHA-256，并在你手动启用前保持关闭。</p>
 
             <!-- Catalog Items List -->
             <div class="tool-catalog-list mono">
@@ -7674,7 +7675,7 @@ _
           <span>隐私拍摄</span>
         </h2>
         <p class="qcam-subtitle mono">拍下新闻，放过路人。</p>
-        <p class="qcam-desc">拍摄抗议、消息来源和文件。Q-CAM 在手机上遮蔽检测到的人脸并清除 EXIF；副本发往哪里由你选择。</p>
+        <p class="qcam-desc">拍摄抗议现场、线人与文档。Q-CAM 在手机本地遮挡或替换检测到的人脸并清除 EXIF；副本去向由你决定。</p>
 
         <div class="qcam-badges" aria-label="Q-CAM 防护态势">
           <span>本地人脸检测</span>
@@ -7788,7 +7789,7 @@ _
     <div class="qcam-flow" aria-label="Q-CAM 受保护拍摄流程">
       <div><span class="mono">录制</span><strong>相机权限 + 遮罩选择</strong></div>
       <div><span class="mono">检测</span><strong>手机上的 ML Kit + 人脸轮廓</strong></div>
-      <div><span class="mono">遮蔽</span><strong>像素化、涂黑、随机或面具</strong></div>
+      <div><span class="mono">遮蔽</span><strong>像素化、涂黑、面具或本地换脸</strong></div>
       <div><span class="mono">清理</span><strong>重新编码，去除相机 EXIF</strong></div>
       <div><span class="mono">路由</span><strong>保存、Q-NET、销毁或外部分享</strong></div>
     </div>
@@ -8117,7 +8118,7 @@ _
             <span class="rm-status mono">[ DEPLOYED_AI ]</span>
           </div>
           <h3>Q-Brain AI 套件</h3>
-          <p>Pro：llama.cpp 聊天、模型包、视觉、Q-Dream 图像和工具治理，工具调用感知沙盒。</p>
+          <p>Pro：llama.cpp v0.9、97 个签名模型包、重排序 RAG、离线维基 ZIM、Q-Dream Studio、个人技能与 Q-P1NG Node 电脑配对。</p>
           <div class="rm-evidence-list">
             <span>llama.cpp 运行时</span>
             <span>AI 包</span>
@@ -8189,7 +8190,7 @@ _
             <span class="rm-status mono">[ LAB_ACTIVE ]</span>
           </div>
           <h3>射频实验室与 RadioBridge</h3>
-          <p>实验室工作，代码已就位：SDR 检测与接收、DSP 显示、IQ 文件、AFSK 成帧、USB 音频，以及 AIOC/CM108 RadioBridge MVP。</p>
+          <p>现已实装：免 Root Android USB-Host SDR 接收、ADS-B/AIS/ACARS/APRS/SSTV/NAVTEX/RTTY 解码器、Q-Sat 过境向导与 GhostWave RadioBridge。</p>
           <div class="rm-evidence-list">
             <span>Q-RF 分析器</span>
             <span>HackRF / RTL-SDR</span>
@@ -8449,7 +8450,7 @@ _
   </script>
   <!-- The texts the scripts write, in the page's language (i18n/build.py). -->
   <!-- i18n:messages --><script type="application/json" id="site-i18n">{"COPIED": "已复制", "REPLAY_BUFFER": "REPLAY_BUFFER", "REPLAY_FAIL": "REPLAY_FAIL", "MIN": "收起", "RST": "RST", "PAUSE STREAM": "暂停数据流", "CLICK TO PLAY": "点击播放", "AIOC RIG ACTIVE": "AIOC 电台已启用", "RF LINK ACTIVE": "射频链路已启用", "SCANNING": "扫描中", "PAUSED": "已暂停", "PAUSE FEED": "暂停画面", "CALL DEMO VIDEO": "通话演示视频", "REPLAY FEED": "重播画面", "[ PAUSE STREAM ]": "[ 暂停数据流 ]", "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]": "🔒 [MESSAGE_ENCRYPTED_AND_DISPATCHED]", "[BUFFER_ZEROIZED: 00 00 00 00]": "[BUFFER_ZEROIZED: 00 00 00 00]", "BUFFER: ZEROIZED": "缓冲区：已清零", "0s": "0s", "BUFFER: ENCRYPTED (AES-256)": "缓冲区：已加密（AES-256）", "AUTH_GRANTED // REAL APP UNLOCKED": "AUTH_GRANTED // 真实应用已解锁", "DECOY PIN // WEATHER COVER": "诱饵 PIN // 天气伪装", "DECOY PIN // SHOPPING LIST COVER": "诱饵 PIN // 购物清单伪装", "SILENT_DURESS_TRIGGERED // DELETING KEYSTORE KEYS": "SILENT_DURESS_TRIGGERED // 正在删除 KEYSTORE 密钥", "ERR: INVALID_PIN (REMAINING: 2)": "ERR: INVALID_PIN（剩余：2）", "PIN BUFFER CLEARED": "PIN 缓冲区已清空", "STANDBY // CLICK PRESETS OR KEYPAD": "待机 // 点击预设或键盘", "EXECUTING WIPE SEQUENCE...": "正在执行擦除序列...", "SIMULATION COMPLETE // KEYS VERIFIED GONE": "模拟完成 // 已确认密钥删除", "EXECUTE PIPELINE SIMULATION": "执行流水线模拟", "AOS APPROACH (BLUE SHIFT)": "AOS 逼近（蓝移）", "LOS RECEDING (RED SHIFT)": "LOS 远离（红移）", "TCA ZENITH (PEAK ELEVATION)": "TCA 天顶（最大仰角）", "DEMO · PTT BURST...": "演示 · PTT 突发...", "DEMO PTT: NO RF TRANSMISSION": "演示 PTT：无射频发射", "DEMO PTT: TAIL PREVIEW": "演示 PTT：尾音预览", "PREVIEW PTT BURST": "预览 PTT 突发", "DEMO PTT: STANDBY": "演示 PTT：待命", "DEMO: APPROXIMATE COORDINATES": "演示：近似坐标", "PREVIEW EXACT COORDINATES": "预览精确坐标", "DEMO: EXACT COORDINATES": "演示：精确坐标", "PREVIEW APPROXIMATE COORDINATES": "预览近似坐标", "VERIFIED (+1 ACK)": "已验证（+1 确认）", "CONFIRM (0x03)": "确认（0x03）", "PREVIEW OFFLINE SETUP": "预览离线配置", "Dynamic Hazard": "动态危险", "DEMO PACKET PREVIEWED OK": "演示数据包预览完成", "BUILD SAMPLE PACKET": "生成示例数据包", "PREVIEWING FLOW GRAPH...": "正在预览流程图...", "DEMO: EVENT NODE 01": "演示：事件节点 01", "DEMO: CONDITION NODE 02": "演示：条件节点 02", "DEMO: ACTIONS 03 & 04": "演示：动作 03 和 04", "DEMO COMPLETE · NO ACTIONS EXECUTED": "演示完成 · 未执行任何动作", "PREVIEW GRAPH FLOW": "预览流程图", "✓ DEMO TIMER RESET (24H)": "✓ 演示计时器已重置（24H）", "RESET DEMO TIMER (24H)": "重置演示计时器（24H）", "DEMO · HASH CHECK...": "演示 · 哈希校验...", "PREVIEW HASH CHECK": "预览哈希校验", "DEMO COMPLETE · NO HASH CHECKED": "演示完成 · 未校验哈希", "When you can no longer trust governments and institutions.": "当你再也无法信任政府和机构。", "When Big Tech sells your life to the highest bidder.": "当科技巨头把你的生活卖给出价最高的人。", "When dissent is monitored, intercepted and weaponized.": "当异见被监视、截获并被当作武器。", "Do not submit to mass surveillance.": "不要屈服于大规模监控。", "Cryptography is self-defense. Freedom is a protocol.": "密码学是自卫。自由是一种协议。", "QUANTUM P1NG // WELCOME TO THE RESISTANCE.": "QUANTUM P1NG // 欢迎加入抵抗。", "MUTED": "已静音", "AUDIO": "音频", "COMPLETED · CLICK TO REPLAY": "已完成 · 点击重播", "Click to play": "点击播放", "Click to pause": "点击暂停", "Click to replay": "点击重播", "Click to retry": "点击重试", "The video could not load. Click the preview to retry.": "视频无法加载。点击预览图重试。", "Retry the Q-Geo app walkthrough": "重试 Q-Geo 应用演示", "Pause the Q-Geo app walkthrough": "暂停 Q-Geo 应用演示", "Replay the Q-Geo app walkthrough": "重播 Q-Geo 应用演示", "Play the Q-Geo app walkthrough": "播放 Q-Geo 应用演示", "The video could not load. Click the image to retry.": "视频无法加载。点击图片重试。"}</script><!-- /i18n:messages -->
-  <script src="../script.js?v=2.6.32" defer></script>
+  <script src="../script.js?v=2.6.33" defer></script>
   <script src="../app-feature-demos.js?v=7" defer></script>
   <script src="../qdream-gallery.js?v=1" defer></script>
   <script src="../qcast-hero-player.js?v=1" defer></script>
