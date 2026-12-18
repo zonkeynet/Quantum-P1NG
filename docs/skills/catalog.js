@@ -7,7 +7,9 @@ const shards = new Map();
 const slug = /^q-[a-z]{2,16}(?:-[a-z]{2,12}){0,2}$/;
 const kitName = /^kit-[a-z-]{3,32}$/;
 const digest = /^[a-f0-9]{64}$/;
-const LABELS = {documents:"Documenti", writing:"Scrittura", planning:"Pianificazione", radio:"Radio", kit:"Kit"};
+const LABELS = {documents:"Documenti", writing:"Scrittura", planning:"Pianificazione", radio:"Radio", kit:"Kit",
+  safety:"Sicurezza online", emergency:"Emergenze", health:"Salute", home:"Casa", money:"Soldi", consumer:"Consumatori",
+  admin:"Pratiche", relationships:"Relazioni", study:"Studio", thinking:"Ragionamento", travel:"Viaggi", journalism:"Giornalismo"};
 const KINDS = {tool:"Strumento dell’app", chat:"Nella chat", writing:"Scrittura", document:"Dai tuoi documenti", list:"Elenchi"};
 function check(ok) { if (!ok) throw Error("Catalogo non valido"); }
 function element(tag, text, cls="") {
@@ -31,16 +33,43 @@ function shown(item) {
 /** The name to write in the chat: its English name, the skills' language («/q-summarize»); an alias calls it too. */
 function call(s) { return s.id; }
 async function bytes(url, max, hash) {
-  const result=await fetch(url,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
-  check(result.ok && Number(result.headers.get("content-length"))<=max);
-  const raw=new Uint8Array(await result.arrayBuffer());
-  check(raw.length<=max);
-  if (hash) {
-    const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),
-      n=>n.toString(16).padStart(2,"0")).join("");
-    check(actual===hash);
+  const controller=new AbortController();
+  const deadline=setTimeout(()=>controller.abort(),30000);
+  let reader;
+  try {
+    const result=await fetch(url,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:controller.signal});
+    const declared=result.headers.get("content-length");
+    check(result.ok && (declared===null || (/^\d+$/.test(declared) && Number.isSafeInteger(Number(declared)) && Number(declared)<=max)));
+    check(result.body && typeof result.body.getReader==="function");
+    reader=result.body.getReader();
+    const chunks=[];
+    let length=0;
+    while (true) {
+      const {done,value}=await reader.read();
+      if (done) break;
+      check(value.length<=max-length);
+      length+=value.length;
+      chunks.push(value);
+    }
+    const raw=new Uint8Array(length);
+    let offset=0;
+    for (const chunk of chunks) { raw.set(chunk,offset); offset+=chunk.length; }
+    if (hash) {
+      const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),
+        n=>n.toString(16).padStart(2,"0")).join("");
+      check(actual===hash);
+    }
+    return raw;
+  } finally {
+    controller.abort();
+    clearTimeout(deadline);
+    if (reader) {
+      // A stream source can return a cancellation promise that never settles.
+      // Request cleanup without delaying the size/deadline failure delivered to the caller.
+      try { reader.cancel().catch(()=>{}); } catch { /* It may already be released. */ }
+      reader.releaseLock();
+    }
   }
-  return raw;
 }
 async function data(url, max, hash) {
   return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await bytes(url,max,hash)));
@@ -58,11 +87,16 @@ function action(text, href, primary=false) {
   return node;
 }
 function chips() {
-  const cats=[...new Set(index.skills.map(s=>s.category))].sort();
-  const all=[["","Tutte"],...cats.map(c=>[c,label(c)])];
+  const counts=new Map();
+  for (const s of index.skills) counts.set(s.category,(counts.get(s.category)||0)+1);
+  // The largest first, then by name: the chips read as a menu.
+  const cats=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||label(a).localeCompare(label(b),"it"));
+  const all=[["","Tutte",index.skills.length],...cats.map(c=>[c,label(c),counts.get(c)])];
   $("chips").replaceChildren();
-  for (const [id,text] of all) {
+  for (const [id,text,n] of all) {
     const chip=element("button",text,"chip");
+    chip.append(element("span",String(n),"n"));
+    chip.setAttribute("aria-label",text+", "+n+" abilità");
     chip.dataset.cat=id||"all";
     chip.setAttribute("aria-pressed",String(id===category));
     chip.onclick=()=>{
@@ -106,6 +140,14 @@ function render() {
   $("kits").replaceChildren(...($("kitbox").hidden?[]:kitIds.map(id=>kitCard(id,bundles[id]))));
   $("listtitle").textContent=category?label(category):"Tutte le abilità";
   if ($("sort").value==="az") selected.sort((a,b)=>shown(a).title.localeCompare(shown(b).title,"it"));
+  else if (!category) {
+    // «In evidenza»: one of each category in turn, the largest first, so the first screen shows the whole range.
+    const groups=new Map();
+    for (const s of selected) { if (!groups.has(s.category)) groups.set(s.category,[]); groups.get(s.category).push(s); }
+    const order=[...groups.values()].sort((a,b)=>b.length-a.length);
+    selected.length=0;
+    for (let i=0; order.some(g=>i<g.length); i++) for (const g of order) if (i<g.length) selected.push(g[i]);
+  }
   $("count").textContent=String(selected.length);
   $("more").hidden=selected.length<=limit;
   $("notice").textContent=selected.length?"":"Nessuna abilità per «"+query+"». Prova con un’altra parola.";
@@ -248,6 +290,17 @@ async function init() {
   $("status").textContent=index.preview?"Anteprima":"Catalogo · "+index.version;
   try { await loadKits(); } catch { bundles={}; }
   chips();
+  // The catalog in three figures, under the promises.
+  const figures=[[index.skills.length,"abilità"],[Object.keys(bundles).length,"kit"],
+    [new Set(index.skills.map(s=>s.category)).size,"categorie"]].filter(([n])=>n>0);
+  $("stats").replaceChildren(...figures.map(([n,text])=>{
+    const item=element("li","");
+    item.append(element("b",String(n)),element("span",text));
+    return item;
+  }));
+  $("stats").hidden=false;
+  // The categories as a still constellation beside the title (wide screens only, decorative).
+  $("constellation").replaceChildren(...[...new Set(index.skills.map(s=>s.category))].slice(0,12).map(c=>tile(c,"tile big")));
   $("search").oninput=()=>{limit=24;render()};
   $("sort").onchange=()=>{limit=24;render()};
   $("more").onclick=()=>{limit+=24;render()};

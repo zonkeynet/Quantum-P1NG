@@ -97,6 +97,19 @@ dialog::backdrop{background:rgba(2,4,6,.8);backdrop-filter:blur(4px)}
 [data-cat=writing]{--c:#4d9bff;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10h11v2H3zm0-4h11v2H3zm0 8h7v2H3zm17.59-2.07l.71-.71a.996.996 0 000-1.41l-.71-.71a.996.996 0 00-1.41 0l-.71.71 2.12 2.12zm-.71.71l-5.3 5.3H12.5v-2.12l5.3-5.3 2.08 2.12z'/%3E%3C/svg%3E")}
 [data-cat=planning]{--c:#ffd166;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 7h-9v2h9V7zm0 8h-9v2h9v-2zM5.54 11L2 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41L5.54 11zm0 8L2 15.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41L5.54 19z'/%3E%3C/svg%3E")}
 [data-cat=radio]{--c:#35ff8a;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.24 6.15C2.51 6.43 2 7.17 2 8v12c0 1.1.89 2 2 2h16c1.11 0 2-.9 2-2V8c0-1.11-.89-2-2-2H8.3l8.26-3.34L15.88 1 3.24 6.15zM7 20c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-8h-2v-2h-2v2H4V8h16v4z'/%3E%3C/svg%3E")}
+/* The categories of the second catalog: each its own colour and icon (Material Icons, Apache-2.0). */
+[data-cat=safety]{--c:#8c9eff;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z'/%3E%3C/svg%3E")}
+[data-cat=emergency]{--c:#ff5d5d;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'/%3E%3C/svg%3E")}
+[data-cat=health]{--c:#ff7ab6;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z'/%3E%3C/svg%3E")}
+[data-cat=home]{--c:#f6c177;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/%3E%3C/svg%3E")}
+[data-cat=money]{--c:#b5e853;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/%3E%3C/svg%3E")}
+[data-cat=consumer]{--c:#ff9a4d;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z'/%3E%3C/svg%3E")}
+[data-cat=admin]{--c:#a3b3c9;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z'/%3E%3C/svg%3E")}
+[data-cat=relationships]{--c:#f9a8d4;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z'/%3E%3C/svg%3E")}
+[data-cat=study]{--c:#e879f9;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z'/%3E%3C/svg%3E")}
+[data-cat=thinking]{--c:#c084fc;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z'/%3E%3C/svg%3E")}
+[data-cat=travel]{--c:#38bdf8;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E")}
+[data-cat=journalism]{--c:#5eead4;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z'/%3E%3C/svg%3E")}
 [data-cat=kit]{--c:#b28cff;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4l16-.02V7z'/%3E%3C/svg%3E")}
 .steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;margin:6px 0 26px}
 .steps li{counter-increment:step;position:relative;border:1px solid var(--line);background:rgba(13,19,28,.72);border-radius:16px;padding:14px 16px 14px 54px;font-size:14px}
@@ -114,3 +127,28 @@ dialog::backdrop{background:rgba(2,4,6,.8);backdrop-filter:blur(4px)}
 .source pre{margin:0;padding:0 14px 14px;max-height:320px;overflow:auto;white-space:pre-wrap;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 @media(max-width:620px){.steps{grid-template-columns:1fr}.audit{grid-template-columns:1fr;gap:2px}.audit dd{margin-bottom:6px}.hero{padding:36px 0 22px}.lead{font-size:16px}header .wrap{gap:9px}.crumb{display:none}.card{padding:17px}dialog{padding:18px}.kit{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.kit:hover{transform:none}}
+
+/* Keep hidden controls hidden even when their component declares display:block. */
+[hidden]{display:none!important}
+/* The decorative glow must not widen a narrow phone viewport. */
+.glow{max-width:100%}
+/* A chip's count; the hero's figures. */
+.chip .n{font:650 11px/1 ui-monospace,monospace;color:var(--c);opacity:.9}
+.chip[aria-pressed=true] .n{color:#05070a;opacity:.7}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;position:relative}
+.stats li{font:600 13px/1.4 ui-monospace,monospace;color:var(--dim);letter-spacing:.04em}
+.stats b{font:700 22px/1 "Inter",ui-sans-serif,system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;margin-right:6px}
+/* Each card in its category's colour, faintly: 43 skills read at a glance. */
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--surface2)),var(--surface) 72%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 28%,transparent)}
+.card h2{font-size:20px}
+/* The hero's constellation: the category tiles, still, on the right of a wide screen. */
+.constellation{display:none}
+@media(min-width:980px){
+  .constellation{display:grid;grid-template-columns:repeat(4,64px);gap:18px;position:absolute;right:0;top:78px;transform:rotate(-8deg)}
+  .constellation .tile{box-shadow:0 18px 40px color-mix(in srgb,var(--c) 22%,transparent)}
+  .constellation .tile:nth-child(odd){transform:translateY(22px)}
+  .constellation .tile:nth-child(4n+2){opacity:.92}
+  .constellation .tile:nth-child(4n+3){opacity:.8}
+}
+/* The kits scroll sideways: their right edge fades to say so. */
+@media(min-width:700px){.kit-row{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}}
