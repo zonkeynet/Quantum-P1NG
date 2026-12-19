@@ -5,60 +5,205 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Abilità per Q-Brain | Q-P1NG</title>
-  <meta name="description" content="Abilità pronte per Q-Brain, firmate da Q-P1NG: riassunti con le fonti, cronologie, confronti, piani, registri radio. Lavorano sul telefono, anche senza rete.">
-  <link rel="stylesheet" href="/skills/style.css">
-  <script defer src="/pro/qr.js"></script>
-  <script defer src="/skills/qr-payload.js"></script>
-  <script defer src="/skills/catalog.js"></script>
+  <title>Abilità per Q-Brain — Catalogo firmato | Q-P1NG</title>
+  <meta name="description" content="58 abilità pronte e 13 kit tematici per Q-Brain, firmati da Q-P1NG: giornalismo, sicurezza digitale, emergenze, documenti, radio e vita quotidiana. Lavorano sul telefono, anche senza rete.">
+  <link rel="canonical" href="https://www.qp1ng.com/skills/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Q-P1NG">
+  <meta property="og:url" content="https://www.qp1ng.com/skills/">
+  <meta property="og:title" content="Abilità per Q-Brain — Catalogo firmato | Q-P1NG">
+  <meta property="og:description" content="Abilità e kit firmati Ed25519 per l’IA locale di Q-P1NG: giornalismo, sicurezza, radio off-grid, documenti ed emergenze. Solo testo, zero codice, anche offline via QR.">
+  <meta property="og:image" content="https://www.qp1ng.com/assets/img/social-preview-1200.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abilità per Q-Brain — Catalogo firmato | Q-P1NG">
+  <meta name="twitter:description" content="Abilità e kit firmati per l’IA locale di Q-P1NG. Scaricate via Tor o via QR senza rete.">
+  <meta name="twitter:image" content="https://www.qp1ng.com/assets/img/social-preview-1200.jpg">
+  <link rel="preload" href="/assets/fonts/bitcount_square_qp1ng.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/skills/style.css?v=20261219">
+  <script defer src="/pro/qr.js?v=20261126"></script>
+  <script defer src="/skills/qr-payload.js?v=20261219"></script>
+  <script defer src="/skills/catalog.js?v=20261219"></script>
 </head>
 <body>
-<header><div class="wrap"><a href="/" class="brand"><span class="mark"></span> Q-P1NG</a><span class="crumb">/ Q-Brain</span><span class="status" id="status">Catalogo</span></div></header>
+<header class="topbar">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Q-P1NG home">
+      <img src="/assets/img/qp1ng_icon.webp" alt="" width="32" height="32" class="brand-logo">
+      <span class="brand-name">Q-P1NG</span>
+      <span class="crumb">/ Q-Brain</span>
+    </a>
+    <nav class="topnav" aria-label="Sezioni pagina">
+      <a href="#kitbox" id="navkits">Kit</a>
+      <a href="#catalog" id="navsections">Sezioni</a>
+      <a href="/#q-ai" id="navbrain">Q-Brain</a>
+      <a href="/pro/" class="pro-pill">Pro</a>
+    </nav>
+    <div class="head-meta">
+      <span class="status" id="status">Catalogo</span>
+      <button type="button" class="lang-btn" id="langbtn" aria-label="Switch to English">EN</button>
+    </div>
+  </div>
+</header>
+
 <main class="wrap">
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
-    <div class="constellation" id="constellation" aria-hidden="true"></div>
-    <p class="eyebrow">Q-BRAIN · ABILITÀ</p>
-    <h1>Insegna a Q-Brain<br><span class="grad">nuovi mestieri.</span></h1>
-    <p class="lead">Abilità pronte all’uso, firmate da Q-P1NG. Le aggiungi con un tocco e lavorano sul tuo telefono, anche senza rete.</p>
-    <ul class="pills" aria-label="Garanzie">
-      <li class="pill signed">Firmate da Q-P1NG</li>
-      <li class="pill tor">Scaricate via Tor</li>
-      <li class="pill text">Solo testo, niente codice</li>
-    </ul>
-    <ul class="stats" id="stats" aria-label="Il catalogo in numeri" hidden></ul>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroeyebrow">Q-BRAIN · CATALOGO UFFICIALE</p>
+        <h1><span id="herotitle">Insegna a Q-Brain</span><br><span class="grad" id="herograd">nuovi mestieri.</span></h1>
+        <p class="lead" id="herolead">Abilità e kit tematici firmati da Q-P1NG per lavorare sui tuoi testi, documenti e piani operativi. Li aggiungi con un tocco e girano sul telefono, anche senza rete.</p>
+        <ul class="pills" aria-label="Garanzie">
+          <li class="pill signed" id="pillsigned">Firmate Ed25519</li>
+          <li class="pill tor" id="pilltor">Scaricate via Tor</li>
+          <li class="pill text" id="pilltext">Solo testo, zero codice</li>
+        </ul>
+        <ul class="stats" id="stats" aria-label="Il catalogo in numeri" hidden></ul>
+      </div>
+      <aside class="hero-panel" aria-label="Matrice categorie">
+        <div class="panel-bar">
+          <span class="panel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="panel-path" id="showcasehead">16 SEZIONI · ED25519</span>
+        </div>
+        <div class="constellation" id="constellation"></div>
+        <div class="panel-foot">
+          <code id="showcasecmd">/q-summarize · /q-foia-request · /q-pace-plan</code>
+          <span id="showcasehint">Tocca un’icona per filtrare</span>
+        </div>
+      </aside>
+    </div>
   </section>
+
   <ol class="steps" aria-label="Come funziona">
-    <li><b>Scegli</b><span>Cerca un’abilità o un kit e premi «Aggiungi».</span></li>
-    <li><b>Controlla</b><span>Si apre Q-P1NG: verifica la firma sul telefono e ti mostra cosa fa.</span></li>
-    <li><b>Usala</b><span>Scrivi il suo nome in chat, o chiedi con parole tue.</span></li>
+    <li class="step-choose">
+      <b id="stepatitle">Scegli</b>
+      <span id="stepabody">Esplora le sezioni o i kit tematici e premi «Aggiungi», oppure genera il QR offline.</span>
+    </li>
+    <li class="step-verify">
+      <b id="stepbtitle">Controlla</b>
+      <span id="stepbbody">Q-P1NG verifica firma Ed25519 e impronta SHA-256 sul telefono e ti mostra le istruzioni.</span>
+    </li>
+    <li class="step-run">
+      <b id="stepctitle">Usala</b>
+      <span id="stepcbody">Richiamala in chat con <code>/nome</code> o chiedi con parole tue sul modello locale.</span>
+    </li>
   </ol>
-  <div class="search">
-    <label><span class="glass"></span><input type="search" maxlength="80" placeholder="Cerca: riassunto, cronologia, radio…" aria-label="Cerca un’abilità" id="search"></label>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Categorie"></div>
+
   <section id="kitbox" class="kits" aria-labelledby="kittitle" hidden>
-    <div class="section-head"><h2 id="kittitle">Kit</h2><p>Più abilità insieme, con un tocco.</p></div>
-    <div id="kits" class="kit-row"></div>
+    <div class="section-head">
+      <div class="section-title-group">
+        <p class="eyebrow" id="kiteyebrow">PACCHETTI PRONTI</p>
+        <div class="title-line">
+          <h2 id="kittitle">Kit tematici</h2>
+          <output id="kitcount"></output>
+        </div>
+        <p id="kitsub">Più abilità coordinate per un intero flusso di lavoro, installate insieme in una sola verifica.</p>
+      </div>
+      <button type="button" id="kitmore" class="kit-more" hidden>Mostra tutti i kit</button>
+    </div>
+    <div id="kits" class="kit-grid" data-collapsed="true"></div>
   </section>
-  <div class="section-head"><h2 id="listtitle">Tutte le abilità</h2><output id="count"></output>
-    <select id="sort" aria-label="Ordina le abilità"><option value="">In evidenza</option><option value="az">Dalla A alla Z</option></select></div>
-  <p id="notice" role="status">Caricamento…</p>
-  <section id="list" class="grid" aria-labelledby="listtitle"></section>
-  <button id="more" class="more" hidden>Mostra altre abilità</button>
-  <footer>Ogni abilità è firmata da Q-P1NG e l’app ne controlla la firma sul telefono prima di aggiungerla. Il QR contiene il pacchetto completo, per chi non ha rete. Per usarle serve un modello di testo sul telefono.</footer>
+
+  <section id="catalog" class="catalog-shell" aria-labelledby="listtitle">
+    <div class="toolbar">
+      <div class="search">
+        <label for="search">
+          <span class="glass" aria-hidden="true"></span>
+          <input type="search" maxlength="80" placeholder="Cerca per tema, comando o parola chiave: riassunto, FOIA, radio, blackout…" aria-label="Cerca un’abilità" id="search">
+        </label>
+        <button type="button" id="clearbtn" class="clear-btn" aria-label="Cancella ricerca" hidden>×</button>
+      </div>
+      <div class="sort-wrap">
+        <select id="sort" aria-label="Vista e ordine">
+          <option value="" id="optsections">Per sezione</option>
+          <option value="featured" id="optfeatured">In evidenza</option>
+          <option value="az" id="optaz">Dalla A alla Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Categorie"></div>
+
+    <div class="section-head list-head">
+      <div class="title-line">
+        <h2 id="listtitle">Tutte le abilità</h2>
+        <output id="count"></output>
+      </div>
+    </div>
+
+    <div id="catbanner" class="cat-banner" hidden></div>
+    <p id="notice" role="status">Caricamento…</p>
+    <div id="list" class="sections-grid" aria-labelledby="listtitle"></div>
+    <button type="button" id="more" class="more" hidden>Mostra altre abilità</button>
+  </section>
+
+  <section class="arch" aria-labelledby="archtitle">
+    <div class="section-head">
+      <div class="section-title-group">
+        <p class="eyebrow" id="archeyebrow">ARCHITETTURA &amp; AUTONOMIA</p>
+        <h2 id="archtitle">Progettate per lavorare senza fidarsi della rete</h2>
+      </div>
+    </div>
+    <div class="arch-grid">
+      <article class="arch-card arch-verify">
+        <span class="arch-icon" aria-hidden="true"></span>
+        <h3 id="archatitle">Firma Ed25519 e rete Tor</h3>
+        <p id="archabody">L’app scarica indice e pacchetti solo via Tor, verifica la firma crittografica e confronta l’impronta SHA-256 del file <code>SKILL.md</code> prima di attivarlo.</p>
+      </article>
+      <article class="arch-card arch-airgap">
+        <span class="arch-icon" aria-hidden="true"></span>
+        <h3 id="archbtitle">QR Air-Gap e file .qskill</h3>
+        <p id="archbbody">Le abilità compatte generano un codice QR senza rete (<code>QSK1</code>) col pacchetto firmato; tutte si scaricano come file <code>.qskill</code> per telefoni offline.</p>
+      </article>
+      <article class="arch-card arch-custom">
+        <span class="arch-icon" aria-hidden="true"></span>
+        <h3 id="archctitle">Crea le tue con /impara</h3>
+        <p id="archcbody">Insegna nuove procedure in chat con <code>/impara</code> (<code>/learn</code>), allega un manuale o importa file <code>SKILL.md</code> con filtro locale contro istruzioni ostili.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p id="footertext">Ogni abilità ufficiale è firmata da Q-P1NG e verificata sul telefono prima dell’uso. Nessun codice eseguibile, nessun link esterno. Richiede un modello di testo locale installato in Q-Brain (Q-P1NG Pro).</p>
+    <nav class="foot-links" aria-label="Link utili">
+      <a href="/">Q-P1NG Home</a>
+      <a href="/#q-ai">Q-Brain AI</a>
+      <a href="/pro/">Q-P1NG Pro</a>
+      <a href="/docs/">Protocol Docs</a>
+    </nav>
+  </footer>
 </main>
+
 <dialog id="detail" aria-labelledby="name">
-  <button id="close" class="close" aria-label="Chiudi">×</button>
-  <div class="detail-head"><span id="tile" class="tile big"></span><div><p id="kind" class="eyebrow"></p><h2 id="name"></h2></div></div>
-  <p id="description" class="lead small"></p>
-  <div id="members" class="members"></div>
-  <div id="how" class="how"></div>
-  <dl id="audit" class="audit" aria-label="Controlli"></dl>
-  <details id="source" class="source" hidden><summary>Leggi le istruzioni (SKILL.md)</summary><pre id="skillmd"></pre></details>
-  <p id="permission" class="permission"></p>
-  <div id="actions" class="actions"></div>
-  <div id="qr" class="qr"></div><p id="feedback" role="status"></p>
+  <div class="dialog-inner">
+    <button type="button" id="close" class="close" aria-label="Chiudi">×</button>
+    <div class="detail-head">
+      <span id="tile" class="tile big"></span>
+      <div class="detail-titles">
+        <p id="kind" class="eyebrow"></p>
+        <h2 id="name"></h2>
+      </div>
+    </div>
+    <p id="description" class="lead small"></p>
+    <div id="tags" class="tag-row"></div>
+    <div id="installhint" class="install-hint" hidden></div>
+    <div id="members" class="members"></div>
+    <div id="how" class="how"></div>
+    <dl id="audit" class="audit" aria-label="Controlli"></dl>
+    <details id="source" class="source" hidden>
+      <summary id="sourcesummary">Leggi le istruzioni firmate (SKILL.md)</summary>
+      <pre id="skillmd"></pre>
+    </details>
+    <p id="permission" class="permission"></p>
+    <div id="actions" class="actions"></div>
+    <div id="qr" class="qr"></div>
+    <p id="feedback" role="status"></p>
+  </div>
 </dialog>
-</body></html>
+</body>
+</html>
