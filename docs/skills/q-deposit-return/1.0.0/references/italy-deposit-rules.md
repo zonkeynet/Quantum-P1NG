@@ -27,4 +27,5 @@ A summary for writing a request, not legal advice. Check the lease and the curre
 ## Getting it back (restituzione)
 
 - The deposit is due when the home is given back, after the checks.
-- Written request with a deadline (messa in mora), then mediation, which is required before a court case on leases (D.Lgs. 28/2010), then the court; the giudice di pace handles small sums.
+- Written request with a deadline (messa in mora), then mediation, which is required before a court case on leases (D.Lgs. 28/2010), then the court.
+- Lease cases, the deposit included, go to the Tribunale of the place of the home whatever the sum (art. 447-bis c.p.c., rito locatizio), not to the giudice di pace: a lawyer is needed.

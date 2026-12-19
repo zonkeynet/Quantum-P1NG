@@ -35,7 +35,7 @@ Steps:
 3. What may be kept, from the reference: real damage beyond normal wear, proven and priced; unpaid rent and service charges (oneri accessori) once accounted. Not: normal wear from ordinary use (faded paint, worn floors, small holes for pictures where allowed), routine repainting, improvements.
 4. Interest: the deposit earns legal interest each year, owed to the tenant.
 5. If the landlord delays or keeps it without reasons: a formal request (messa in mora) by registered letter or certified email PEC, with the amount, interest, the facts, the proof and a deadline of 15 days.
-6. If there is still no answer: a tenants' union or consumer association, mediation (required before a court case on leases), then the small claims court for sums within its limits (the small claims skill helps).
+6. If there is still no answer: a tenants' union or consumer association, mediation (required before a court case on leases), then the court: lease cases go to the Tribunale of the place of the home whatever the sum, with a lawyer.
 
 Output:
 - A short check of the case: what can be claimed, what the landlord may fairly keep.
