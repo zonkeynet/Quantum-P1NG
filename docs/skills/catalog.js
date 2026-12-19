@@ -26,39 +26,39 @@ const LABELS = {
 
 const DESCS = {
   it: {
-    safety: "Truffe, account violati, 2FA, furto d’identità, tutela dei figli e sicurezza per eventi.",
-    journalism: "Protezione fonti, leak riservati, verifica foto e video, matrice delle prove, repliche e FOIA.",
-    emergency: "Piani familiari, zaino pronto, blackout, documenti d’emergenza, punti di ritrovo e SITREP.",
+    safety: "Truffe, account violati, app spia, telefono perso, molestie online, dati personali, confini e manifestazioni.",
+    journalism: "Fonti protette, leak, verifica di foto e affermazioni, soldi da seguire, controllo prima di pubblicare.",
+    emergency: "Chiamata al 112 e primo soccorso, terremoto e alluvione, caldo, blackout, zaino pronto e SITREP.",
     documents: "Riassunti con citazioni, confronto tra fonti, cronologie, persone/luoghi e burocratese chiaro.",
     radio: "Procedure radio in fonia, gestione reti, piani PACE, messaggi brevi LoRa/mesh e registri d’ascolto.",
-    thinking: "Pre-mortem dei piani, cinque perché, decisioni reversibili, verifica notizie e scelte sotto stanchezza.",
-    consumer: "Reclami in garanzia legale, contestazione bollette e gestione completa di pratiche di sinistro.",
-    home: "Controllo contratti d’affitto, verifica preventivi di lavori o officina e manutenzione stagionale.",
+    thinking: "Primi principi, trappole del pensiero, la tesi opposta al suo meglio, trattative, idee e pre-mortem.",
+    consumer: "Contratti prima di firmare, voli e treni in ritardo, incidenti d’auto, garanzia, bollette e sinistri.",
+    home: "Affitto e cauzione, trasloco, preventivi di lavori o officina e manutenzione di stagione.",
     money: "Solleciti di pagamento, risposta scritta al recupero crediti e cause dal Giudice di pace.",
-    study: "Tutor socratico a domande, flashcard con calendario di ripasso ed esercizio linguistico.",
-    admin: "SPID, CIE, pagoPA, PEC, ISEE, app IO passo dopo passo e valutazione ricorsi per multe.",
-    relationships: "Preparare conversazioni difficili con calma e scrivere scuse sincere senza giustificazioni.",
-    writing: "Riscrittura chiara senza alterare i fatti e comunicati stampa pronti per le redazioni.",
-    health: "Sintomi, farmaci in uso e domande essenziali ordinati in una scheda per la visita medica.",
-    planning: "Trasforma un obiettivo complesso in un piano operativo fino a cinque passi verificabili.",
+    study: "Tutor socratico, flashcard con ripasso, «spiegalo tu» per capire davvero ed esercizio d’italiano.",
+    admin: "SPID, CIE, pagoPA, PEC, ISEE, app IO, ricorsi per multe e l’incontro con l’avvocato preparato.",
+    relationships: "Conversazioni difficili, scuse sincere, saper dire di no, feedback, condoglianze ed elogi funebri.",
+    writing: "Riscrittura chiara, istruzioni passo passo, petizioni, domande di finanziamento e comunicati stampa.",
+    health: "Una scheda per la visita medica e il passaggio di consegne a chi assiste un familiare.",
+    planning: "Piani di lavoro, ordini del giorno, la regola 1-3-1, domande che sbloccano una scelta e campagne.",
     travel: "Programma di viaggio giorno per giorno con orari fissi, margini e lista di controllo."
   },
   en: {
-    safety: "Scam checks, hacked accounts, 2FA, identity theft recovery, family safety and safe events.",
-    journalism: "Source protection, leaked files, photo/video verification, evidence matrices, replies and FOIA.",
-    emergency: "Family plans, grab bags, power cuts, emergency papers, rendezvous points and SITREPs.",
+    safety: "Scams, hacked accounts, spy apps, lost phones, online harassment, personal data, borders and protests.",
+    journalism: "Source protection, leaks, photo and claim checks, following the money and pre-publication checks.",
+    emergency: "Calling 112 and first aid, earthquakes and floods, heatwaves, power cuts, grab bags and SITREPs.",
     documents: "Cited summaries, source comparison, timelines, people/places extraction and plain language.",
     radio: "Voice radio procedure, net control, PACE plans, short LoRa/mesh messages and listening logs.",
-    thinking: "Plan pre-mortems, five whys, reversible choices, news verification and tired decisions.",
-    consumer: "Legal guarantee claims, lower or disputed utility bills and structured insurance claim files.",
-    home: "Rental lease checks before signing, repair quote reviews and seasonal home upkeep logs.",
+    thinking: "First principles, thinking traps, the other side at its best, negotiation, ideas and pre-mortems.",
+    consumer: "Contracts before signing, late flights and trains, car accidents, guarantees, bills and claims.",
+    home: "Leases and deposits, moving house, repair quote reviews and seasonal home upkeep.",
     money: "Invoice payment reminders, written replies to debt collectors and small-claims preparation.",
-    study: "Step-by-step Socratic tutoring, spaced-review flashcards and everyday dialogue practice.",
-    admin: "Digital IDs, certified mail, public notices step by step and traffic fine appeal checks.",
-    relationships: "Prepare hard conversations calmly and write sincere apologies without excuses.",
-    writing: "Plain, factual rewriting and concise press statements journalists can quote directly.",
-    health: "Symptoms, current medicines and key questions organized on one page for a doctor visit.",
-    planning: "Turn a goal into an actionable work plan of up to five verifiable steps.",
+    study: "Socratic tutoring, spaced-review flashcards, explaining it back and Italian practice.",
+    admin: "Digital IDs, certified mail, public services step by step, fine appeals and meeting a lawyer.",
+    relationships: "Hard conversations, sincere apologies, saying no, feedback, condolences and eulogies.",
+    writing: "Plain rewriting, step-by-step instructions, petitions, grant proposals and press statements.",
+    health: "One page for a doctor visit and a handover sheet for whoever cares for a relative.",
+    planning: "Work plans, meeting agendas, the 1-3-1 rule, questions that unblock a decision and campaigns.",
     travel: "Day-by-day trip itinerary with fixed bookings, time buffers and a packing checklist."
   }
 };
@@ -71,7 +71,9 @@ const KINDS = {
 /** Each kit gets its own visual theme so multi-domain kits never collide with single-category kits. */
 const KIT_THEME = {
   "kit-journalism": "journalism",
+  "kit-investigation": "documents",
   "kit-civic-safety": "civic",
+  "kit-privacy": "privacy",
   "kit-off-grid": "offgrid",
   "kit-radio": "radio",
   "kit-online-safety": "safety",
@@ -82,13 +84,15 @@ const KIT_THEME = {
   "kit-paperwork": "admin",
   "kit-consumer": "consumer",
   "kit-everyday": "everyday",
-  "kit-study": "study"
+  "kit-study": "study",
+  "kit-work": "planning",
+  "kit-hard-words": "relationships"
 };
 
 const KIT_ORDER = [
-  "kit-journalism", "kit-civic-safety", "kit-off-grid", "kit-radio", "kit-online-safety",
-  "kit-emergency", "kit-research", "kit-thinking", "kit-writing", "kit-paperwork",
-  "kit-consumer", "kit-everyday", "kit-study"
+  "kit-journalism", "kit-investigation", "kit-civic-safety", "kit-privacy", "kit-off-grid", "kit-radio",
+  "kit-online-safety", "kit-emergency", "kit-research", "kit-thinking", "kit-work", "kit-writing",
+  "kit-hard-words", "kit-paperwork", "kit-consumer", "kit-everyday", "kit-study"
 ];
 
 const CAT_KIT = {
@@ -102,7 +106,9 @@ const CAT_KIT = {
   admin: "kit-paperwork",
   study: "kit-study",
   writing: "kit-writing",
-  home: "kit-everyday"
+  home: "kit-everyday",
+  planning: "kit-work",
+  relationships: "kit-hard-words"
 };
 
 const UI = {
